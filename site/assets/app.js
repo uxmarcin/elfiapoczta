@@ -248,30 +248,6 @@
     }
   }
 
-  // Odliczanie (czas polski, zimowy: UTC+1)
-  var box = document.getElementById('odliczanie');
-  if (box) {
-    var cele = [
-      ['Pierwszy list od Psotka przyjdzie za:', Date.parse('2026-12-01T00:00:00+01:00')],
-      ['Psotek przypomina o czystych butach. Mikołajki za:', Date.parse('2026-12-06T00:00:00+01:00')],
-      ['Do pierwszej gwiazdki zostało:', Date.parse('2026-12-24T00:00:00+01:00')]
-    ];
-    var dwa = function (n) { return (n < 10 ? '0' : '') + n; };
-    var tik = function () {
-      var teraz = Date.now(), cel = null;
-      for (var c = 0; c < cele.length; c++) { if (cele[c][1] > teraz) { cel = cele[c]; break; } }
-      if (!cel) { box.hidden = true; return; }
-      var sek = Math.floor((cel[1] - teraz) / 1000);
-      document.getElementById('odl-etykieta').textContent = cel[0];
-      document.getElementById('odl-d').textContent = Math.floor(sek / 86400);
-      document.getElementById('odl-h').textContent = dwa(Math.floor(sek % 86400 / 3600));
-      document.getElementById('odl-m').textContent = dwa(Math.floor(sek % 3600 / 60));
-      document.getElementById('odl-s').textContent = dwa(sek % 60);
-      box.hidden = false;
-    };
-    tik();
-    setInterval(tik, 1000);
-  }
 
   // Kalendarz adwentowy
   var kal = document.getElementById('kalendarz');
@@ -414,4 +390,157 @@
   };
   window.addEventListener('scroll', function () { if (!czeka) { czeka = true; requestAnimationFrame(rysuj); } }, { passive: true });
   rysuj();
+})();
+
+// ===== Hero: niebo (gwiazdy, spadające gwiazdy, sanie Mikołaja), koperty, paralaksa =====
+(function () {
+  var hero = document.querySelector('.hero');
+  var c = document.getElementById('niebo');
+  if (!hero || !c || !c.getContext) { return; }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var ctx = c.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var gwiazdy = [], pyl = [], spadajace = [], sanie = null, nastepneSanie = 2500, nastepnaSpadajaca = 3500;
+  var mobile = false, obrazTop = 0;
+
+  function rozmiar() {
+    var r = hero.getBoundingClientRect();
+    W = r.width; H = r.height; mobile = W < 900;
+    var o = hero.querySelector('.hero-obraz');
+    obrazTop = o ? o.getBoundingClientRect().top - r.top : 0;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gwiazdy = [];
+    var n = mobile ? 40 : 90;
+    for (var i = 0; i < n; i++) {
+      gwiazdy.push({ x: Math.random() * W, y: Math.random() * H * (mobile ? 0.5 : 0.42), r: Math.random() * 1.3 + 0.4, f: Math.random() * 6.28, s: 0.6 + Math.random() * 1.8 });
+    }
+  }
+
+  // Sanie z reniferami, skierowane w lewo, rysowane jako złota sylwetka
+  function rysujSanie(x, y, skala, t) {
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(skala, skala);
+    ctx.fillStyle = '#FFE9B0'; ctx.strokeStyle = '#FFE9B0';
+    ctx.shadowColor = 'rgba(255,205,110,.95)'; ctx.shadowBlur = 14;
+    ctx.lineCap = 'round'; ctx.lineWidth = 2.2;
+    for (var k = 0; k < 2; k++) {
+      var rx = k * 46, faza = t * 0.012 + k * 1.4, bob = Math.sin(faza) * 2;
+      ctx.save(); ctx.translate(rx, bob);
+      ctx.beginPath(); ctx.ellipse(0, 0, 15, 6.5, -0.08, 0, 6.283); ctx.fill();           // tułów
+      ctx.beginPath(); ctx.moveTo(-11, -3); ctx.lineTo(-17, -12); ctx.lineWidth = 5; ctx.stroke(); // szyja
+      ctx.beginPath(); ctx.ellipse(-20, -13, 5.5, 3.4, -0.3, 0, 6.283); ctx.fill();         // głowa
+      ctx.lineWidth = 1.6; ctx.beginPath();                                                   // poroże
+      ctx.moveTo(-18, -16); ctx.lineTo(-15, -25); ctx.moveTo(-16.5, -21); ctx.lineTo(-11, -24);
+      ctx.moveTo(-20, -16); ctx.lineTo(-23, -25); ctx.moveTo(-22, -21); ctx.lineTo(-27, -23); ctx.stroke();
+      ctx.lineWidth = 2.4; ctx.beginPath();                                                   // nogi w galopie
+      var a = Math.sin(faza * 2) * 7;
+      ctx.moveTo(-9, 4); ctx.lineTo(-16 - a, 13); ctx.moveTo(-5, 4); ctx.lineTo(-10 + a, 14);
+      ctx.moveTo(8, 4); ctx.lineTo(14 + a, 13); ctx.moveTo(11, 3); ctx.lineTo(19 - a, 11); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(12, -2); ctx.quadraticCurveTo(70, 6, 104, -2); ctx.stroke(); // lejce
+    ctx.beginPath();                                                                            // sanie
+    ctx.moveTo(96, -2); ctx.quadraticCurveTo(94, 12, 108, 14); ctx.lineTo(150, 14); ctx.quadraticCurveTo(158, 12, 156, -12);
+    ctx.lineTo(146, -10); ctx.quadraticCurveTo(140, 2, 128, 2); ctx.lineTo(108, 2); ctx.quadraticCurveTo(104, -2, 104, -6); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(88, 16); ctx.quadraticCurveTo(92, 22, 104, 22); ctx.lineTo(158, 22); ctx.stroke(); // płoza
+    ctx.beginPath(); ctx.arc(124, -6, 9, 3.14, 0); ctx.fill();                                   // Mikołaj
+    ctx.beginPath(); ctx.arc(123, -18, 5, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(118, -21); ctx.quadraticCurveTo(124, -32, 132, -26); ctx.lineTo(128, -20); ctx.fill(); // czapka
+    ctx.beginPath(); ctx.arc(141, -12, 8, 0, 6.283); ctx.fill();                                 // worek
+    ctx.restore();
+  }
+
+  function klatka(t, dt) {
+    ctx.clearRect(0, 0, W, H);
+    // migoczące gwiazdy
+    for (var i = 0; i < gwiazdy.length; i++) {
+      var g = gwiazdy[i], al = 0.25 + 0.75 * Math.pow((Math.sin(g.f + t * 0.001 * g.s) + 1) / 2, 3);
+      ctx.globalAlpha = al; ctx.fillStyle = '#FFF8E0';
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 6.283); ctx.fill();
+      if (g.r > 1.45 && al > 0.8) { ctx.fillRect(g.x - 4, g.y - 0.4, 8, 0.8); ctx.fillRect(g.x - 0.4, g.y - 4, 0.8, 8); }
+    }
+    ctx.globalAlpha = 1;
+    // spadające gwiazdy
+    nastepnaSpadajaca -= dt;
+    if (nastepnaSpadajaca <= 0) {
+      spadajace.push({ x: W * (0.45 + Math.random() * 0.5), y: H * (0.04 + Math.random() * 0.18), vx: -(0.7 + Math.random() * 0.4), vy: 0.32 + Math.random() * 0.15, z: 0 });
+      nastepnaSpadajaca = 4500 + Math.random() * 5000;
+    }
+    for (var s = spadajace.length - 1; s >= 0; s--) {
+      var sp = spadajace[s]; sp.z += dt;
+      var p = sp.z / 900; if (p >= 1) { spadajace.splice(s, 1); continue; }
+      var hx = sp.x + sp.vx * sp.z, hy = sp.y + sp.vy * sp.z;
+      var gr = ctx.createLinearGradient(hx, hy, hx - sp.vx * 140, hy - sp.vy * 140);
+      gr.addColorStop(0, 'rgba(255,250,230,' + (1 - p) + ')'); gr.addColorStop(1, 'rgba(255,250,230,0)');
+      ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sp.vx * 140, hy - sp.vy * 140); ctx.stroke();
+    }
+    // sanie Mikołaja
+    nastepneSanie -= dt;
+    if (!sanie && nastepneSanie <= 0) { sanie = { z: 0, czas: mobile ? 7000 : 10000 }; }
+    if (sanie) {
+      sanie.z += dt;
+      var q = sanie.z / sanie.czas;
+      if (q >= 1) { sanie = null; nastepneSanie = 14000 + Math.random() * 6000; }
+      else {
+        var skala = mobile ? 0.6 : Math.max(0.7, Math.min(1.05, W / 1400));
+        var x = W + 60 - q * (W + 260);
+        var y = (mobile ? obrazTop + 70 - Math.sin(q * Math.PI) * 30 : H * 0.32 - Math.sin(q * Math.PI) * H * 0.13) + Math.sin(q * 18) * 3;
+        // złoty pył za saniami
+        for (var n = 0; n < 2; n++) {
+          pyl.push({ x: x + 150 * skala + Math.random() * 6, y: y + 18 * skala + (Math.random() - 0.5) * 8, vx: 0.02 + Math.random() * 0.05, vy: 0.01 + Math.random() * 0.04, z: 0, zycie: 900 + Math.random() * 900, r: Math.random() * 1.8 + 0.6 });
+        }
+        rysujSanie(x, y, skala, t);
+      }
+    }
+    for (var j = pyl.length - 1; j >= 0; j--) {
+      var d = pyl[j]; d.z += dt;
+      if (d.z > d.zycie) { pyl.splice(j, 1); continue; }
+      var w = 1 - d.z / d.zycie;
+      ctx.globalAlpha = w; ctx.fillStyle = j % 3 ? '#FFD97A' : '#FFFFFF';
+      ctx.beginPath(); ctx.arc(d.x + d.vx * d.z, d.y + d.vy * d.z, d.r * w + 0.3, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var widoczny = true, ost = 0;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { widoczny = e[0].isIntersecting; }).observe(hero);
+  }
+  function petla(t) {
+    var dt = Math.min(50, t - (ost || t)); ost = t;
+    if (widoczny && !document.hidden) { klatka(t, dt); }
+    requestAnimationFrame(petla);
+  }
+  rozmiar();
+  window.addEventListener('resize', rozmiar);
+  requestAnimationFrame(petla);
+
+  // koperty unoszące się z sanek elfów i z worka Mikołaja
+  var koperty = document.getElementById('koperty');
+  var zrodla = [[75.5, 78], [72, 80], [21.5, 64]];
+  var licznik = 0;
+  setInterval(function () {
+    if (!widoczny || document.hidden || !koperty) { return; }
+    var z = zrodla[licznik++ % zrodla.length];
+    var k = document.createElement('span');
+    k.className = 'koperta';
+    k.style.left = (z[0] + (Math.random() - 0.5) * 3) + '%';
+    k.style.top = (z[1] + (Math.random() - 0.5) * 2) + '%';
+    k.style.setProperty('--dx', ((Math.random() - 0.5) * 12) + 'cqw');
+    k.style.setProperty('--r', ((Math.random() - 0.5) * 70) + 'deg');
+    k.style.setProperty('--t', (4.5 + Math.random() * 2) + 's');
+    k.addEventListener('animationend', function () { k.remove(); });
+    koperty.appendChild(k);
+  }, 1300);
+
+  // delikatna paralaksa za kursorem
+  var ruch = document.querySelector('.scena-ruch');
+  if (ruch && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      ruch.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * -18).toFixed(1) + 'px');
+      ruch.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(1) + 'px');
+    });
+    hero.addEventListener('pointerleave', function () { ruch.style.setProperty('--px', '0px'); ruch.style.setProperty('--py', '0px'); });
+  }
 })();

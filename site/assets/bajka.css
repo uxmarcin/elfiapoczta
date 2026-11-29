@@ -330,3 +330,30 @@ img{max-width:100%}
 .formularz fieldset{min-width:0}
 @media (max-width:720px){.liczba-box{padding:18px 14px 14px}.liczba-wynik{min-width:0}.krok-btn{width:46px;height:46px}}
 html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
+
+/* ===== Hero: żywa scena ===== */
+.hero .hero-obraz{container-type:size;overflow:hidden;--ox:50%}
+.scena-ruch{position:absolute;left:var(--ox);bottom:0;width:max(100cqw,177.78cqh);aspect-ratio:16/9;transform:translateX(calc(-1 * var(--ox)));translate:var(--px,0) var(--py,0);transition:translate .9s cubic-bezier(.2,.7,.2,1)}
+.scena-kb{position:absolute;inset:0;transform-origin:50% 80%;animation:kenburns 38s ease-in-out infinite alternate}
+.hero .hero-obraz img{width:100%;height:100%;object-fit:cover;animation:none;transform:none}
+.zorza{position:absolute;left:45%;top:-6%;width:62%;height:44%;mix-blend-mode:screen;pointer-events:none;filter:blur(26px);opacity:.75}
+.zorza i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 60% 22% at 50% 50%,rgba(110,255,190,.55),rgba(80,220,200,.18) 55%,transparent 75%);animation:zorza 14s ease-in-out infinite alternate}
+.zorza i:nth-child(2){background:radial-gradient(ellipse 50% 18% at 40% 60%,rgba(150,120,255,.38),transparent 72%);animation-duration:19s;animation-delay:-6s}
+.zorza i:nth-child(3){background:radial-gradient(ellipse 45% 16% at 65% 35%,rgba(90,255,160,.4),transparent 70%);animation-duration:11s;animation-delay:-3s}
+@keyframes zorza{0%{transform:translate(-6%,4%) rotate(-14deg) scaleX(1);opacity:.55}50%{opacity:1}100%{transform:translate(8%,-3%) rotate(-4deg) scaleX(1.25);opacity:.6}}
+.okna i{position:absolute;width:5.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.75),rgba(255,170,60,.25) 40%,transparent 70%);mix-blend-mode:screen;animation:okno 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes okno{0%,100%{opacity:.55}30%{opacity:1}45%{opacity:.7}60%{opacity:.95}}
+.koperty{position:absolute;inset:0;pointer-events:none}
+.koperta{position:absolute;width:clamp(22px,2.3%,38px);aspect-ratio:3/2;border-radius:3px;background:#FFF6E2;box-shadow:0 0 14px 4px rgba(255,210,120,.65);transform:translate(-50%,-50%);animation:koperta var(--t,5s) cubic-bezier(.3,.6,.4,1) forwards;opacity:0}
+.koperta::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,#E8D3A8 50%,transparent 56%),linear-gradient(to bottom left,transparent 49%,#E8D3A8 50%,transparent 56%);background-size:100% 100%;clip-path:polygon(0 0,100% 0,50% 62%)}
+.koperta::after{content:"";position:absolute;left:50%;top:52%;width:26%;aspect-ratio:1;border-radius:50%;background:#B3261E;transform:translate(-50%,-50%)}
+@keyframes koperta{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}12%{opacity:1}55%{transform:translate(calc(-50% + var(--dx) * .5),calc(-50% - 9cqh)) scale(1) rotate(calc(var(--r) * -.5))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 22cqh)) scale(.8) rotate(var(--r))}}
+.niebo{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero .iskry-hero{display:none}
+.hero .zloty{background:linear-gradient(100deg,#F6D27A 0%,#FFF3C8 22%,#E2B04A 40%,#F6D27A 60%,#FFF6D8 80%,#E2B04A 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:polysk 6s linear infinite;filter:drop-shadow(0 3px 14px rgba(5,20,50,.6))}
+@keyframes polysk{to{background-position:-250% 0}}
+.hero-tekst>*{animation:wjazd .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-tekst>:nth-child(1){animation-delay:.15s}.hero-tekst>:nth-child(2){animation-delay:.3s}.hero-tekst>:nth-child(3){animation-delay:.5s}.hero-tekst>:nth-child(4){animation-delay:.7s}
+@keyframes wjazd{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:900px){.hero .hero-obraz{--ox:22%}.zorza{left:30%;width:70%}}
+@media (prefers-reduced-motion:reduce){.scena-kb,.zorza i,.okna i,.hero .zloty,.hero-tekst>*{animation:none}.koperty,.niebo{display:none}.scena-ruch{transition:none}}
