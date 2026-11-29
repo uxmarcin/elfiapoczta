@@ -544,3 +544,30 @@
     hero.addEventListener('pointerleave', function () { ruch.style.setProperty('--px', '0px'); ruch.style.setProperty('--py', '0px'); });
   }
 })();
+
+// ===== Przyklejony nagłówek =====
+(function () {
+  var belka = document.getElementById('belka');
+  var hero = document.querySelector('.hero');
+  if (!belka || !hero) { return; }
+  var pokaz = function (tak) {
+    belka.classList.toggle('widac', tak);
+    belka.setAttribute('aria-hidden', tak ? 'false' : 'true');
+    belka.querySelectorAll('a').forEach(function (a) { a.tabIndex = tak ? 0 : -1; });
+  };
+  var sprawdz = function () { pokaz(hero.getBoundingClientRect().bottom < 80); };
+  window.addEventListener('scroll', sprawdz, { passive: true });
+  sprawdz();
+  // podświetlenie sekcji, w której jesteśmy
+  var linki = belka.querySelectorAll('.belka-linki a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (wpisy) {
+      wpisy.forEach(function (w) {
+        if (w.isIntersecting) {
+          linki.forEach(function (a) { a.classList.toggle('aktywny', a.getAttribute('href') === '#' + w.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    linki.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) { io.observe(s); } });
+  }
+})();

@@ -40,9 +40,9 @@ function html_listu(array $wpis, array $d, string $klucz): string
     $p = fn(string $s) => personalizuj($s, $d);
     $html = '<section class="kartka list" id="' . h($klucz) . '">';
     $html .= '<div class="ramka"></div><div class="ramka2"></div>';
-    $html .= '<header><div><div class="nad">Warsztat Świętego Mikołaja · Laponia</div><div class="marka">Elfia Poczta</div>'
-        . '<div class="data">' . h(data_listu((int)$wpis['dzien'])) . '</div></div>'
-        . '<img class="elf" src="assets/psotek.svg" alt=""></header><hr>';
+    $html .= '<header><div class="marka-rzad"><img src="assets/img/logo-256.png" alt=""><div><div class="nad">Warsztat Świętego Mikołaja · Laponia</div><div class="marka">Elfia Poczta</div>'
+        . '<div class="data">' . h(data_listu((int)$wpis['dzien'])) . '</div></div></div>'
+        . '<div class="znaczek-druk"><img src="assets/img/znaczek.png" alt=""><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="48" cy="55" r="40" fill="none" stroke="#2F5D3A" stroke-width="2.5" opacity=".75"/><circle cx="48" cy="55" r="32" fill="none" stroke="#2F5D3A" stroke-width="1.2" opacity=".75"/><text x="48" y="50" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#2F5D3A" opacity=".8">LAPONIA</text><text x="48" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="12" fill="#2F5D3A" opacity=".8">' . h(data_stempla((int)$wpis['dzien'])) . '</text><path d="M92 30q8-8 16 0t16 0 16 0 16 0M92 45q8-8 16 0t16 0 16 0 16 0M92 60q8-8 16 0t16 0 16 0 16 0M92 75q8-8 16 0t16 0 16 0 16 0" fill="none" stroke="#2F5D3A" stroke-width="2.2" opacity=".7"/></svg></div></header><hr>';
     $html .= '<div class="pismo"><div class="powitanie">' . $p($l['powitanie']) . '</div>';
     foreach ($l['akapity'] as $a) {
         $html .= '<p>' . $p($a) . '</p>';
@@ -50,15 +50,20 @@ function html_listu(array $wpis, array $d, string $klucz): string
     $html .= '</div>';
     $html .= '<div class="misja"><div class="etykieta">' . h($l['misja_etykieta'] ?? 'Misja na dziś') . '</div><div>'
         . $p(ucfirst_pl($l['misja'])) . '</div><div class="check"><span></span>Misja wykonana!</div></div>';
-    $html .= '<div class="podpis">' . $p($l['podpis']) . '</div>';
+    $html .= '<div class="podpis-rzad"><div class="podpis">' . $p($l['podpis']) . '</div><img class="podpis-elf" src="assets/img/psotek-podpis.png" alt=""></div>';
     if (!empty($l['ps'])) {
         $html .= '<div class="ps">P.S. ' . $p($l['ps']) . '</div>';
     }
     if (!empty($l['dla_rodzica'])) {
         $html .= '<div class="rodzic">Dla rodzica: ' . h($l['dla_rodzica']) . '</div>';
     }
-    $html .= '<footer><span>Elfia Poczta · ' . h($l['tytul']) . '</span><span class="stempel">POCZTA<br><b>LAPONIA</b><br>' . ROK . '</span></footer>';
+    $html .= '<footer><span>Elfia Poczta · ' . h($l['tytul']) . '</span><span>Poczta Laponia · ' . ROK . '</span></footer>';
     return $html . '</section>';
+}
+
+function data_stempla(int $dzien): string
+{
+    return $dzien > 31 ? ($dzien - 31) . '.I.' . (ROK + 1) : $dzien . '.XII.' . ROK;
 }
 
 function ucfirst_pl(string $s): string
@@ -75,7 +80,7 @@ function html_legitymacji(array $d, int $nr): string
         . '<div class="pole"><span>Stopień</span><b>Pomocnik Pierwszej Gwiazdki</b></div>'
         . '<div class="pole"><span>Ważna do</span><b>24.12.' . ROK . '</b></div>'
         . '<div class="pole"><span>Numer</span><b>' . ROK . '-' . str_pad((string)$nr, 4, '0', STR_PAD_LEFT) . '</b></div>'
-        . '<div class="legit-podpis"><span class="reka">Psotek</span><img src="assets/logo.svg" alt=""></div></div></div>'
+        . '<div class="legit-podpis"><span class="reka">Psotek</span><img src="assets/img/logo-256.png" alt=""></div></div></div>'
         . '<h2 class="tytul-dodatku">Mapa warsztatu Mikołaja</h2>' . mapa_svg() . '</section>';
 }
 
@@ -83,7 +88,7 @@ function html_certyfikatu(array $d): string
 {
     $p = fn(string $s) => personalizuj($s, $d);
     return '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
-        . '<img class="elf-cert" src="assets/psotek.svg" alt="">'
+        . '<img class="elf-cert" src="assets/img/av-psotek.png" alt="">'
         . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
         . '<div class="cert-tytul">CERTYFIKAT</div><div class="cert-pod">Lista Grzecznych Dzieci · Adwent ' . ROK . '</div>'
         . '<div class="cert-tekst">Niniejszym potwierdzam, że</div><div class="cert-imie">' . h($d['imie']) . '</div>'

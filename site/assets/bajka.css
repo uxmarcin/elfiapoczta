@@ -357,3 +357,57 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 @keyframes wjazd{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @media (max-width:900px){.hero .hero-obraz{--ox:22%}.zorza{left:30%;width:70%}}
 @media (prefers-reduced-motion:reduce){.scena-kb,.zorza i,.okna i,.hero .zloty,.hero-tekst>*{animation:none}.koperty,.niebo{display:none}.scena-ruch{transition:none}}
+
+/* ===== nowe logo ===== */
+.logo img{width:54px;height:54px;border-radius:50%;filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
+
+/* ===== list w podglądzie: znaczek, stempel, Psotek ===== */
+.list{padding-top:34px}
+.list .nad{display:none}
+.znaczek-box{position:absolute;top:-26px;right:-18px;width:118px;transform:rotate(6deg);z-index:2;pointer-events:none}
+.znaczek{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(59,42,30,.25))}
+.stempel-fala{position:absolute;left:-58px;bottom:-26px;width:150px;transform:rotate(-8deg);mix-blend-mode:multiply}
+.list-naglowek{display:flex;align-items:center;gap:12px;margin:0 110px 20px 0;padding-bottom:14px;border-bottom:2px dashed #E6D3AE}
+.list-naglowek img{width:48px;height:48px;flex:none}
+.list-naglowek b{display:block;font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-size:22px;color:var(--czerwien);line-height:1.1}
+.list-naglowek span{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#7A6A4E;font-weight:700;margin-top:3px}
+.podpis-rzad{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:6px}
+.podpis-elf{width:92px;height:auto;margin:-30px -8px -10px 0;transform:rotate(4deg)}
+.list .podpis{color:var(--ziel)}
+.js .znaczek-box{animation:stempel .6s cubic-bezier(.3,1.6,.5,1) 1s both}
+@media (max-width:720px){.znaczek-box{width:86px;right:-6px;top:-30px}.stempel-fala{width:110px;left:-40px;bottom:-18px}.list-naglowek{margin-right:70px}.list-naglowek b{font-size:19px}.podpis-elf{width:72px}}
+
+/* ===== dymki w formularzu ===== */
+.czat{display:flex;flex-direction:column;gap:10px}
+.czat-pytanie{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.awatar{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(59,42,30,.2)}
+.awatar-gwiazdka{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#F6D27A,#D9A23A)}
+.dymek{position:relative;background:#fff;border:2px solid #E6D3AE;border-radius:20px 20px 20px 6px;padding:10px 16px 11px;color:var(--tusz);font-size:15px;line-height:1.45;max-width:520px;cursor:text}
+.dymek b{display:block;font-family:Caveat,cursive;font-size:21px;line-height:1;color:var(--ziel);margin-bottom:2px}
+.odpowiedz{align-self:flex-end;width:min(100%,560px);display:flex;flex-direction:column;gap:4px;background:#FFF8F0;border:2px solid var(--czerwien);border-radius:20px 20px 6px 20px;padding:10px 16px 12px;box-shadow:0 4px 0 rgba(168,38,29,.15)}
+.odpowiedz .pre{font-family:Caveat,cursive;font-size:20px;line-height:1;color:var(--czerwien)}
+.odpowiedz input{border:0!important;background:transparent!important;padding:2px 0!important;font-size:16px;box-shadow:none!important;outline:none;width:100%}
+.odpowiedz:focus-within{box-shadow:0 0 0 4px rgba(226,176,74,.45),0 4px 0 rgba(168,38,29,.15)}
+@media (max-width:720px){.odpowiedz{width:92%}.dymek{font-size:14px}}
+.list .pismo,.list .ps{color:#3B2A1E}
+.list .powitanie{color:var(--czerwien)}
+.list-naglowek{margin-right:150px}
+.podpis-elf{margin:8px -6px 0 0}
+@media (max-width:720px){.list-naglowek{margin-right:84px}}
+@media (max-width:720px){.znaczek-box{right:6px;top:-22px;width:78px}.list-naglowek{margin-right:92px}}
+
+/* ===== przyklejony nagłówek ===== */
+.belka{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(251,243,226,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(168,38,29,.14);box-shadow:0 8px 24px rgba(59,42,30,.12);transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.belka.widac{transform:none}
+.belka::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:repeating-linear-gradient(90deg,var(--czerwien) 0 18px,#fff 18px 26px,var(--ziel) 26px 44px,#fff 44px 52px);opacity:.85}
+.belka-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+.belka .logo{color:var(--czerwien);font-size:21px}
+.belka .logo img{width:42px;height:42px;filter:none}
+.belka-linki{display:flex;gap:26px}
+.belka-linki a{color:var(--tusz);text-decoration:none;font-weight:700;font-size:15px;position:relative;padding:6px 0}
+.belka-linki a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--zloto);transform:scaleX(0);transition:transform .25s}
+.belka-linki a:hover::after,.belka-linki a.aktywny::after{transform:scaleX(1)}
+.belka-linki a.aktywny{color:var(--czerwien)}
+@media (max-width:900px){.belka-linki{display:none}.belka-in{min-height:56px}.belka .logo{font-size:18px}.belka .logo img{width:36px;height:36px}}
+html{scroll-padding-top:80px}
+.belka .btn-maly{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 3px 0 #B8862E}@media (max-width:900px){.belka .btn-maly{min-height:38px;padding:0 14px;font-size:14px}}

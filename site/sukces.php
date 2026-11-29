@@ -19,7 +19,7 @@ if (preg_match('/^cs_[A-Za-z0-9_]+$/', $id)) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Dziękujemy! – Elfia Poczta</title>
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap">
 <style>
 body{margin:0;min-height:100vh;background:#0E1A3A;color:#fff;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
@@ -32,7 +32,7 @@ p{color:#C9D2EA;line-height:1.6;font-size:17px}
 </head>
 <body>
 <main>
-  <img src="assets/psotek.svg" alt="Elf Psotek" width="180">
+  <img src="assets/img/psotek-podpis.png" alt="Elf Psotek" width="180">
   <?php if ($z && $z['oplacone']): ?>
     <h1>Dziękujemy!</h1>
     <p>Psotek już pisze do: <strong><?= h(implode(', ', array_column($z['dzieci'], 'imie'))) ?></strong>. Listy są gotowe do druku, a link wysłaliśmy też na <?= h($z['email']) ?>.</p>

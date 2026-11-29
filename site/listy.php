@@ -28,21 +28,21 @@ $dzis = dzien_grudnia(time());
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Listy od Psotka – Elfia Poczta</title>
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/listy.css">
 </head>
 <body>
 <div class="pasek nie-drukuj">
-  <a href="./" class="logo"><img src="assets/logo.svg" alt="">Elfia Poczta</a>
+  <a href="./" class="logo"><img src="assets/img/logo-256.png" alt="">Elfia Poczta</a>
   <?php if ($z && !$blad): ?>
   <button type="button" onclick="window.print()">Drukuj wszystko</button>
   <?php endif; ?>
 </div>
 
 <?php if ($blad): ?>
-  <main class="info nie-drukuj"><img src="assets/psotek.svg" alt="" width="160"><h1>Ups!</h1><p><?= h($blad) ?></p></main>
+  <main class="info nie-drukuj"><img class="elf-info" src="assets/img/av-psotek.png" alt="" width="160"><h1>Ups!</h1><p><?= h($blad) ?></p></main>
 <?php else: ?>
   <main class="info nie-drukuj">
     <h1>Listy od Psotka są gotowe!</h1>
