@@ -8,21 +8,25 @@ on:
       nazwa:
         description: Nazwa pliku
         required: true
+permissions:
+  contents: write
 jobs:
   pobierz:
     runs-on: ubuntu-latest
     steps:
-      - name: Pobierz
+      - name: Pobierz i zapisz w gałęzi media
         env:
           URL: ${{ inputs.url }}
           NAZWA: ${{ inputs.nazwa }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "::add-mask::$URL"
-          mkdir out
-          curl -sf -L -o "out/$NAZWA" -- "$URL"
-          ls -la out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ inputs.nazwa }}
-          path: out/
-          retention-days: 3
+          git init -q m && cd m
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git fetch -q origin media 2>/dev/null; then git checkout -q -b media FETCH_HEAD; else git checkout -q --orphan media; fi
+          mkdir -p film
+          curl -sf -L -o "film/$NAZWA" -- "$URL"
+          ls -la film
+          git add film && git commit -qm "Wideo: $NAZWA" && git push -q origin media
