@@ -68,3 +68,67 @@
   .js .odslon{opacity:1;transform:none;transition:none}
   .okno .drzwi{transition:none}
 }
+
+/* ===== Żywa scena w hero ===== */
+.hero .scena{display:none}
+.scena-zywa{position:absolute;left:0;right:0;bottom:0;height:560px;pointer-events:none;z-index:1}
+.warstwa{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.hero-in{padding-bottom:470px}
+.hero-elf{bottom:-150px}
+.scena-zywa *{transform-box:fill-box}
+.sanie-lot{animation:lot 26s linear infinite}
+@keyframes lot{0%{transform:translate(1500px,210px) rotate(-6deg)}45%{transform:translate(640px,70px) rotate(-10deg)}100%{transform:translate(-340px,150px) rotate(4deg)}}
+.iskra{animation:iskra 1.2s ease-in-out infinite}.i2{animation-delay:.2s}.i3{animation-delay:.45s}.i4{animation-delay:.7s}
+@keyframes iskra{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.4)}}
+.dym circle{animation:dym 5s ease-out infinite;opacity:0}
+.dym .d2{animation-delay:1.6s}.dym .d3{animation-delay:3.2s}
+@keyframes dym{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.7}100%{opacity:0;transform:translate(26px,-90px) scale(2.2)}}
+.okno-sw{animation:okno 4s ease-in-out infinite}.okno-sw.o2{animation-delay:1.3s}.okno-sw.o3{animation-delay:2.4s}
+@keyframes okno{0%,100%{fill:#F7C95C}50%{fill:#FFE7A3}}
+.bombki circle,.girlanda circle{animation:mruga-svg 2s ease-in-out infinite}
+.bombki circle:nth-child(2n),.girlanda circle:nth-child(2n){animation-delay:.7s}
+.bombki circle:nth-child(3n),.girlanda circle:nth-child(3n){animation-delay:1.3s}
+@keyframes mruga-svg{0%,100%{opacity:.45}50%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
+.gwiazda-ch{transform-origin:center;animation:gwiazda 2.4s ease-in-out infinite}
+@keyframes gwiazda{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg);filter:drop-shadow(0 0 10px #E9B949)}}
+.karawana{animation:karawana 38s linear infinite}
+@keyframes karawana{0%{transform:translate(-200px,462px)}100%{transform:translate(1500px,456px)}}
+.kroczy{animation:kroczy .5s ease-in-out infinite alternate}.kroczy.k2{animation-delay:.25s}
+@keyframes kroczy{0%{transform:translateY(0) rotate(-4deg)}100%{transform:translateY(-4px) rotate(4deg)}}
+.renifer-in{transform-origin:20% 100%;animation:renifer 5s ease-in-out infinite}
+@keyframes renifer{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-7deg)}86%{transform:rotate(3deg)}}
+.macha{animation:macha 1.6s ease-in-out infinite alternate}
+@keyframes macha{0%{transform:translate(38px,0) rotate(-5deg)}100%{transform:translate(38px,-6px) rotate(6deg)}}
+.balwan{transform-origin:50% 100%;animation:balwan 6s ease-in-out infinite}
+@keyframes balwan{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+
+/* ===== Dekoracje sekcji ===== */
+.sekcja{position:relative}
+.lot-listu{position:absolute;top:8px;left:0;width:100%;height:150px;pointer-events:none;opacity:.9}
+#jak .wrap,#pakiety .wrap{position:relative;z-index:1}
+.pakiety{overflow:hidden}
+.snieg-sekcja{z-index:0}
+.zerka{position:absolute;right:6%;top:-8px;width:120px;transform:rotate(180deg);animation:zerka 7s ease-in-out infinite;z-index:1}
+@keyframes zerka{0%,55%,100%{transform:rotate(180deg) translateY(120px)}65%,90%{transform:rotate(180deg) translateY(30px)}}
+.pakiet{transition:transform .25s ease,box-shadow .25s ease}
+.pakiet:hover{transform:translateY(-8px) rotate(-.4deg)}
+.pakiet.polecany{animation:puls 3s ease-in-out infinite}
+@keyframes puls{0%,100%{box-shadow:0 0 0 3px #E9B949,0 0 0 0 rgba(233,185,73,.5)}50%{box-shadow:0 0 0 3px #E9B949,0 0 40px 6px rgba(233,185,73,.35)}}
+.karta,.mini{transition:transform .25s ease,box-shadow .25s ease}
+.karta:hover,.mini:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(14,26,58,.1)}
+.iskierka{position:fixed;width:8px;height:8px;pointer-events:none;z-index:60;background:#E9B949;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:iskierka .8s ease-out forwards}
+@keyframes iskierka{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(140deg)}}
+
+@media (max-width:720px){
+  .scena-zywa{height:380px}
+  .hero-in{padding-bottom:300px}
+  .hero-elf{bottom:-70px}
+  .zerka{width:84px;right:4%}
+  .lot-listu{height:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scena-zywa *,.zerka,.pakiet.polecany{animation:none!important}
+  .karawana{transform:translate(680px,460px)}
+  .sanie-lot{transform:translate(900px,90px)}
+  .lot-listu animateMotion{display:none}
+}

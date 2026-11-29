@@ -272,3 +272,55 @@
     });
   }
 })();
+
+// ===== Żywa scena: paralaksa, śnieg w sekcjach, iskierki za kursorem =====
+(function () {
+  'use strict';
+  var spokojnie = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var warstwy = document.querySelectorAll('.warstwa');
+  if (warstwy.length && !spokojnie) {
+    var mx = 0, sy = 0, czeka = false;
+    var rysuj = function () {
+      czeka = false;
+      warstwy.forEach(function (w) {
+        var g = parseFloat(w.getAttribute('data-g')) || 0;
+        w.style.transform = 'translate3d(' + (mx * g * -26).toFixed(1) + 'px,' + (sy * (1 - g) * 0.22).toFixed(1) + 'px,0)';
+      });
+    };
+    var popros = function () { if (!czeka) { czeka = true; requestAnimationFrame(rysuj); } };
+    window.addEventListener('scroll', function () { sy = Math.min(window.scrollY, 900); popros(); }, { passive: true });
+    window.addEventListener('mousemove', function (e) { mx = e.clientX / window.innerWidth - 0.5; popros(); }, { passive: true });
+  }
+
+  document.querySelectorAll('.snieg-sekcja').forEach(function (box) {
+    for (var i = 0; i < 30; i++) {
+      var p = document.createElement('span');
+      var size = 2 + ((i * 7) % 4), dur = 10 + ((i * 13) % 10);
+      p.className = 'platek';
+      p.style.left = ((i * 43) % 100) + '%';
+      p.style.width = p.style.height = size + 'px';
+      p.style.opacity = 0.3 + ((i * 11) % 5) / 10;
+      p.style.animationDuration = dur + 's';
+      p.style.animationDelay = (-((i * 3.1) % dur)).toFixed(1) + 's';
+      box.appendChild(p);
+    }
+  });
+
+  if (!spokojnie && window.matchMedia('(hover: hover)').matches) {
+    var ostatnio = 0;
+    window.addEventListener('mousemove', function (e) {
+      var teraz = Date.now();
+      if (teraz - ostatnio < 70) { return; }
+      ostatnio = teraz;
+      var s = document.createElement('span');
+      s.className = 'iskierka';
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      s.style.setProperty('--dx', ((Math.random() - 0.5) * 40).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (10 + Math.random() * 30).toFixed(0) + 'px');
+      document.body.appendChild(s);
+      setTimeout(function () { s.remove(); }, 820);
+    }, { passive: true });
+  }
+})();
