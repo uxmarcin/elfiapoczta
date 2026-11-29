@@ -1,0 +1,17 @@
+name: Codzienne maile od Psotka
+
+on:
+  schedule:
+    # 17:00 UTC = 18:00 w Polsce (czas zimowy)
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+
+jobs:
+  przypomnienie:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wyślij przypomnienia o liście na jutro
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://elfiapoczta.pl' }}
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+        run: curl -fsS --max-time 120 "$SITE_URL/api/cron.php?key=$CRON_KEY"

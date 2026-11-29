@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420" preserveAspectRatio="xMidYMax slice">
+  <!-- księżyc -->
+  <circle cx="1180" cy="110" r="120" fill="#FCEFC4" opacity="0.07"/>
+  <circle cx="1180" cy="110" r="84" fill="#FCEFC4" opacity="0.1"/>
+  <circle cx="1180" cy="110" r="62" fill="#FCEFC4"/>
+  <circle cx="1160" cy="96" r="10" fill="#F1DFA6"/>
+  <circle cx="1198" cy="128" r="7" fill="#F1DFA6"/>
+
+  <!-- sanie z reniferami (sylwetka) -->
+  <g fill="#0E1A3A" transform="translate(1060 92) scale(0.9)">
+    <!-- renifer 1 -->
+    <ellipse cx="40" cy="20" rx="20" ry="8"/>
+    <path d="M56 16 L66 6 L70 8 L62 20 Z"/>
+    <path d="M66 6 L64 -6 M66 6 L72 -4 M64 -2 L60 -6" stroke="#0E1A3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M26 24 L18 36 M32 26 L30 38 M48 26 L56 36 M52 24 L62 32" stroke="#0E1A3A" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- renifer 2 -->
+    <ellipse cx="98" cy="26" rx="20" ry="8"/>
+    <path d="M114 22 L124 12 L128 14 L120 26 Z"/>
+    <path d="M124 12 L122 0 M124 12 L130 2 M122 4 L118 0" stroke="#0E1A3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M84 30 L76 42 M90 32 L88 44 M106 32 L114 42 M110 30 L120 38" stroke="#0E1A3A" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- uprząż -->
+    <path d="M150 40 Q120 34 100 26 Q70 20 44 20" stroke="#0E1A3A" stroke-width="1.6" fill="none"/>
+    <!-- sanie -->
+    <path d="M150 30 L200 30 Q214 30 214 44 L214 52 L150 52 Q142 52 142 44 Z"/>
+    <path d="M140 60 L222 60 Q232 60 234 50" stroke="#0E1A3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M156 52 L156 60 M206 52 L206 60" stroke="#0E1A3A" stroke-width="3"/>
+    <circle cx="190" cy="24" r="9"/>
+    <path d="M184 20 L196 8 L198 20 Z"/>
+  </g>
+
+  <!-- dalekie wzgórza -->
+  <path d="M0 290 Q180 222 400 270 T840 250 T1240 238 T1440 250 V420 H0 Z" fill="#1A2A57"/>
+  <g fill="#14224A">
+    <path d="M80 268 l18 -46 18 46 z"/><path d="M110 262 l14 -36 14 36 z"/>
+    <path d="M620 262 l16 -40 16 40 z"/><path d="M646 258 l12 -30 12 30 z"/>
+    <path d="M980 250 l16 -42 16 42 z"/><path d="M1010 246 l12 -32 12 32 z"/>
+    <path d="M1300 248 l16 -40 16 40 z"/>
+  </g>
+
+  <!-- warsztat Mikołaja -->
+  <g>
+    <rect x="236" y="246" width="190" height="104" fill="#6E3427"/>
+    <rect x="236" y="246" width="190" height="10" fill="#5A2A20"/>
+    <path d="M218 254 L331 182 L444 254 L430 262 L331 198 L232 262 Z" fill="#B42318"/>
+    <path d="M214 252 L331 176 L448 252 L440 256 L331 186 L222 256 Z" fill="#FFFFFF"/>
+    <rect x="380" y="196" width="22" height="40" fill="#5A2A20"/>
+    <rect x="376" y="190" width="30" height="10" rx="3" fill="#FFFFFF"/>
+    <!-- okna -->
+    <rect x="258" y="270" width="40" height="36" rx="4" fill="#F7C95C"/>
+    <path d="M278 270 V306 M258 288 H298" stroke="#6E3427" stroke-width="3"/>
+    <rect x="364" y="270" width="40" height="36" rx="4" fill="#F7C95C"/>
+    <path d="M384 270 V306 M364 288 H404" stroke="#6E3427" stroke-width="3"/>
+    <circle cx="331" cy="226" r="14" fill="#F7C95C"/>
+    <path d="M331 212 V240 M317 226 H345" stroke="#B42318" stroke-width="3"/>
+    <!-- drzwi -->
+    <path d="M314 350 V300 Q331 284 348 300 V350 Z" fill="#2F7D4F"/>
+    <circle cx="342" cy="324" r="3" fill="#E9B949"/>
+    <!-- wieniec -->
+    <circle cx="331" cy="304" r="9" fill="none" stroke="#256B42" stroke-width="5"/>
+    <circle cx="331" cy="296" r="3" fill="#B42318"/>
+  </g>
+
+  <!-- drugi domek -->
+  <g>
+    <rect x="520" y="282" width="120" height="74" fill="#7A3B2E"/>
+    <path d="M506 288 L580 240 L654 288 L646 294 L580 252 L514 294 Z" fill="#FFFFFF"/>
+    <rect x="540" y="300" width="30" height="26" rx="3" fill="#F7C95C"/>
+    <rect x="590" y="300" width="30" height="26" rx="3" fill="#F7C95C"/>
+  </g>
+
+  <!-- girlanda lampek -->
+  <path d="M426 258 Q474 290 520 286" stroke="#0E1A3A" stroke-width="2" fill="none"/>
+  <circle cx="440" cy="268" r="4.5" fill="#E9B949"/>
+  <circle cx="458" cy="277" r="4.5" fill="#EE5A4F"/>
+  <circle cx="476" cy="282" r="4.5" fill="#7FD1A3"/>
+  <circle cx="494" cy="285" r="4.5" fill="#E9B949"/>
+  <circle cx="510" cy="286" r="4.5" fill="#EE5A4F"/>
+
+  <!-- śnieg środkowy -->
+  <path d="M0 344 Q300 306 640 338 T1440 318 V420 H0 Z" fill="#DCE5F5"/>
+
+  <!-- choinki -->
+  <g>
+    <path d="M120 350 l40 -110 40 110 z" fill="#2F7D4F"/>
+    <path d="M130 316 l30 -76 30 76 z" fill="#256B42"/>
+    <path d="M136 280 l24 -40 24 40 q-24 8 -48 0z" fill="#FFFFFF"/>
+    <rect x="154" y="350" width="12" height="14" fill="#5A2A20"/>
+    <path d="M160 232 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#E9B949"/>
+  </g>
+  <g>
+    <path d="M700 344 l32 -86 32 86 z" fill="#2F7D4F"/>
+    <path d="M710 300 l22 -42 22 42 q-22 7 -44 0z" fill="#FFFFFF"/>
+  </g>
+  <g>
+    <path d="M770 350 l24 -64 24 64 z" fill="#256B42"/>
+    <path d="M778 316 l16 -30 16 30 q-16 6 -32 0z" fill="#FFFFFF"/>
+  </g>
+  <g>
+    <path d="M1290 340 l38 -100 38 100 z" fill="#2F7D4F"/>
+    <path d="M1302 296 l26 -56 26 56 q-26 8 -52 0z" fill="#FFFFFF"/>
+  </g>
+  <g>
+    <path d="M1370 346 l26 -70 26 70 z" fill="#256B42"/>
+    <path d="M1378 308 l18 -32 18 32 q-18 6 -36 0z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- bałwanek -->
+  <g>
+    <circle cx="1000" cy="352" r="26" fill="#FFFFFF"/>
+    <circle cx="1000" cy="312" r="18" fill="#FFFFFF"/>
+    <circle cx="994" cy="308" r="2.4" fill="#1D2433"/>
+    <circle cx="1006" cy="308" r="2.4" fill="#1D2433"/>
+    <path d="M1000 314 l14 4 -14 2z" fill="#E98A3A"/>
+    <path d="M984 324 Q1000 332 1016 324 L1016 330 Q1000 338 984 330 Z" fill="#B42318"/>
+    <rect x="986" y="286" width="28" height="10" rx="2" fill="#1D2433"/>
+    <rect x="990" y="270" width="20" height="18" rx="2" fill="#1D2433"/>
+  </g>
+
+  <!-- śnieg przedni -->
+  <path d="M0 384 Q360 352 760 380 T1440 370 V420 H0 Z" fill="#FFFFFF"/>
+</svg>

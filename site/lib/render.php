@@ -1,0 +1,114 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/core.php';
+
+function tresc_listow(): array
+{
+    static $t = null;
+    return $t ??= require __DIR__ . '/listy-tresc.php';
+}
+
+/** Podstawia dane dziecka i odmienia formy {córka|syn}. Zwraca bezpieczny HTML. */
+function personalizuj(string $tekst, array $d): string
+{
+    $czysc = fn(string $s): string => h(str_replace(['{', '}', '|'], '', $s));
+    $dom = [
+        'o1' => '{byłaś|byłeś} w tym roku bardzo {dzielna|dzielny}',
+        'o2' => 'zawsze {pomagałaś|pomagałeś} innym',
+        'o3' => '{byłaś|byłeś} {miła|miły} dla wszystkich w domu',
+    ];
+    $out = h($tekst);
+    $out = strtr($out, [
+        '{IMIE}' => $czysc($d['imie']),
+        '{WOLACZ}' => $czysc($d['wolacz']),
+        '{O1}' => $d['o1'] !== '' ? $czysc($d['o1']) : $dom['o1'],
+        '{O2}' => $d['o2'] !== '' ? $czysc($d['o2']) : $dom['o2'],
+        '{O3}' => $d['o3'] !== '' ? $czysc($d['o3']) : $dom['o3'],
+    ]);
+    $idx = $d['plec'] === 's' ? 2 : 1;
+    $out = preg_replace_callback('/\{([^{}|]*)\|([^{}|]*)\}/u', fn($m) => $m[$idx], $out);
+    $out = preg_replace('/\*\*(.+?)\*\*/u', '<strong>$1</strong>', $out);
+    $out = preg_replace('/\*(.+?)\*/us', '<em>$1</em>', $out);
+    return nl2br($out, false);
+}
+
+function html_listu(array $wpis, array $d, string $klucz): string
+{
+    $L = tresc_listow();
+    $l = $wpis['typ'] === 'startowy' ? $L['startowy'] : $L[$wpis['dzien']];
+    $p = fn(string $s) => personalizuj($s, $d);
+    $html = '<section class="kartka list" id="' . h($klucz) . '">';
+    $html .= '<div class="ramka"></div><div class="ramka2"></div>';
+    $html .= '<header><div><div class="nad">Warsztat Świętego Mikołaja · Laponia</div><div class="marka">Elfia Poczta</div>'
+        . '<div class="data">' . (int)$wpis['dzien'] . ' grudnia</div></div>'
+        . '<img class="elf" src="assets/psotek.svg" alt=""></header><hr>';
+    $html .= '<div class="pismo"><div class="powitanie">' . $p($l['powitanie']) . '</div>';
+    foreach ($l['akapity'] as $a) {
+        $html .= '<p>' . $p($a) . '</p>';
+    }
+    $html .= '</div>';
+    $html .= '<div class="misja"><div class="etykieta">' . h($l['misja_etykieta'] ?? 'Misja na dziś') . '</div><div>'
+        . $p(ucfirst_pl($l['misja'])) . '</div><div class="check"><span></span>Misja wykonana!</div></div>';
+    $html .= '<div class="podpis">' . $p($l['podpis']) . '</div>';
+    if (!empty($l['ps'])) {
+        $html .= '<div class="ps">P.S. ' . $p($l['ps']) . '</div>';
+    }
+    if (!empty($l['dla_rodzica'])) {
+        $html .= '<div class="rodzic">Dla rodzica: ' . h($l['dla_rodzica']) . '</div>';
+    }
+    $html .= '<footer><span>Elfia Poczta · ' . h($l['tytul']) . '</span><span class="stempel">POCZTA<br><b>LAPONIA</b><br>' . ROK . '</span></footer>';
+    return $html . '</section>';
+}
+
+function ucfirst_pl(string $s): string
+{
+    return mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);
+}
+
+function html_legitymacji(array $d, int $nr): string
+{
+    return '<section class="kartka dodatki"><h2 class="tytul-dodatku">Legitymacja do wycięcia</h2>'
+        . '<div class="legit"><div class="foto">Tu wklej lub narysuj swoje zdjęcie</div><div class="dane">'
+        . '<div class="nad zl">Warsztat Świętego Mikołaja</div><div class="legit-tytul">Legitymacja Pomocnika Mikołaja</div>'
+        . '<div class="pole"><span>Imię</span><b class="reka">' . h($d['imie']) . '</b></div>'
+        . '<div class="pole"><span>Stopień</span><b>Pomocnik Pierwszej Gwiazdki</b></div>'
+        . '<div class="pole"><span>Ważna do</span><b>24.12.' . ROK . '</b></div>'
+        . '<div class="pole"><span>Numer</span><b>' . ROK . '-' . str_pad((string)$nr, 4, '0', STR_PAD_LEFT) . '</b></div>'
+        . '<div class="legit-podpis"><span class="reka">Psotek</span><img src="assets/logo.svg" alt=""></div></div></div>'
+        . '<h2 class="tytul-dodatku">Mapa warsztatu Mikołaja</h2>' . mapa_svg() . '</section>';
+}
+
+function html_certyfikatu(array $d): string
+{
+    $p = fn(string $s) => personalizuj($s, $d);
+    return '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
+        . '<img class="elf-cert" src="assets/psotek.svg" alt="">'
+        . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
+        . '<div class="cert-tytul">CERTYFIKAT</div><div class="cert-pod">Lista Grzecznych Dzieci · Adwent ' . ROK . '</div>'
+        . '<div class="cert-tekst">Niniejszym potwierdzam, że</div><div class="cert-imie">' . h($d['imie']) . '</div>'
+        . '<div class="cert-tekst">' . $p('przez cały grudzień {wykonywała|wykonywał} misje dobroci, {pomagała|pomagał} w domu i {była|był} dla innych {dobra|dobry}, i zostaje {wpisana|wpisany} na Listę Grzecznych Dzieci.') . '</div>'
+        . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
+        . '<div class="pieczec">LAPONIA<b>P</b>24.12.' . ROK . '</div>'
+        . '<div><span class="reka">Psotek</span><i></i>Świadek: elf Psotek</div></div></section>';
+}
+
+function mapa_svg(): string
+{
+    $miejsca = [
+        [110, 300, 'Hala Zabawek', '#B42318'],
+        [300, 360, 'Fabryka Pierników', '#C2622D'],
+        [470, 250, 'Stajnia Reniferów', '#2F7D4F'],
+        [300, 160, 'Dom Mikołaja', '#1F2A55'],
+        [520, 90, 'Wieża Listów', '#E9B949'],
+        [120, 110, 'Szkoła Latania', '#256B42'],
+    ];
+    $s = '<svg class="mapa" viewBox="0 0 640 440" role="img" aria-label="Mapa warsztatu Mikołaja">'
+        . '<rect x="0" y="0" width="640" height="440" rx="18" fill="#FFF8E6" stroke="#C9B48A" stroke-width="2"/>'
+        . '<path d="M110 300 C180 380 240 380 300 360 S440 300 470 250 S360 170 300 160 S420 60 520 90 M300 160 C220 120 170 100 120 110" fill="none" stroke="#B42318" stroke-width="3" stroke-dasharray="8 8"/>';
+    foreach ($miejsca as [$x, $y, $n, $k]) {
+        $s .= '<circle cx="' . $x . '" cy="' . $y . '" r="22" fill="' . $k . '"/><circle cx="' . $x . '" cy="' . $y . '" r="9" fill="#FFFDF7"/>'
+            . '<text x="' . $x . '" y="' . ($y + 46) . '" text-anchor="middle" font-family="Caveat, cursive" font-size="26" font-weight="700" fill="#1F2A55">' . h($n) . '</text>';
+    }
+    return $s . '<text x="600" y="420" text-anchor="end" font-family="Caveat, cursive" font-size="22" fill="#6B5A3A">rys. elf Psotek</text></svg>';
+}
