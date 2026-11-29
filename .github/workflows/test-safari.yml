@@ -14,10 +14,9 @@ jobs:
           python -m playwright install --with-deps webkit >/dev/null
           python testy/safari.py "http://elfiapoczta.pl/index.html?t=$(date +%s)"
           ls testy
-      - name: Zapisz zrzuty na gałęzi testy-zrzuty
+      - name: Zapisz zrzuty w repozytorium
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -B testy-zrzuty
           git add testy
           git commit -qm "Zrzuty z WebKit"
-          git push -f origin testy-zrzuty
+          git pull -q --rebase && git push
