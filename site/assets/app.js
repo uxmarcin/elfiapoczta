@@ -136,3 +136,139 @@
     });
   }
 })();
+
+// ===== Magia: lampki, gwiazdki, odliczanie, kalendarz, odsłanianie sekcji =====
+(function () {
+  'use strict';
+
+  // Lampki na sznurku
+  var lampki = document.getElementById('lampki');
+  if (lampki) {
+    var kolory = ['#E9B949', '#EE5A4F', '#7FD1A3', '#8FB8FF'];
+    var ile = window.innerWidth < 720 ? 11 : 24;
+    var d = 'M0 6';
+    for (var i = 0; i < ile; i++) {
+      var x0 = (i / ile) * 100, x1 = ((i + 1) / ile) * 100;
+      d += ' Q' + ((x0 + x1) / 2).toFixed(2) + ' 30 ' + x1.toFixed(2) + ' 6';
+    }
+    lampki.innerHTML = '<svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#2B3B6B" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+    for (var j = 0; j < ile; j++) {
+      var l = document.createElement('span');
+      l.className = 'lampka';
+      l.style.left = (((j + 0.5) / ile) * 100) + '%';
+      l.style.top = '42%';
+      l.style.background = l.style.color = kolory[j % kolory.length];
+      l.style.animationDelay = (-(j * 0.37) % 2.4).toFixed(2) + 's';
+      lampki.appendChild(l);
+    }
+  }
+
+  // Migoczące gwiazdki
+  var snieg = document.getElementById('snieg');
+  if (snieg) {
+    for (var g = 0; g < 26; g++) {
+      var s = document.createElement('span');
+      s.className = 'gwiazdka';
+      s.style.left = ((g * 53) % 100) + '%';
+      s.style.top = (4 + (g * 29) % 48) + '%';
+      s.style.animationDelay = (-(g * 0.61) % 3).toFixed(2) + 's';
+      snieg.appendChild(s);
+    }
+  }
+
+  // Odliczanie (czas polski, zimowy: UTC+1)
+  var box = document.getElementById('odliczanie');
+  if (box) {
+    var cele = [
+      ['Pierwszy list od Psotka za:', Date.parse('2026-12-01T00:00:00+01:00')],
+      ['Do Mikołajek zostało:', Date.parse('2026-12-06T00:00:00+01:00')],
+      ['Do Wigilii zostało:', Date.parse('2026-12-24T00:00:00+01:00')]
+    ];
+    var dwa = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tik = function () {
+      var teraz = Date.now(), cel = null;
+      for (var c = 0; c < cele.length; c++) { if (cele[c][1] > teraz) { cel = cele[c]; break; } }
+      if (!cel) { box.hidden = true; return; }
+      var sek = Math.floor((cel[1] - teraz) / 1000);
+      document.getElementById('odl-etykieta').textContent = cel[0];
+      document.getElementById('odl-d').textContent = Math.floor(sek / 86400);
+      document.getElementById('odl-h').textContent = dwa(Math.floor(sek % 86400 / 3600));
+      document.getElementById('odl-m').textContent = dwa(Math.floor(sek % 3600 / 60));
+      document.getElementById('odl-s').textContent = dwa(sek % 60);
+      box.hidden = false;
+    };
+    tik();
+    setInterval(tik, 1000);
+  }
+
+  // Kalendarz adwentowy
+  var kal = document.getElementById('kalendarz');
+  if (kal) {
+    var dni = [
+      ['Psotek się przedstawia', 'Pierwszy list, mapa warsztatu i legitymacja Pomocnika Mikołaja z imieniem dziecka.'],
+      ['Wycieczka po warsztacie', 'Hala Zabawek, Fabryka Pierników i Wieża Listów. Misja: sprzątanie zabawek na czas.'],
+      ['Kometka ma katar', 'Reniferka kicha tak, że spadają bombki. Misja: zatroszcz się dziś o kogoś w domu.'],
+      ['Fabryka Pierników', 'Psotek zjadł „tylko siedem” pierników. Misja: pomoc w kuchni.'],
+      ['Jutro Mikołajki!', 'Mikołaj pakuje sanie na próbną trasę. Misja: wyczyść buty i postaw je przy drzwiach.'],
+      ['Mikołajki', 'Buty lśniły jak gwiazdy! A Psotek został sam w warsztacie i coś poszło nie tak…'],
+      ['Wielkie sprzątanie', 'Góra papieru w kropki po sam sufit. O tym, że przyznanie się do błędu nie boli.'],
+      ['Szkoła latania', 'Młode renifery uczą się startować. Misja: trening renifera, czyli skoki i przysiady.'],
+      ['Wieża Listów', 'Mikołaj czyta listy przy kominku i wspomina Twoje dziecko po imieniu.'],
+      ['Elfi szyfr', 'Tajna wiadomość od Mikołaja zapisana liczbami. Do rozszyfrowania razem.'],
+      ['Wielka Księga', 'Złota gwiazdka za coś, z czego dziecko jest dumne. Misja: laurka dla babci lub dziadka.'],
+      ['Zawody bałwanów', 'Bombka pomalował bałwana na różowo. Misja: ulep bałwana, choćby ze skarpetki.'],
+      ['Zaginął Złoty Dzwoneczek!', 'ALARM w warsztacie! Bez dzwoneczka sanie nie wystartują. Początek śledztwa.'],
+      ['Podejrzani', 'Reniferka Kometka, elf Bombka i kot Mruczek. Kto zabrał dzwoneczek?'],
+      ['Zagadka dla detektywa', 'Wierszyk-wskazówka znaleziony na miejscu zdarzenia. Dziecko rozwiązuje zagadkę.'],
+      ['Zagadka rozwiązana!', 'Dzwoneczek odnaleziony, a dziecko dostaje złotą lupę detektywa w Wielkiej Księdze.'],
+      ['Choinka w warsztacie', 'Każdy elf wiesza ozdobę, którą zrobił sam. Misja: własna ozdoba na choinkę.'],
+      ['Trema', 'Psotek ma trzymać mapę w saniach i się boi. O odwadze, prosto i ciepło.'],
+      ['Kolędy w warsztacie', 'Mikołaj gra na akordeonie, Kometka buczy basem. Misja: wspólne kolędowanie.'],
+      ['Pakowanie prezentów', 'Na półce „Polska” mignęło znajome imię… Misja: mały prezent dla kogoś z rodziny.'],
+      ['Najkrótszy dzień', 'Zorza polarna nad Laponią. Misja: kolacja przy lampkach i rozmowa o całym roku.'],
+      ['Ostatnie sprawdzanie', 'Mikołaj liczy gwiazdki w Wielkiej Księdze i uśmiecha się bardzo szeroko.'],
+      ['Wolne miejsce przy stole', 'O polskim zwyczaju dodatkowego nakrycia dla niespodziewanego gościa.'],
+      ['Pierwsza gwiazdka', 'Pożegnanie Psotka, opłatek i certyfikat z Listy Grzecznych Dzieci z podpisem Mikołaja.']
+    ];
+    var gwiazda = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z" fill="#B42318"/></svg>';
+    var opis = document.getElementById('kal-opis');
+    var pokaz = function (n, btn) {
+      kal.querySelectorAll('.okno').forEach(function (o) { o.classList.remove('wybrane'); o.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('otwarte', 'wybrane');
+      btn.setAttribute('aria-pressed', 'true');
+      document.getElementById('kal-data').textContent = n + ' grudnia';
+      document.getElementById('kal-tytul').textContent = dni[n - 1][0];
+      document.getElementById('kal-tekst').textContent = dni[n - 1][1];
+      opis.classList.remove('zmiana');
+      void opis.offsetWidth;
+      opis.classList.add('zmiana');
+    };
+    dni.forEach(function (_, idx) {
+      var n = idx + 1;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'okno' + (n === 6 || n === 24 ? ' wazne' : '');
+      b.setAttribute('aria-label', n + ' grudnia: ' + dni[idx][0]);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="srodek">' + gwiazda + '</span><span class="drzwi">' + n + '</span>';
+      b.addEventListener('click', function () { pokaz(n, b); });
+      kal.appendChild(b);
+    });
+    kal.firstElementChild.classList.add('otwarte', 'wybrane');
+  }
+
+  // Odsłanianie sekcji przy przewijaniu
+  var cele2 = document.querySelectorAll('.naglowek, .karta, .mini, .pakiet, .kalendarz-box, .cechy, .ups, .formularz, .faq details, .final');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (wpisy) {
+      wpisy.forEach(function (w) {
+        if (w.isIntersecting) { w.target.classList.add('widac'); io.unobserve(w.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    cele2.forEach(function (el, k) {
+      el.classList.add('odslon');
+      el.style.transitionDelay = ((k % 3) * 90) + 'ms';
+      io.observe(el);
+    });
+  }
+})();

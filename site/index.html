@@ -14,12 +14,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/magia.css">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
 
 <header class="hero">
   <img class="scena" src="assets/scena.svg" alt="" aria-hidden="true">
+  <div class="zorza" aria-hidden="true"></div>
   <div class="snieg" id="snieg" aria-hidden="true"></div>
+  <div class="lampki" id="lampki" aria-hidden="true"></div>
   <nav class="nav wrap" aria-label="Główna">
     <a href="./" class="logo"><img src="assets/logo.svg" alt="">Elfia Poczta</a>
     <div class="nav-links">
@@ -46,8 +50,17 @@
           </div>
         </div>
       </div>
+      <div class="odliczanie" id="odliczanie" hidden>
+        <span class="odl-etykieta" id="odl-etykieta"></span>
+        <div class="odl-pola" role="timer" aria-live="off">
+          <div><b id="odl-d">0</b><span>dni</span></div>
+          <div><b id="odl-h">00</b><span>godz.</span></div>
+          <div><b id="odl-m">00</b><span>min</span></div>
+          <div><b id="odl-s">00</b><span>sek.</span></div>
+        </div>
+      </div>
       <div class="cta-row">
-        <a href="#zamow" class="btn btn-red">Zamów listy od Psotka</a>
+        <a href="#zamow" class="btn btn-red btn-blysk">Zamów listy od Psotka</a>
         <span>od <strong>19 zł</strong> · PDF do druku + e-mail co wieczór</span>
       </div>
     </div>
@@ -105,11 +118,16 @@
       <h2 class="h2">24 listy, jedna wielka historia. Z polską Wigilią w finale.</h2>
       <p class="lead">Każdy list to kolejny odcinek przygód w warsztacie. Dziecko czeka na następny dzień jak na kolejny odcinek bajki.</p>
     </div>
-    <div class="dni">
-      <div class="dzien"><span class="data">1 grudnia</span><h3>Psotek się przedstawia</h3><p>Pierwszy list, mapa warsztatu i legitymacja Pomocnika Mikołaja z imieniem dziecka.</p></div>
-      <div class="dzien"><span class="data">6 grudnia</span><h3>Mikołajki!</h3><p>Mikołaj rusza w próbną trasę, a Psotek zostaje sam w warsztacie. Co mogło pójść nie tak?</p></div>
-      <div class="dzien"><span class="data">13–16 grudnia</span><h3>Zaginiony dzwoneczek</h3><p>Śledztwo z podejrzanymi i zagadką do rozwiązania w domu.</p></div>
-      <div class="dzien ciemny"><span class="data">24 grudnia</span><h3>Pierwsza gwiazdka</h3><p>Pożegnanie Psotka i certyfikat z Listy Grzecznych Dzieci z podpisem Mikołaja.</p></div>
+    <div class="kalendarz-box">
+      <div class="kal-naglowek">
+        <h3>Zajrzyj do kalendarza Psotka</h3>
+        <p>Kliknij okienko i zobacz, o czym będzie list tego dnia.</p>
+      </div>
+      <div class="kalendarz" id="kalendarz"></div>
+      <div class="kal-opis" id="kal-opis" aria-live="polite">
+        <img src="assets/psotek.svg" alt="" width="72">
+        <div><span class="data" id="kal-data">1 grudnia</span><h3 id="kal-tytul">Psotek się przedstawia</h3><p id="kal-tekst">Pierwszy list, mapa warsztatu i legitymacja Pomocnika Mikołaja z imieniem dziecka.</p></div>
+      </div>
     </div>
     <div class="cechy">
       <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>24 listy z imieniem i historią dziecka</span>
