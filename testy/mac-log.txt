@@ -1,0 +1,3 @@
+{'sw': 1225, 'cw': 1225, 'sh': 10346, 'ukryte': 3, 'wszystkie': 35}
+info: Successfully preconnected to https://fonts.gstatic.com/
+info: Successfully preconnected to https://fonts.googleapis.com/
