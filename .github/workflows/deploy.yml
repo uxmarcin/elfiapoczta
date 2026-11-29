@@ -58,8 +58,8 @@ jobs:
           if [ -z "$FTP_DIR" ]; then
             ROOT=$(lftp -c "$BASE $OPEN cls -1 ./" || true)
             echo "Katalog konta FTP zawiera:"; echo "$ROOT"
-            if echo "$ROOT" | grep -qx 'public_html/'; then FTP_DIR='./public_html/';
-            elif echo "$ROOT" | grep -qx 'domains/'; then FTP_DIR='./domains/elfiapoczta.pl/public_html/';
+            if echo "$ROOT" | grep -qxE '(\./)?public_html/?'; then FTP_DIR='./public_html/';
+            elif echo "$ROOT" | grep -qxE '(\./)?domains/?'; then FTP_DIR='./domains/elfiapoczta.pl/public_html/';
             else FTP_DIR='./'; fi
           fi
           echo "Wysyłam do: $FTP_DIR"
