@@ -42,16 +42,23 @@ jobs:
           '
           php -l site/inc/config.php
 
-      - name: Wyślij pliki na FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ vars.TMP_FTP_SERVER || 's65.cyber-folks.pl' }}
-          username: ${{ vars.TMP_FTP_USERNAME || 'ftp@uxaudyt.pl' }}
-          password: ${{ secrets.TMP_FTP_PASSWORD }}
-          protocol: ${{ vars.TMP_FTP_PROTOCOL || 'ftps' }}
-          local-dir: ./site/
-          server-dir: ${{ vars.TMP_FTP_DIR || './elfy/' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            inc/config.sample.php
+      - name: Wyślij pliki na FTP (szyfrowane, lftp)
+        env:
+          FTP_SERVER: ${{ vars.TMP_FTP_SERVER || 's65.cyber-folks.pl' }}
+          FTP_USERNAME: ${{ vars.TMP_FTP_USERNAME || 'ftp@uxaudyt.pl' }}
+          FTP_DIR: ${{ vars.TMP_FTP_DIR || './elfy/' }}
+          LFTP_PASSWORD: ${{ secrets.TMP_FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -c "
+            set cmd:fail-exit yes;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set net:max-retries 4;
+            set net:reconnect-interval-base 5;
+            set net:timeout 25;
+            open --env-password -u \"$FTP_USERNAME\" \"ftp://$FTP_SERVER\";
+            mkdir -p -f \"$FTP_DIR\";
+            mirror -R --verbose --parallel=2 --exclude-glob .git* --exclude config.sample.php ./site/ \"$FTP_DIR\";
+          "
