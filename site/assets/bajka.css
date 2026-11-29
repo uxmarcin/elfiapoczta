@@ -279,3 +279,17 @@ a{color:var(--czerwien)}a:hover{color:var(--czerwien-ciemna)}
 .okno .drzwi{transition:transform .6s cubic-bezier(.3,.8,.3,1),opacity .45s ease .15s}
 .okno.otwarte .drzwi{transform:perspective(500px) rotateY(-80deg);opacity:0}
 .plec-karty label{background:#FFFBF3}
+
+/* ===== stabilny układ we wszystkich przeglądarkach (Safari) ===== */
+img{max-width:100%}
+.cennik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.pakiet,.krok,.mini,.rodzice>*,.srodek-uklad>*,.podglad-uklad>*,.kal-opis>div{min-width:0}
+.pakiet-obraz{width:100%;min-width:0;max-width:100%}
+.pakiet-obraz img{display:block;width:100%;max-width:100%;height:100%;object-fit:cover}
+.pakiet-obraz.spot img{height:100%;object-fit:contain}
+.krok .obrazek img{width:100%;height:100%}
+.obrazek-spot img{width:100%;height:100%;object-fit:contain}
+.podglad-elf{max-width:100%;height:auto}
+.ups-obraz{max-width:40vw;height:auto}
+.hero-obraz img,.final-obraz img,.kraina-obraz img{max-width:none}
+@media (max-width:980px){.cennik{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
