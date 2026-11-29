@@ -6,21 +6,21 @@
 return [
     1 => [
         'tytul' => 'Psotek się przedstawia',
-        'powitanie' => 'Hej, {IMIE}!',
+        'powitanie' => '{Kochana|Kochany} {WOLACZ}!',
         'akapity' => [
-            'Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Mikołaj osobiście przydzielił mnie do Ciebie, więc od dziś piszę codziennie aż do Wigilii!',
-            'U nas straszne zamieszanie: reniferka Kometka zjadła pół instrukcji składania sań, a elf Bombka pomalował prezenty na różowo. Ale cii… to tajemnica.',
-            'Słyszałem, że {O1}. Mikołaj zapisał to złotym piórem w Wielkiej Księdze!',
+            'Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Mam rude włosy, piegi na nosie i czapkę, która ciągle zsuwa mi się na oczy. Dlatego czasem wpadam na drzwi.',
+            'Mikołaj dał mi dziś bardzo ważne zadanie: mam pisać do Ciebie aż do Wigilii. U nas już pada śnieg, a z Fabryki Pierników tak ładnie pachnie, że renifery stoją pod oknem i wąchają.',
+            'Słyszałem, że {O1}. Powiedziałem o tym Mikołajowi. Pokiwał głową, uśmiechnął się w brodę i coś zapisał w Wielkiej Księdze.',
         ],
-        'misja' => 'narysuj swój wymarzony prezent i zostaw rysunek przy oknie. W nocy zabiorę go do Mikołaja.',
-        'podpis' => 'Twój Psotek',
-        'ps' => 'Do listu dołączam mapę warsztatu i Twoją legitymację Pomocnika Mikołaja. Pilnuj jej!',
+        'misja' => 'pomóż nakryć do kolacji. Elfy mówią, że widelec położony z uśmiechem waży mniej.',
+        'podpis' => "Ściskam Cię mocno,\nTwój Psotek",
+        'ps' => 'Jutro pokażę Ci nasz warsztat. Uprzedzam, że mieszka tam reniferka Kometka, która zjada papier. Jeśli ten list ma nadgryziony róg, to już wiesz, czyja to sprawka. A do listu dołączam mapę warsztatu i Twoją legitymację Pomocnika Mikołaja!',
     ],
     2 => [
         'tytul' => 'Wycieczka po warsztacie',
         'powitanie' => 'Dzień dobry, {WOLACZ}!',
         'akapity' => [
-            'Twój rysunek już wisi na tablicy w pokoju Mikołaja. Powiedział, że to najpiękniejszy prezent, jaki dziś widział!',
+            'Mikołaj usłyszał, jak ładnie {nakryłaś|nakryłeś} wczoraj do kolacji, i aż mu się wąsy podkręciły z radości!',
             'Dziś oprowadzę Cię po warsztacie. Spójrz na mapę: na dole jest Hala Zabawek, obok Fabryka Pierników, a na samej górze Wieża Listów, gdzie trafiają listy od dzieci z całego świata. Ja śpię w szufladzie z kokardkami. Jest bardzo miękko.',
             'W warsztacie obowiązuje jedna zasada: każdy elf po pracy odkłada narzędzia na miejsce. Nawet ja (no, prawie zawsze).',
         ],

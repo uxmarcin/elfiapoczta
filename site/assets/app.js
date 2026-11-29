@@ -95,15 +95,15 @@
   function pierwszeDziecko() { return lista ? lista.querySelector('.dziecko') : null; }
   if (podgladImie) {
     podgladImie.addEventListener('input', function () {
-      var v = podgladImie.value.trim() || 'Zosia';
+      var v = podgladImie.value.trim() || 'Zosiu';
       document.querySelectorAll('[data-imie]').forEach(function (el) { el.textContent = v; });
       var k = pierwszeDziecko();
-      if (k && !recznie) { k.querySelector('[data-name="imie"]').value = podgladImie.value.trim(); }
+      if (k && !recznie) { k.querySelector('[data-name="wolacz"]').value = podgladImie.value.trim(); }
     });
   }
   if (lista) {
     lista.addEventListener('input', function (e) {
-      if (e.target.getAttribute('data-name') === 'imie') { recznie = true; }
+      if (e.target.getAttribute('data-name') === 'wolacz') { recznie = true; }
     });
   }
   document.querySelectorAll('[data-plec]').forEach(function (b) {
@@ -180,9 +180,9 @@
   var box = document.getElementById('odliczanie');
   if (box) {
     var cele = [
-      ['Pierwszy list od Psotka za:', Date.parse('2026-12-01T00:00:00+01:00')],
-      ['Do Mikołajek zostało:', Date.parse('2026-12-06T00:00:00+01:00')],
-      ['Do Wigilii zostało:', Date.parse('2026-12-24T00:00:00+01:00')]
+      ['Pierwszy list od Psotka przyjdzie za:', Date.parse('2026-12-01T00:00:00+01:00')],
+      ['Psotek przypomina o czystych butach. Mikołajki za:', Date.parse('2026-12-06T00:00:00+01:00')],
+      ['Do pierwszej gwiazdki zostało:', Date.parse('2026-12-24T00:00:00+01:00')]
     ];
     var dwa = function (n) { return (n < 10 ? '0' : '') + n; };
     var tik = function () {
@@ -205,30 +205,30 @@
   var kal = document.getElementById('kalendarz');
   if (kal) {
     var dni = [
-      ['Psotek się przedstawia', 'Pierwszy list, mapa warsztatu i legitymacja Pomocnika Mikołaja z imieniem dziecka.'],
-      ['Wycieczka po warsztacie', 'Hala Zabawek, Fabryka Pierników i Wieża Listów. Misja: sprzątanie zabawek na czas.'],
-      ['Kometka ma katar', 'Reniferka kicha tak, że spadają bombki. Misja: zatroszcz się dziś o kogoś w domu.'],
-      ['Fabryka Pierników', 'Psotek zjadł „tylko siedem” pierników. Misja: pomoc w kuchni.'],
-      ['Jutro Mikołajki!', 'Mikołaj pakuje sanie na próbną trasę. Misja: wyczyść buty i postaw je przy drzwiach.'],
-      ['Mikołajki', 'Buty lśniły jak gwiazdy! A Psotek został sam w warsztacie i coś poszło nie tak…'],
-      ['Wielkie sprzątanie', 'Góra papieru w kropki po sam sufit. O tym, że przyznanie się do błędu nie boli.'],
-      ['Szkoła latania', 'Młode renifery uczą się startować. Misja: trening renifera, czyli skoki i przysiady.'],
+      ['Dzień dobry, tu Psotek', 'Najmłodszy elf poprawia czapkę, przedstawia się i obiecuje pisać codziennie aż do Wigilii.'],
+      ['Wycieczka po warsztacie', 'Hala Zabawek, Fabryka Pierników i Wieża Listów. A Psotek śpi w szufladzie z kokardkami.'],
+      ['Kometka ma katar', 'Reniferka kicha tak głośno, że z półek spadają bombki. Trzeba się kimś zaopiekować.'],
+      ['Fabryka Pierników', 'Psotek miał tylko układać pierniki na blasze. Zjadł siedem. Może osiem.'],
+      ['Buty na błysk', 'Jutro Mikołajki, więc buty przy drzwiach mają lśnić jak sopelki.'],
+      ['Mikołajki', 'Mikołaj wraca nad ranem, a Psotek zostaje sam z Bombką i jednym bardzo złym guzikiem.'],
+      ['Kropki, wszędzie kropki', 'Warsztat zasypany papierem w kropki aż po sufit. Sprzątają wszyscy razem.'],
+      ['Szkoła latania', 'Młode renifery uczą się startować, a Kometka ląduje prosto w zaspie.'],
       ['Wieża Listów', 'Mikołaj czyta listy przy kominku i wspomina Twoje dziecko po imieniu.'],
-      ['Elfi szyfr', 'Tajna wiadomość od Mikołaja zapisana liczbami. Do rozszyfrowania razem.'],
-      ['Wielka Księga', 'Złota gwiazdka za coś, z czego dziecko jest dumne. Misja: laurka dla babci lub dziadka.'],
-      ['Zawody bałwanów', 'Bombka pomalował bałwana na różowo. Misja: ulep bałwana, choćby ze skarpetki.'],
-      ['Zaginął Złoty Dzwoneczek!', 'ALARM w warsztacie! Bez dzwoneczka sanie nie wystartują. Początek śledztwa.'],
-      ['Podejrzani', 'Reniferka Kometka, elf Bombka i kot Mruczek. Kto zabrał dzwoneczek?'],
-      ['Zagadka dla detektywa', 'Wierszyk-wskazówka znaleziony na miejscu zdarzenia. Dziecko rozwiązuje zagadkę.'],
-      ['Zagadka rozwiązana!', 'Dzwoneczek odnaleziony, a dziecko dostaje złotą lupę detektywa w Wielkiej Księdze.'],
-      ['Choinka w warsztacie', 'Każdy elf wiesza ozdobę, którą zrobił sam. Misja: własna ozdoba na choinkę.'],
-      ['Trema', 'Psotek ma trzymać mapę w saniach i się boi. O odwadze, prosto i ciepło.'],
-      ['Kolędy w warsztacie', 'Mikołaj gra na akordeonie, Kometka buczy basem. Misja: wspólne kolędowanie.'],
-      ['Pakowanie prezentów', 'Na półce „Polska” mignęło znajome imię… Misja: mały prezent dla kogoś z rodziny.'],
-      ['Najkrótszy dzień', 'Zorza polarna nad Laponią. Misja: kolacja przy lampkach i rozmowa o całym roku.'],
-      ['Ostatnie sprawdzanie', 'Mikołaj liczy gwiazdki w Wielkiej Księdze i uśmiecha się bardzo szeroko.'],
-      ['Wolne miejsce przy stole', 'O polskim zwyczaju dodatkowego nakrycia dla niespodziewanego gościa.'],
-      ['Pierwsza gwiazdka', 'Pożegnanie Psotka, opłatek i certyfikat z Listy Grzecznych Dzieci z podpisem Mikołaja.']
+      ['Elfi szyfr', 'Tajna wiadomość z samych liczb. Odczyta ją tylko prawdziwy Pomocnik Mikołaja.'],
+      ['Wielka Księga', 'Przy imieniu Twojego dziecka błyszczy nowa złota gwiazdka.'],
+      ['Zawody bałwanów', 'Bombka maluje bałwana na różowo, a Kometka zjada wszystkie marchewki.'],
+      ['Dzwoneczek zaginął', 'Ze sań zniknął Złoty Dzwoneczek, a bez niego nie wzniosą się nawet na centymetr.'],
+      ['Lista podejrzanych', 'Kometka, Bombka, a może kot Mruczek? Psotek notuje i prosi o pomoc w śledztwie.'],
+      ['Zagadka dla detektywa', 'Na miejscu zdarzenia leży karteczka z wierszykiem. Trzeba ją rozgryźć.'],
+      ['Znalazł się', 'Dzwoneczek spał w kłębku włóczki Mruczka, a Mruczek udaje, że pierwsze słyszy.'],
+      ['Choinka w warsztacie', 'Każdy elf wiesza ozdobę zrobioną własnymi rękami. Psotka jest trochę krzywa.'],
+      ['Trema Psotka', 'Psotek będzie trzymał mapę w saniach i trzęsą mu się kolana.'],
+      ['Kolędy przy kominku', 'Mikołaj gra na akordeonie, a Kometka buczy basem, trochę fałszuje, za to z serca.'],
+      ['Pakowanie prezentów', 'Kilometry wstążki, a na półce „Polska” mignęło jedno znajome imię.'],
+      ['Najkrótszy dzień', 'Nad Laponią tańczy zorza, a elfy zapalają w oknach wszystkie lampiony.'],
+      ['Ostatnie sprawdzanie', 'Mikołaj liczy gwiazdki w Wielkiej Księdze i uśmiecha się w brodę.'],
+      ['Wolne miejsce przy stole', 'Psotek pyta, czy u Was też zostawia się nakrycie dla niespodziewanego gościa.'],
+      ['Pierwsza gwiazdka', 'Psotek żegna się czule i razem z Twoim dzieckiem wypatruje pierwszej gwiazdki.']
     ];
     var gwiazda = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z" fill="#B42318"/></svg>';
     var opis = document.getElementById('kal-opis');
@@ -258,7 +258,7 @@
   }
 
   // Odsłanianie sekcji przy przewijaniu
-  var cele2 = document.querySelectorAll('.naglowek, .karta, .mini, .pakiet, .kalendarz-box, .cechy, .ups, .formularz, .faq details, .final');
+  var cele2 = document.querySelectorAll('.naglowek, .krok, .mini, .pakiet, .kalendarz-box, .srodek-uklad, .rodzice-tekst, .w-kopercie li, .ups, .formularz, .faq details, .kraina-tekst, .final-tekst, .podglad-tekst, .hero-list');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (wpisy) {
       wpisy.forEach(function (w) {
@@ -323,4 +323,23 @@
       setTimeout(function () { s.remove(); }, 820);
     }, { passive: true });
   }
+})();
+
+// ===== Paralaksa ilustracji =====
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var el = document.querySelectorAll('.kraina-obraz img');
+  if (!el.length) { return; }
+  var czeka = false;
+  var rysuj = function () {
+    czeka = false;
+    el.forEach(function (img) {
+      var r = img.parentNode.parentNode.getBoundingClientRect();
+      var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight));
+      img.style.transform = 'translate3d(0,' + (p * -50).toFixed(1) + 'px,0) scale(1.05)';
+    });
+  };
+  window.addEventListener('scroll', function () { if (!czeka) { czeka = true; requestAnimationFrame(rysuj); } }, { passive: true });
+  rysuj();
 })();
