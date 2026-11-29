@@ -251,3 +251,6 @@ a{color:var(--czerwien)}a:hover{color:var(--czerwien-ciemna)}
   .badge{font-size:12px}
   .hero .odliczanie{padding:12px}
 }
+.logo,.nav .btn,.nav-links a{white-space:nowrap}
+@media (max-width:1040px){.nav-links{display:none}}
+@media (max-width:1100px){.hero::before{background:linear-gradient(180deg,rgba(10,34,78,.82) 0%,rgba(10,34,78,.55) 40%,rgba(10,34,78,0) 64%)}}
