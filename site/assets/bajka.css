@@ -411,3 +411,4 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 @media (max-width:900px){.belka-linki{display:none}.belka-in{min-height:56px}.belka .logo{font-size:18px}.belka .logo img{width:36px;height:36px}}
 html{scroll-padding-top:80px}
 .belka .btn-maly{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 3px 0 #B8862E}@media (max-width:900px){.belka .btn-maly{min-height:38px;padding:0 14px;font-size:14px}}
+.pasek-mobile #pasek-opis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}

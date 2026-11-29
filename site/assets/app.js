@@ -126,6 +126,9 @@
     if (magia) { cz.push('piosenka i gra'); }
     if (dzieci > 1) { cz.push('rodzeństwo ×' + (dzieci - 1)); }
     document.getElementById('suma-opis').textContent = cz.length ? ' · ' + cz.join(', ') : '';
+    var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');
+    if (ps) { ps.textContent = zl(suma); }
+    if (po) { po.textContent = cz.length ? cz.join(' + ') : 'Twoje zamówienie'; }
   }
 
   if (suwak) {
