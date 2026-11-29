@@ -75,7 +75,17 @@
   }
 
   // ===== Liczba listów, dodatki i suma =====
-  function cenaListow(n) { return n <= 0 ? 0 : Math.max(9, 5 + n); }
+  var PUNKTY = [[1, 1299], [7, 2499], [14, 3999], [24, 6499]];
+  function cenaListow(n) { // w groszach
+    if (n <= 0) { return 0; }
+    if (n <= PUNKTY[0][0]) { return PUNKTY[0][1]; }
+    for (var i = 1; i < PUNKTY.length; i++) {
+      var a = PUNKTY[i - 1], b = PUNKTY[i];
+      if (n <= b[0]) { var c = a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); return Math.round((c + 1) / 100) * 100 - 1; }
+    }
+    return PUNKTY[PUNKTY.length - 1][1];
+  }
+  function zl(gr) { return (gr % 100 === 0 ? (gr / 100) : (gr / 100).toFixed(2).replace('.', ',')) + ' zł'; }
   function dzisAkcji() {
     var cz = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
     var r = {}; cz.forEach(function (c) { r[c.type] = parseInt(c.value, 10); });
@@ -98,7 +108,7 @@
     if (MAX > 0) {
       document.getElementById('liczba-wartosc').textContent = n;
       document.getElementById('liczba-slowo').textContent = slowo(n);
-      document.getElementById('liczba-opis').textContent = (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię') + ' · ' + cenaListow(n) + ' zł';
+      document.getElementById('liczba-opis').textContent = (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię') + ' · ' + zl(cenaListow(n));
       document.getElementById('mniej').disabled = n <= 1;
       document.getElementById('wiecej').disabled = n >= MAX;
       suwak.style.setProperty('--wypelnienie', (MAX > 1 ? ((n - 1) / (MAX - 1)) * 100 : 100) + '%');
@@ -108,8 +118,8 @@
     var cenaSw = n > 0 ? 10 : 15;
     document.getElementById('cena-swieta').textContent = (n > 0 ? '+' : '') + cenaSw + ' zł';
     var dzieci = lista.querySelectorAll('.dziecko').length;
-    var suma = cenaListow(n) + (swieta ? cenaSw : 0) + (magia ? 20 : 0) + 9 * (dzieci - 1);
-    document.getElementById('suma').textContent = suma + ' zł';
+    var suma = cenaListow(n) + (swieta ? cenaSw * 100 : 0) + (magia ? 2000 : 0) + 900 * (dzieci - 1);
+    document.getElementById('suma').textContent = zl(suma);
     var cz = [];
     if (n > 0) { cz.push(n + ' ' + slowo(n)); }
     if (swieta) { cz.push('listy świąteczne'); }
@@ -156,7 +166,7 @@
       if (chce > MAX) {
         b.textContent = 'Wybieram ' + MAX + ' ' + slowo(MAX) + ' do Wigilii';
         var cena = b.closest('.pakiet') && b.closest('.pakiet').querySelector('.cena');
-        if (cena) { cena.textContent = cenaListow(MAX) + ' zł'; }
+        if (cena) { cena.textContent = zl(cenaListow(MAX)); }
       }
     });
   }

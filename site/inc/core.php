@@ -16,10 +16,8 @@ function cfg(string $key, $default = null)
     return (isset($c[$key]) && $c[$key] !== '') ? $c[$key] : $default;
 }
 
-// Ceny w groszach: zestaw startowy (legitymacja, mapa, certyfikat) + każdy list, z ceną minimalną.
-const CENA_START = 500;
-const CENA_ZA_LIST = 100;
-const CENA_MIN = 900;
+// Ceny w groszach. Punkty cennika (liczba listów => cena); pomiędzy nimi cena rośnie równo i kończy się na ,99.
+const PUNKTY_CEN = [[1, 1299], [7, 2499], [14, 3999], [24, 6499]];
 const CENA_SWIETA_DODATEK = 1000;   // listy świąteczne do zakupu z listami adwentowymi
 const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
 const CENA_MAGIA = 2000;            // piosenka od Mikołaja + gra wigilijna
@@ -27,7 +25,22 @@ const DNI_SWIETA = [25, 26, 31, 37]; // 37 = 6 stycznia (31 + 6)
 
 function cena_listow(int $n): int
 {
-    return $n <= 0 ? 0 : max(CENA_MIN, CENA_START + CENA_ZA_LIST * $n);
+    if ($n <= 0) {
+        return 0;
+    }
+    $p = PUNKTY_CEN;
+    if ($n <= $p[0][0]) {
+        return $p[0][1];
+    }
+    for ($i = 1; $i < count($p); $i++) {
+        [$n0, $c0] = $p[$i - 1];
+        [$n1, $c1] = $p[$i];
+        if ($n <= $n1) {
+            $c = $c0 + ($c1 - $c0) * ($n - $n0) / ($n1 - $n0);
+            return (int)(round(($c + 1) / 100) * 100) - 1;
+        }
+    }
+    return $p[count($p) - 1][1];
 }
 
 /** Ile listów adwentowych da się jeszcze kupić danego dnia (ostatni zawsze 24 grudnia). */
