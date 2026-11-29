@@ -132,3 +132,53 @@
   .sanie-lot{transform:translate(900px,90px)}
   .lot-listu animateMotion{display:none}
 }
+
+/* ===== Hero v3: tekst na środku, warsztat elfów na dole ===== */
+.hero-srodek{display:block;padding:8px 24px 330px;text-align:center}
+.hero-srodek .hero-tekst{align-items:center;max-width:920px;margin:0 auto;gap:18px}
+.hero-srodek .badge{align-self:center}
+.hero-srodek h1{font-size:54px}
+.hero-srodek .lead{max-width:680px}
+.hero-srodek .cta-row,.hero-srodek .odliczanie{justify-content:center}
+.scena-zywa{height:540px}
+.scena-pan{position:absolute;inset:0}
+.podglad-sekcja{background:#FBF6EC;padding:88px 0 96px}
+.podglad-uklad{display:flex;flex-wrap:wrap;gap:72px;align-items:center}
+.podglad-tekst{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.podglad-sekcja .podglad-box{color:#fff;max-width:none}
+.podglad-sekcja .hero-list{flex:1 1 440px}
+.podglad-sekcja .hero-elf{left:-70px;bottom:-60px;width:190px}
+
+.mlotek{transform-origin:0% 100%;animation:mlotek .42s ease-in infinite alternate}
+@keyframes mlotek{0%{transform:rotate(-28deg)}100%{transform:rotate(38deg)}}
+.prezent{animation:tasma 7.5s linear infinite;opacity:0}
+.prezent.p2{animation-delay:-2.5s}.prezent.p3{animation-delay:-5s}
+@keyframes tasma{0%{transform:translateX(0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateX(196px);opacity:0}}
+.wiaze{animation:wiaze .6s ease-in-out infinite alternate}
+@keyframes wiaze{0%{transform:translate(0,0)}100%{transform:translate(2px,-3px) rotate(-6deg)}}
+.pisze{animation:pisze .7s ease-in-out infinite alternate}
+@keyframes pisze{0%{transform:translate(0,0)}100%{transform:translate(7px,-1.5px)}}
+.lecacy-list{animation:lecacy 5s ease-in infinite}
+@keyframes lecacy{0%{opacity:0;transform:translate(0,20px) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(60px,-110px) rotate(25deg)}}
+.wiesza{transform-origin:0% 100%;animation:wiesza 1.8s ease-in-out infinite alternate}
+@keyframes wiesza{0%{transform:rotate(18deg)}100%{transform:rotate(-22deg)}}
+.maluje{animation:maluje .9s ease-in-out infinite alternate}
+@keyframes maluje{0%{transform:translate(0,-9px)}100%{transform:translate(0,9px)}}
+.kapie{animation:kapie 1.6s ease-in infinite}
+@keyframes kapie{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+.karmi{animation:karmi 1.4s ease-in-out infinite alternate}
+@keyframes karmi{0%{transform:translate(0,0)}100%{transform:translate(9px,-3px)}}
+@keyframes karawana{0%{transform:translate(-220px,496px)}100%{transform:translate(1520px,494px)}}
+
+@media (max-width:720px){
+  .hero-srodek{padding:0 20px 300px}
+  .hero-srodek h1{font-size:34px}
+  .hero-srodek .lead{font-size:16px}
+  .scena-zywa{height:400px;overflow:hidden}
+  .scena-pan{right:auto;width:1029px;animation:pan 46s ease-in-out infinite alternate}
+  @keyframes pan{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw - 1029px))}}
+  .podglad-sekcja{padding:56px 0 64px}
+  .podglad-uklad{gap:36px}
+  .podglad-sekcja .hero-elf{width:120px;left:-10px;bottom:-56px}
+}
+@media (prefers-reduced-motion:reduce){.scena-pan{animation:none;transform:translateX(-200px)}}
