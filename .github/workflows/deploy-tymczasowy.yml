@@ -1,0 +1,59 @@
+name: Wdrożenie tymczasowe (uxaudyt.pl/elfy)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-tmp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Utwórz config.php z sekretów
+        env:
+          SITE_URL: ${{ vars.TMP_SITE_URL || 'https://uxaudyt.pl/elfy' }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_FROM: ${{ vars.MAIL_FROM || 'Elfia Poczta <psotek@elfiapoczta.pl>' }}
+          OWNER_EMAIL: ${{ vars.OWNER_EMAIL }}
+        run: |
+          php -r '
+            $c = [
+              "site_url" => getenv("SITE_URL"),
+              "stripe_secret" => getenv("STRIPE_SECRET_KEY"),
+              "stripe_webhook_secret" => getenv("STRIPE_WEBHOOK_SECRET"),
+              "app_secret" => getenv("APP_SECRET"),
+              "cron_key" => getenv("CRON_KEY"),
+              "resend_key" => getenv("RESEND_API_KEY"),
+              "mail_from" => getenv("MAIL_FROM"),
+              "owner_email" => getenv("OWNER_EMAIL"),
+            ];
+            foreach (["stripe_secret", "app_secret", "cron_key"] as $k) {
+              if (!$c[$k]) { fwrite(STDERR, "Brak sekretu: $k\n"); }
+            }
+            file_put_contents("site/lib/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+          php -l site/lib/config.php
+
+      - name: Wyślij pliki na FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ vars.TMP_FTP_SERVER || 'creative-vision.pl' }}
+          username: ${{ vars.TMP_FTP_USERNAME || 'ftp@uxaudyt.pl' }}
+          password: ${{ secrets.TMP_FTP_PASSWORD }}
+          protocol: ${{ vars.TMP_FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./site/
+          server-dir: ${{ vars.TMP_FTP_DIR || './elfy/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            lib/config.sample.php
