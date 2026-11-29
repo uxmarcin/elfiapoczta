@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/lib/render.php';
+require_once __DIR__ . '/inc/render.php';
 
 $id = (string)($_GET['id'] ?? '');
 $t = (string)($_GET['t'] ?? '');

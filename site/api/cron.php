@@ -2,7 +2,7 @@
 // Codzienne przypomnienie o liście na jutro. Wywołuje je GitHub Actions o 18:00.
 declare(strict_types=1);
 
-require_once __DIR__ . '/../lib/core.php';
+require_once __DIR__ . '/../inc/core.php';
 
 $klucz = (string)cfg('cron_key', '');
 if ($klucz === '' || !hash_equals($klucz, (string)($_GET['key'] ?? ''))) {

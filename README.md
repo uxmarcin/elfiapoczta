@@ -10,7 +10,7 @@ Listy od elfa Psotka: landing, zamówienie z płatnością Stripe (BLIK, Przelew
 4. `listy.php` generuje spersonalizowane listy A4 do druku, legitymację, mapę i certyfikat.
 5. Codziennie o 18:00 GitHub Actions wywołuje `api/cron.php`, który wysyła mail z listem na jutro.
 
-Treść listów jest w `site/lib/listy-tresc.php`.
+Treść listów jest w `site/inc/listy-tresc.php`.
 
 ## Konfiguracja (jednorazowo)
 

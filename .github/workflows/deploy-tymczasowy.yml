@@ -38,9 +38,9 @@ jobs:
             foreach (["stripe_secret", "app_secret", "cron_key"] as $k) {
               if (!$c[$k]) { fwrite(STDERR, "Brak sekretu: $k\n"); }
             }
-            file_put_contents("site/lib/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+            file_put_contents("site/inc/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
           '
-          php -l site/lib/config.php
+          php -l site/inc/config.php
 
       - name: Wyślij pliki na FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -54,4 +54,4 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
-            lib/config.sample.php
+            inc/config.sample.php

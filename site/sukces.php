@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/lib/core.php';
+require_once __DIR__ . '/inc/core.php';
 
 $id = (string)($_GET['id'] ?? '');
 $z = null;
