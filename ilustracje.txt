@@ -1,0 +1,13 @@
+hero https://www.figma.com/api/mcp/asset/f0f5f2f8-4711-497b-bb5a-5b02c754b320.png
+psotek https://www.figma.com/api/mcp/asset/c7a7d008-53c3-47d2-9ef1-45df9d210fc9.png
+pisze https://www.figma.com/api/mcp/asset/325b4123-dc8a-48fb-84df-b179bb024586.png
+prezenty https://www.figma.com/api/mcp/asset/dd87fec1-8922-4626-aef2-35750cc3a322.png
+renifer https://www.figma.com/api/mcp/asset/60d5f445-9c28-45f9-a696-c9044cda5927.png
+mikolaj https://www.figma.com/api/mcp/asset/8edd69ab-82aa-45c1-a232-72f1240fda6f.png
+poranek https://www.figma.com/api/mcp/asset/d9f15448-0a35-4d70-aaa8-443b4ef96203.png
+kraina https://www.figma.com/api/mcp/asset/13b0b803-1554-40d3-a4f5-3d41a9f84dc9.png
+zagubiony https://www.figma.com/api/mcp/asset/59546dd1-37b3-47a1-a1de-46a43b42d963.png
+sanie https://www.figma.com/api/mcp/asset/a8573ac4-2bd5-4acc-8c8c-592fa2cf7474.png
+detektyw https://www.figma.com/api/mcp/asset/c1f2c8c2-2a32-4209-a957-3de6825b082c.png
+choinka https://www.figma.com/api/mcp/asset/c63b1d69-08d4-48fe-b464-4b991b68615c.png
+listy https://www.figma.com/api/mcp/asset/68d3a4b1-3538-49b8-adaa-4640404bf204.png
