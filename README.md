@@ -26,7 +26,7 @@ Repozytorium → **Settings → Secrets and variables → Actions → New reposi
 | `CRON_KEY` | inny długi losowy ciąg znaków |
 | `RESEND_API_KEY` | opcjonalnie, z resend.com – lepsza dostarczalność maili niż `mail()` hostingu |
 
-W zakładce **Variables** (opcjonalnie): `OWNER_EMAIL` (powiadomienia o zamówieniach), `MAIL_FROM`, `FTP_DIR` (domyślnie `./`), `FTP_PROTOCOL` (domyślnie `ftps`; jeśli serwer nie obsługuje FTPS, ustaw `ftp`), `FTP_SERVER` (domyślnie `creative-vision.pl`), `FTP_USERNAME` (domyślnie `ftp@elfiapoczta.pl`).
+W zakładce **Variables** (opcjonalnie): `OWNER_EMAIL` (powiadomienia o zamówieniach), `MAIL_FROM`, `FTP_DIR` (domyślnie `./`), `FTP_PROTOCOL` (domyślnie `ftps`; jeśli serwer nie obsługuje FTPS, ustaw `ftp`), `FTP_SERVER` (domyślnie `s65.cyber-folks.pl`), `FTP_USERNAME` (domyślnie `ftp@elfiapoczta.pl`).
 
 ### 2. Stripe – metody płatności
 Stripe → **Settings → Payment methods**: włącz **BLIK**, **Przelewy24**, **Cards**, **Apple Pay**, **Google Pay**. Strona płatności sama pokaże te, które są włączone.

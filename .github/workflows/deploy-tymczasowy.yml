@@ -1,8 +1,6 @@
 name: Wdrożenie tymczasowe (uxaudyt.pl/elfy)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -47,7 +45,7 @@ jobs:
       - name: Wyślij pliki na FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ vars.TMP_FTP_SERVER || 'creative-vision.pl' }}
+          server: ${{ vars.TMP_FTP_SERVER || 's65.cyber-folks.pl' }}
           username: ${{ vars.TMP_FTP_USERNAME || 'ftp@uxaudyt.pl' }}
           password: ${{ secrets.TMP_FTP_PASSWORD }}
           protocol: ${{ vars.TMP_FTP_PROTOCOL || 'ftps' }}

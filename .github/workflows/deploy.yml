@@ -47,7 +47,7 @@ jobs:
       - name: Wyślij pliki na FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ vars.FTP_SERVER || 'creative-vision.pl' }}
+          server: ${{ vars.FTP_SERVER || 's65.cyber-folks.pl' }}
           username: ${{ vars.FTP_USERNAME || 'ftp@elfiapoczta.pl' }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
