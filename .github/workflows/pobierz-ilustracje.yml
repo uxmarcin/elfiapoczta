@@ -21,6 +21,7 @@ jobs:
           mkdir -p site/assets/img
           while read -r nazwa url; do
             [ -z "$nazwa" ] && continue
+            [ -f "site/assets/img/$nazwa.jpg" ] && continue
             curl -fsSL "$url" -o "/tmp/$nazwa.png"
             # jpg dla zgodności, webp lżejszy
             convert "/tmp/$nazwa.png" -resize '1600x1600>' -strip -quality 84 "site/assets/img/$nazwa.jpg"

@@ -11,3 +11,5 @@ sanie https://www.figma.com/api/mcp/asset/a8573ac4-2bd5-4acc-8c8c-592fa2cf7474.p
 detektyw https://www.figma.com/api/mcp/asset/c1f2c8c2-2a32-4209-a957-3de6825b082c.png
 choinka https://www.figma.com/api/mcp/asset/c63b1d69-08d4-48fe-b464-4b991b68615c.png
 listy https://www.figma.com/api/mcp/asset/68d3a4b1-3538-49b8-adaa-4640404bf204.png
+elfka https://www.figma.com/api/mcp/asset/8b50822c-6afe-4ad6-95cf-72e67744cc7d.png
+elfik https://www.figma.com/api/mcp/asset/f185558b-5afa-4efc-9a06-a6d297cde229.png
