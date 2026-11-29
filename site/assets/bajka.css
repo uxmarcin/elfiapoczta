@@ -273,3 +273,9 @@ a{color:var(--czerwien)}a:hover{color:var(--czerwien-ciemna)}
 .plec-karty label:has(input:focus-visible){outline:3px solid var(--zloto);outline-offset:3px}
 .zgoda input{accent-color:var(--czerwien)}
 @media (max-width:720px){.plec-karty img{max-width:130px}}
+
+/* kalendarz: drzwiczki nie wystają poza okienko (Safari) */
+.okno{overflow:hidden;isolation:isolate}
+.okno .drzwi{transition:transform .6s cubic-bezier(.3,.8,.3,1),opacity .45s ease .15s}
+.okno.otwarte .drzwi{transform:perspective(500px) rotateY(-80deg);opacity:0}
+.plec-karty label{background:#FFFBF3}
