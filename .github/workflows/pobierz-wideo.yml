@@ -1,0 +1,28 @@
+name: Pobierz wideo
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Adres pliku wideo
+        required: true
+      nazwa:
+        description: Nazwa pliku
+        required: true
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz
+        env:
+          URL: ${{ inputs.url }}
+          NAZWA: ${{ inputs.nazwa }}
+        run: |
+          echo "::add-mask::$URL"
+          mkdir out
+          curl -sf -L -o "out/$NAZWA" -- "$URL"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.nazwa }}
+          path: out/
+          retention-days: 3
