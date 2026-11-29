@@ -8,15 +8,15 @@
 <meta property="og:title" content="Elfia Poczta: co rano na parapecie czeka list od elfa">
 <meta property="og:description" content="Psotek, najmłodszy elf Mikołaja, pisze do Twojego dziecka po imieniu. Od 19 zł.">
 <meta property="og:image" content="https://elfiapoczta.pl/assets/img/hero.jpg">
-<link rel="icon" href="assets/logo.svg?v=13" type="image/svg+xml">
+<link rel="icon" href="assets/logo.svg?v=14" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT@9..144,600,100;9..144,700,100;9..144,800,100&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="preload" as="image" href="assets/img/hero.webp">
-<link rel="stylesheet" href="assets/style.css?v=13">
-<link rel="stylesheet" href="assets/magia.css?v=13">
-<link rel="stylesheet" href="assets/bajka.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/magia.css?v=14">
+<link rel="stylesheet" href="assets/bajka.css?v=14">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -31,7 +31,7 @@
   <div class="lampki" id="lampki" aria-hidden="true"></div>
 
   <nav class="nav wrap" aria-label="Główna">
-    <a href="./" class="logo"><img src="assets/logo.svg?v=13" alt="">Elfia Poczta</a>
+    <a href="./" class="logo"><img src="assets/logo.svg?v=14" alt="">Elfia Poczta</a>
     <div class="nav-links">
       <a href="#jak">Jak to działa</a>
       <a href="#srodek">Co jest w kopercie</a>
@@ -278,7 +278,10 @@
       <div class="pole"><label data-for="imie">Imię dziecka *</label><input type="text" data-name="imie" maxlength="30" placeholder="np. Zosia" autocomplete="off"><small>Tak, jak mówicie w domu, np. Zosia, Kuba, Tosia.</small></div>
       <div class="pole"><label data-for="wolacz">Imię w wołaczu</label><input type="text" data-name="wolacz" maxlength="30" placeholder="np. Zosiu, Kubo"><small>Tak Psotek zacznie każdy list, np. Zosiu, Kubo, Antku.</small></div>
       <div class="pole pelne"><span class="lbl">Córka czy syn?</span>
-        <div class="plec"><label><input type="radio" data-name="plec" value="c" checked> Córka</label><label><input type="radio" data-name="plec" value="s"> Syn</label></div>
+        <div class="plec plec-karty">
+          <label><input type="radio" data-name="plec" value="c" checked><img src="assets/img/elfka.webp" alt="" width="1024" height="1024" loading="lazy"><span>Córka</span></label>
+          <label><input type="radio" data-name="plec" value="s"><img src="assets/img/elfik.webp" alt="" width="1024" height="1024" loading="lazy"><span>Syn</span></label>
+        </div>
         <small>Dzięki temu Psotek napisze „byłaś” albo „byłeś”.</small>
       </div>
       <div class="pole pelne"><label data-for="o1">Psotek słyszał, że…</label><div class="prefix"><span>Psotek słyszał, że</span><input type="text" data-name="o1" maxlength="140" placeholder="sama zapięłaś kurtkę na suwak"></div><small>Coś z ostatnich dni. Puste pole Psotek uzupełni sam.</small></div>
@@ -328,6 +331,6 @@
   <a href="#zamow" class="btn btn-red">Zamów listy</a>
 </div>
 
-<script src="assets/app.js?v=13"></script>
+<script src="assets/app.js?v=14"></script>
 </body>
 </html>
