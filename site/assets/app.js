@@ -75,8 +75,7 @@
   }
 
   // ===== Liczba listów, dodatki i suma =====
-  var PROGI = [[7, 15], [16, 22], [24, 29]];
-  function cenaListow(n) { if (n <= 0) { return 0; } for (var i = 0; i < PROGI.length; i++) { if (n <= PROGI[i][0]) { return PROGI[i][1]; } } return 29; }
+  function cenaListow(n) { return n <= 0 ? 0 : Math.max(9, 5 + n); }
   function dzisAkcji() {
     var cz = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
     var r = {}; cz.forEach(function (c) { r[c.type] = parseInt(c.value, 10); });
@@ -99,7 +98,7 @@
     if (MAX > 0) {
       document.getElementById('liczba-wartosc').textContent = n;
       document.getElementById('liczba-slowo').textContent = slowo(n);
-      document.getElementById('liczba-opis').textContent = n === 1 ? 'Jeden list na Wigilię, 24 grudnia.' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię.';
+      document.getElementById('liczba-opis').textContent = (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię') + ' · ' + cenaListow(n) + ' zł';
       document.getElementById('mniej').disabled = n <= 1;
       document.getElementById('wiecej').disabled = n >= MAX;
       suwak.style.setProperty('--wypelnienie', (MAX > 1 ? ((n - 1) / (MAX - 1)) * 100 : 100) + '%');
@@ -154,7 +153,11 @@
   if (MAX > 0 && MAX < 24) {
     document.querySelectorAll('[data-liczba]').forEach(function (b) {
       var chce = parseInt(b.getAttribute('data-liczba'), 10);
-      if (chce > MAX) { b.textContent = 'Wybieram ' + MAX + ' ' + slowo(MAX) + ' do Wigilii'; }
+      if (chce > MAX) {
+        b.textContent = 'Wybieram ' + MAX + ' ' + slowo(MAX) + ' do Wigilii';
+        var cena = b.closest('.pakiet') && b.closest('.pakiet').querySelector('.cena');
+        if (cena) { cena.textContent = cenaListow(MAX) + ' zł'; }
+      }
     });
   }
 
