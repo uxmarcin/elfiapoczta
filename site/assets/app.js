@@ -74,20 +74,89 @@
     });
   }
 
-  // Suma
-  function przelicz() {
-    var wybrany = document.querySelector('input[name="pakiet"]:checked');
-    if (!wybrany || !lista) { return; }
-    var suma = parseInt(wybrany.getAttribute('data-cena'), 10) + 9 * (lista.querySelectorAll('.dziecko').length - 1);
-    document.getElementById('suma').textContent = suma + ' zł';
+  // ===== Liczba listów, dodatki i suma =====
+  var PROGI = [[7, 15], [16, 22], [24, 29]];
+  function cenaListow(n) { if (n <= 0) { return 0; } for (var i = 0; i < PROGI.length; i++) { if (n <= PROGI[i][0]) { return PROGI[i][1]; } } return 29; }
+  function dzisAkcji() {
+    var cz = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+    var r = {}; cz.forEach(function (c) { r[c.type] = parseInt(c.value, 10); });
+    if (r.year < 2026 || (r.year === 2026 && r.month < 12)) { return 0; }
+    if (r.year === 2026) { return r.day; }
+    if (r.year === 2027 && r.month === 1) { return 31 + r.day; }
+    return 99;
   }
-  document.querySelectorAll('input[name="pakiet"]').forEach(function (r) { r.addEventListener('change', przelicz); });
-  document.querySelectorAll('[data-wybierz]').forEach(function (b) {
+  function slowo(n) { if (n === 1) { return 'list'; } var j = n % 10, d = n % 100; return (j >= 2 && j <= 4 && (d < 12 || d > 14)) ? 'listy' : 'listów'; }
+  var DZIS = dzisAkcji();
+  var MAX = Math.max(0, 24 - Math.max(1, DZIS) + 1);
+  var suwak = document.getElementById('liczba');
+  var opSwieta = document.getElementById('opcja-swieta');
+  var opMagia = document.getElementById('opcja-magia');
+
+  function przelicz() {
+    if (!suwak || !lista) { return; }
+    var n = MAX > 0 ? parseInt(suwak.value, 10) : 0;
+    var start = 25 - n;
+    if (MAX > 0) {
+      document.getElementById('liczba-wartosc').textContent = n;
+      document.getElementById('liczba-slowo').textContent = slowo(n);
+      document.getElementById('liczba-opis').textContent = n === 1 ? 'Jeden list na Wigilię, 24 grudnia.' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię.';
+      document.getElementById('mniej').disabled = n <= 1;
+      document.getElementById('wiecej').disabled = n >= MAX;
+      suwak.style.setProperty('--wypelnienie', (MAX > 1 ? ((n - 1) / (MAX - 1)) * 100 : 100) + '%');
+    }
+    var swieta = opSwieta && opSwieta.checked;
+    var magia = opMagia && opMagia.checked && n > 0;
+    var cenaSw = n > 0 ? 10 : 15;
+    document.getElementById('cena-swieta').textContent = (n > 0 ? '+' : '') + cenaSw + ' zł';
+    var dzieci = lista.querySelectorAll('.dziecko').length;
+    var suma = cenaListow(n) + (swieta ? cenaSw : 0) + (magia ? 20 : 0) + 9 * (dzieci - 1);
+    document.getElementById('suma').textContent = suma + ' zł';
+    var cz = [];
+    if (n > 0) { cz.push(n + ' ' + slowo(n)); }
+    if (swieta) { cz.push('listy świąteczne'); }
+    if (magia) { cz.push('piosenka i gra'); }
+    if (dzieci > 1) { cz.push('rodzeństwo ×' + (dzieci - 1)); }
+    document.getElementById('suma-opis').textContent = cz.length ? ' · ' + cz.join(', ') : '';
+  }
+
+  if (suwak) {
+    if (MAX > 0) {
+      suwak.max = MAX;
+      suwak.value = MAX;
+    } else {
+      document.getElementById('liczba-box').hidden = true;
+      document.getElementById('po-wigilii').hidden = false;
+      opSwieta.checked = true;
+      document.getElementById('opcja-magia-label').hidden = true;
+      suwak.disabled = true;
+    }
+    if (DZIS > 36) {
+      var f = document.getElementById('formularz');
+      f.innerHTML = '<p class="lead" style="text-align:center">Psotek odpoczywa już po świętach. Zapraszamy w listopadzie!</p>';
+      suwak = null;
+    }
+  }
+  if (suwak) {
+    suwak.addEventListener('input', przelicz);
+    document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(1, +suwak.value - 1); przelicz(); });
+    document.getElementById('wiecej').addEventListener('click', function () { suwak.value = Math.min(MAX, +suwak.value + 1); przelicz(); });
+    [opSwieta, opMagia].forEach(function (o) { if (o) { o.addEventListener('change', przelicz); } });
+    przelicz();
+  }
+  document.querySelectorAll('[data-liczba]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var r = document.querySelector('input[name="pakiet"][value="' + b.getAttribute('data-wybierz') + '"]');
-      if (r) { r.checked = true; przelicz(); }
+      if (!suwak || MAX === 0) { return; }
+      suwak.value = Math.min(MAX, parseInt(b.getAttribute('data-liczba'), 10));
+      przelicz();
     });
   });
+  // Ceny kart, gdy do Wigilii zostało mniej dni
+  if (MAX > 0 && MAX < 24) {
+    document.querySelectorAll('[data-liczba]').forEach(function (b) {
+      var chce = parseInt(b.getAttribute('data-liczba'), 10);
+      if (chce > MAX) { b.textContent = 'Wybieram ' + MAX + ' ' + slowo(MAX) + ' do Wigilii'; }
+    });
+  }
 
   // Podgląd listu w hero
   var podgladImie = document.getElementById('podglad-imie');

@@ -36,12 +36,12 @@ function personalizuj(string $tekst, array $d): string
 function html_listu(array $wpis, array $d, string $klucz): string
 {
     $L = tresc_listow();
-    $l = $wpis['typ'] === 'startowy' ? $L['startowy'] : $L[$wpis['dzien']];
+    $l = in_array($wpis['typ'], ['startowy', 'swieta-start'], true) ? $L[$wpis['typ']] : $L[$wpis['dzien']];
     $p = fn(string $s) => personalizuj($s, $d);
     $html = '<section class="kartka list" id="' . h($klucz) . '">';
     $html .= '<div class="ramka"></div><div class="ramka2"></div>';
     $html .= '<header><div><div class="nad">Warsztat Świętego Mikołaja · Laponia</div><div class="marka">Elfia Poczta</div>'
-        . '<div class="data">' . (int)$wpis['dzien'] . ' grudnia</div></div>'
+        . '<div class="data">' . h(data_listu((int)$wpis['dzien'])) . '</div></div>'
         . '<img class="elf" src="assets/psotek.svg" alt=""></header><hr>';
     $html .= '<div class="pismo"><div class="powitanie">' . $p($l['powitanie']) . '</div>';
     foreach ($l['akapity'] as $a) {

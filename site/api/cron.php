@@ -11,7 +11,7 @@ if ($klucz === '' || !hash_equals($klucz, (string)($_GET['key'] ?? ''))) {
 }
 
 $jutro = dzien_grudnia(time() + 86400);
-if ($jutro < 1 || $jutro > 24) {
+if ($jutro < 1 || $jutro > 37) {
     exit('brak listow na jutro');
 }
 
@@ -32,7 +32,7 @@ do {
         }
         $jest = false;
         foreach ($z['plan'] as $w) {
-            if ($w['dzien'] === $jutro && $w['typ'] === 'list') {
+            if ($w['dzien'] === $jutro) {
                 $jest = true;
             }
         }
@@ -40,9 +40,9 @@ do {
             continue;
         }
         $imiona = implode(' i ', array_column($z['dzieci'], 'imie'));
-        $tresc = '<p>Psotek przygotował już list na jutro (' . $jutro . ' grudnia) dla: <strong>' . h($imiona) . '</strong>.</p>'
+        $tresc = '<p>Psotek przygotował już list na jutro (' . data_listu($jutro) . ') dla: <strong>' . h($imiona) . '</strong>.</p>'
             . '<p>Wydrukuj go wieczorem i połóż w widocznym miejscu, zanim dziecko się obudzi.</p>';
-        if (wyslij_mail($z['email'], 'Psotek: list na ' . $jutro . ' grudnia ✉️', szablon_maila('List na jutro czeka', $tresc, 'Otwórz list na jutro', link_listy($z['id'], $jutro)))) {
+        if (wyslij_mail($z['email'], 'Psotek: list na ' . data_listu($jutro) . ' ✉️', szablon_maila('List na jutro czeka', $tresc, 'Otwórz list na jutro', link_listy($z['id'], $jutro)))) {
             $wyslane++;
         }
     }

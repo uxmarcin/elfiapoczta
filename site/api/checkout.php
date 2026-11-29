@@ -14,12 +14,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit;
 }
 
-$pakiet = (string)($_POST['pakiet'] ?? 'adwent');
-if (!isset(PAKIETY[$pakiet])) {
-    wroc_z_bledem('Wybierz pakiet.');
+$dzis = dzien_grudnia(time());
+$liczba = max(0, min((int)($_POST['liczba'] ?? 0), max_listow($dzis)));
+$swieta = !empty($_POST['swieta']) && swieta_dostepne($dzis);
+$magia = !empty($_POST['magia']) && $liczba > 0;
+if ($dzis > 36) {
+    wroc_z_bledem('Psotek odpoczywa już po świętach. Zapraszamy w listopadzie!');
 }
-if (dzien_grudnia(time()) >= 24) {
-    wroc_z_bledem('Psotek wyruszył już z Mikołajem w trasę. Zapraszamy za rok!');
+if ($liczba === 0 && !$swieta) {
+    wroc_z_bledem('Wybierz liczbę listów albo listy świąteczne.');
 }
 if (empty($_POST['zgoda'])) {
     wroc_z_bledem('Zaznacz zgodę na natychmiastowe dostarczenie listów.');
@@ -31,7 +34,7 @@ $czysc = function ($v, int $max): string {
     return mb_substr($v, 0, $max);
 };
 
-$meta = ['pakiet' => $pakiet, 'zgoda_tresc_cyfrowa' => 'tak'];
+$meta = ['liczba' => (string)$liczba, 'swieta' => $swieta ? '1' : '0', 'magia' => $magia ? '1' : '0', 'zgoda_tresc_cyfrowa' => 'tak'];
 $dzieci = 0;
 for ($i = 1; $i <= 3; $i++) {
     $imie = $czysc($_POST["c{$i}_imie"] ?? '', 30);
@@ -57,30 +60,30 @@ $params = [
     'success_url' => $site . '/sukces.php?id={CHECKOUT_SESSION_ID}',
     'cancel_url' => $site . '/#zamow',
     'billing_address_collection' => 'auto',
-    'line_items' => [[
-        'quantity' => 1,
-        'price_data' => [
-            'currency' => 'pln',
-            'unit_amount' => PAKIETY[$pakiet]['cena'],
-            'product_data' => [
-                'name' => 'Listy od Psotka – ' . PAKIETY[$pakiet]['nazwa'],
-                'description' => 'Spersonalizowane listy od elfa do druku (PDF) dla: ' . $meta['c1_imie'],
-            ],
-        ],
-    ]],
     'metadata' => $meta,
-    'payment_intent_data' => ['metadata' => ['pakiet' => $pakiet]],
+    'payment_intent_data' => ['metadata' => ['zamowienie' => nazwa_zamowienia($liczba, $swieta, $magia)]],
 ];
-if ($dzieci > 1) {
-    $params['line_items'][] = [
-        'quantity' => $dzieci - 1,
-        'price_data' => [
-            'currency' => 'pln',
-            'unit_amount' => CENA_RODZENSTWO,
-            'product_data' => ['name' => 'Listy dla rodzeństwa'],
-        ],
-    ];
+$pozycja = function (string $nazwa, int $kwota, int $ilosc = 1, string $opis = ''): array {
+    $pd = ['name' => $nazwa];
+    if ($opis !== '') {
+        $pd['description'] = $opis;
+    }
+    return ['quantity' => $ilosc, 'price_data' => ['currency' => 'pln', 'unit_amount' => $kwota, 'product_data' => $pd]];
+};
+$pozycje = [];
+if ($liczba > 0) {
+    $pozycje[] = $pozycja('Listy od Psotka: ' . nazwa_zamowienia($liczba, false, false), cena_listow($liczba), 1, 'Spersonalizowane listy od elfa do druku dla: ' . $meta['c1_imie']);
 }
+if ($swieta) {
+    $pozycje[] = $pozycja('Listy świąteczne od Psotka (25 i 26 grudnia, Sylwester, Trzech Króli)', $liczba > 0 ? CENA_SWIETA_DODATEK : CENA_SWIETA_OSOBNO);
+}
+if ($magia) {
+    $pozycje[] = $pozycja('Piosenka od Mikołaja z imieniem dziecka i gra wigilijna', CENA_MAGIA);
+}
+if ($dzieci > 1) {
+    $pozycje[] = $pozycja('Listy dla rodzeństwa', CENA_RODZENSTWO, $dzieci - 1);
+}
+$params['line_items'] = $pozycje;
 
 try {
     $s = stripe('POST', 'checkout/sessions', $params);

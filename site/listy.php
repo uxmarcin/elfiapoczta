@@ -46,13 +46,13 @@ $dzis = dzien_grudnia(time());
 <?php else: ?>
   <main class="info nie-drukuj">
     <h1>Listy od Psotka są gotowe!</h1>
-    <p>Pakiet: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4. Kliknij „Drukuj wszystko” albo wydrukuj pojedynczy list przyciskiem przy nim. Co wieczór o 18:00 przypomnimy Ci mailem o liście na następny dzień.</p>
-    <?php if ($z['pakiet'] === 'magiczny'): ?>
+    <p>Twoje zamówienie: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4. Kliknij „Drukuj wszystko” albo wydrukuj pojedynczy list przyciskiem przy nim. Co wieczór o 18:00 przypomnimy Ci mailem o liście na następny dzień.</p>
+    <?php if ($z['magia']): ?>
     <p class="uwaga">Piosenkę od Mikołaja i wigilijną grę detektywistyczną wyślemy osobnym mailem w ciągu 24 godzin.</p>
     <?php endif; ?>
     <nav class="spis">
       <?php foreach ($z['dzieci'] as $i => $d): foreach ($z['plan'] as $w): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
-        <a href="#<?= h($k) ?>" class="<?= $w['dzien'] === $dzis + 1 ? 'jutro' : '' ?>"><?= count($z['dzieci']) > 1 ? h($d['imie']) . ' · ' : '' ?><?= (int)$w['dzien'] ?> XII</a>
+        <a href="#<?= h($k) ?>" class="<?= $w['dzien'] === $dzis + 1 ? 'jutro' : '' ?>"><?= count($z['dzieci']) > 1 ? h($d['imie']) . ' · ' : '' ?><?= h(data_listu((int)$w['dzien'])) ?></a>
       <?php endforeach; endforeach; ?>
     </nav>
   </main>

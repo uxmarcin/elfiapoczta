@@ -253,6 +253,61 @@ return [
         'podpis' => "Do zobaczenia za rok!\nTwój Psotek",
         'ps' => 'W szufladzie z kokardkami zostawiłem Twój pierwszy rysunek. Zawsze będę o Tobie pamiętać.',
     ],
+    25 => [
+        'tytul' => 'Wróciliśmy!',
+        'powitanie' => 'Wesołych Świąt, {WOLACZ}!',
+        'akapity' => [
+            'Wróciliśmy nad ranem, cali w szronie i bardzo szczęśliwi. Trzymałem mapę przez całą noc i ani razu nie polecieliśmy na Hawaje. Tylko raz nad Bałtykiem, ale to był skrót.',
+            'Kiedy przelatywaliśmy nad Twoim domem, Mikołaj zwolnił i powiedział: „Tu mieszka ktoś, kto bardzo się w tym roku starał”. A Kometka zadzwoniła dzwoneczkiem specjalnie dla Ciebie.',
+            'Teraz cały warsztat śpi. Bombka chrapie w worku po prezentach, a Mruczek zwinął się w kłębek na czapce Mikołaja.',
+        ],
+        'misja' => 'pobaw się dziś nowym prezentem razem z kimś z rodziny. Elfy mówią, że zabawka cieszy dwa razy bardziej, kiedy bawią się nią dwie osoby.',
+        'podpis' => "Twój zaspany, ale szczęśliwy\nPsotek",
+        'ps' => 'Zostało mi jeszcze kilka listów do Ciebie. Elfy nie umieją tak od razu przestać pisać.',
+    ],
+    26 => [
+        'tytul' => 'Elfy mają wolne',
+        'powitanie' => 'Dzień dobry, {WOLACZ}!',
+        'akapity' => [
+            'Dziś w warsztacie jest bardzo cicho. Maszyny odpoczywają, młotki leżą w szufladach, a elfy jedzą resztki pierników i grają w warcaby.',
+            'Pani Mikołajowa upiekła sernik, a Mikołaj zasnął w fotelu z gazetą na nosie. Bombka twierdzi, że nie maluje niczego na różowo. Ale ma różowy łokieć, więc nie wiem.',
+        ],
+        'misja' => 'odwiedźcie kogoś z rodziny albo zadzwońcie do babci lub dziadka i opowiedz, co najfajniejszego wydarzyło się w święta.',
+        'podpis' => 'Psotek (w kapciach)',
+    ],
+    31 => [
+        'tytul' => 'Sylwester w Laponii',
+        'powitanie' => 'Hej, {IMIE}!',
+        'akapity' => [
+            'Dziś ostatni dzień roku! Na Dalekiej Północy elfy wieszają na choince karteczki z życzeniami, a o północy niebo robi się kolorowe od zorzy.',
+            'Kometka trochę boi się huku fajerwerków, więc razem z Mruczkiem siedzimy przy niej w stajni i opowiadamy jej bajki. Mikołaj mówi, że najlepsze życzenia to te, które mówi się szeptem.',
+        ],
+        'misja' => 'narysuj albo zapisz trzy życzenia na nowy rok: jedno dla siebie, jedno dla kogoś z rodziny i jedno dla całego świata.',
+        'podpis' => "Szczęśliwego Nowego Roku!\nTwój Psotek",
+        'ps' => 'Jeśli usłyszysz dziś dzwoneczek, to Kometka macha ogonem na pożegnanie starego roku.',
+    ],
+    37 => [
+        'tytul' => 'Do zobaczenia za rok',
+        'powitanie' => '{Kochana|Kochany} {WOLACZ}!',
+        'akapity' => [
+            'Dziś Trzech Króli i święta powoli się kończą. W warsztacie zdejmujemy lampki, chowamy bombki do pudełek i zamiatamy brokat, który jakimś cudem jest wszędzie. Nawet w uszach Kometki.',
+            'To był mój najpiękniejszy grudzień. Dziękuję Ci za wszystkie misje, rysunki i dobre uczynki. Mikołaj powiedział, że Twoja strona w Wielkiej Księdze świeci tak mocno, że widać ją po ciemku.',
+        ],
+        'misja' => 'pomóż rozebrać choinkę i ostrożnie schować ozdoby. Każdą bombkę owiń jak mały prezent, żeby przetrwała do następnych świąt.',
+        'podpis' => "Do zobaczenia za rok!\nTwój Psotek",
+        'ps' => 'Zostawiam Ci obietnicę: w listopadzie znowu zapukam w okno.',
+    ],
+    'swieta-start' => [
+        'tytul' => 'Psotek po wielkiej nocy',
+        'powitanie' => 'Hej, {IMIE}! Tu Psotek!',
+        'akapity' => [
+            'Jestem najmłodszym elfem w warsztacie Świętego Mikołaja. W Wigilię trzymałem mapę w saniach, a dziś Mikołaj dał mi zadanie specjalne: napisać do Ciebie kilka świątecznych listów.',
+            'Słyszałem, że {O1}. Mikołaj aż pokiwał głową z uznaniem i powiedział: „Tę stronę w Wielkiej Księdze trzeba obwieść złotym szlaczkiem”.',
+        ],
+        'misja' => 'narysuj, co najbardziej podobało Ci się w tegoroczne święta, i zostaw rysunek przy oknie. Pokażę go reniferom.',
+        'podpis' => 'Twój nowy przyjaciel, Psotek',
+        'ps' => 'Do listu dołączam mapę warsztatu i Twoją legitymację Pomocnika Mikołaja.',
+    ],
     'startowy' => [
         'tytul' => 'Zabłądziłem w Rovaniemi',
         'powitanie' => 'Hej, {IMIE}! Wreszcie Cię znalazłem!',

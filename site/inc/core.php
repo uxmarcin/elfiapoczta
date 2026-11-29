@@ -16,11 +16,45 @@ function cfg(string $key, $default = null)
     return (isset($c[$key]) && $c[$key] !== '') ? $c[$key] : $default;
 }
 
-const PAKIETY = [
-    '12dni'    => ['nazwa' => '12 dni do Wigilii', 'cena' => 1900],
-    'adwent'   => ['nazwa' => 'Adwent z Psotkiem', 'cena' => 2900],
-    'magiczny' => ['nazwa' => 'Magiczny pakiet',   'cena' => 4900],
-];
+// Ceny w groszach. Liczba listów do Wigilii wybiera rodzic (1–24).
+const PROGI_CEN = [[7, 1500], [16, 2200], [24, 2900]];
+const CENA_SWIETA_DODATEK = 1000;   // listy świąteczne do zakupu z listami adwentowymi
+const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
+const CENA_MAGIA = 2000;            // piosenka od Mikołaja + gra wigilijna
+const DNI_SWIETA = [25, 26, 31, 37]; // 37 = 6 stycznia (31 + 6)
+
+function cena_listow(int $n): int
+{
+    if ($n <= 0) {
+        return 0;
+    }
+    foreach (PROGI_CEN as [$do, $cena]) {
+        if ($n <= $do) {
+            return $cena;
+        }
+    }
+    return PROGI_CEN[count(PROGI_CEN) - 1][1];
+}
+
+/** Ile listów adwentowych da się jeszcze kupić danego dnia (ostatni zawsze 24 grudnia). */
+function max_listow(int $dzien): int
+{
+    $od = max(1, $dzien);
+    return $od <= 24 ? 24 - $od + 1 : 0;
+}
+
+/** Czy da się jeszcze kupić listy świąteczne (do 5 stycznia włącznie). */
+function swieta_dostepne(int $dzien): bool
+{
+    return $dzien <= 36;
+}
+
+/** Podpis daty listu: 1–31 to grudzień, 32+ to styczeń kolejnego roku. */
+function data_listu(int $dzien): string
+{
+    return $dzien > 31 ? ($dzien - 31) . ' stycznia' : $dzien . ' grudnia';
+}
+
 const CENA_RODZENSTWO = 900;
 const ROK = 2026;
 
@@ -83,18 +117,79 @@ function link_listy(string $sessionId, ?int $dzien = null): string
     return $url;
 }
 
-/** Dzień grudnia (1–31) dla podanego znacznika czasu; listopad = 0. */
+/** Dzień akcji: 1–31 = grudzień ROK, 32+ = styczeń ROK+1 (6 stycznia = 37), 0 = przed grudniem. */
 function dzien_grudnia(int $ts): int
 {
     $m = (int)date('n', $ts);
     $y = (int)date('Y', $ts);
+    $d = (int)date('j', $ts);
     if ($y < ROK || ($y === ROK && $m < 12)) {
         return 0;
     }
-    if ($y > ROK) {
-        return 99;
+    if ($y === ROK) {
+        return $d;
     }
-    return (int)date('j', $ts);
+    if ($y === ROK + 1 && $m === 1) {
+        return 31 + $d;
+    }
+    return 99;
+}
+
+/**
+ * Plan listów: [['dzien' => int, 'typ' => 'list'|'startowy'|'swieta-start'], ...]
+ * Ostatni list adwentowy zawsze 24 grudnia. Spóźnialscy dostają list startowy.
+ */
+function plan_listow(int $liczba, bool $swieta, int $dzisiaj): array
+{
+    $od = max(1, $dzisiaj);
+    $liczba = max(0, min($liczba, max_listow($dzisiaj)));
+    $plan = [];
+    if ($liczba > 0) {
+        $start = 25 - $liczba;
+        if ($start === 1 || $liczba === 1) {
+            for ($d = $start; $d <= 24; $d++) {
+                $plan[] = ['dzien' => $d, 'typ' => 'list'];
+            }
+        } else {
+            $plan[] = ['dzien' => $start, 'typ' => 'startowy'];
+            for ($d = $start + 1; $d <= 24; $d++) {
+                $plan[] = ['dzien' => $d, 'typ' => 'list'];
+            }
+        }
+    }
+    if ($swieta && swieta_dostepne($dzisiaj)) {
+        if ($liczba > 0) {
+            foreach (DNI_SWIETA as $d) {
+                if ($d >= $od) {
+                    $plan[] = ['dzien' => $d, 'typ' => 'list'];
+                }
+            }
+        } else {
+            $pierwszy = max($od, 25);
+            $plan[] = ['dzien' => $pierwszy, 'typ' => 'swieta-start'];
+            foreach (DNI_SWIETA as $d) {
+                if ($d > $pierwszy) {
+                    $plan[] = ['dzien' => $d, 'typ' => 'list'];
+                }
+            }
+        }
+    }
+    return $plan;
+}
+
+function nazwa_zamowienia(int $liczba, bool $swieta, bool $magia): string
+{
+    $cz = [];
+    if ($liczba > 0) {
+        $cz[] = $liczba . ' ' . ($liczba === 1 ? 'list' : (in_array($liczba % 10, [2, 3, 4], true) && !in_array($liczba % 100, [12, 13, 14], true) ? 'listy' : 'listów')) . ' do Wigilii';
+    }
+    if ($swieta) {
+        $cz[] = 'listy świąteczne';
+    }
+    if ($magia) {
+        $cz[] = 'piosenka i gra';
+    }
+    return implode(' + ', $cz);
 }
 
 /**
@@ -104,7 +199,14 @@ function dzien_grudnia(int $ts): int
 function zamowienie(array $s): array
 {
     $m = $s['metadata'] ?? [];
-    $pakiet = isset(PAKIETY[$m['pakiet'] ?? '']) ? $m['pakiet'] : 'adwent';
+    $liczba = (int)($m['liczba'] ?? 0);
+    $swieta = ($m['swieta'] ?? '') === '1';
+    $magia = ($m['magia'] ?? '') === '1';
+    if (!isset($m['liczba'])) { // zgodność ze starszymi zamówieniami
+        $pk = $m['pakiet'] ?? 'adwent';
+        $liczba = $pk === '12dni' ? 13 : 24;
+        $magia = $pk === 'magiczny';
+    }
     $dzieci = [];
     for ($i = 1; $i <= 3; $i++) {
         $imie = trim((string)($m["c{$i}_imie"] ?? ''));
@@ -121,28 +223,14 @@ function zamowienie(array $s): array
         ];
     }
 
-    $start = dzien_grudnia((int)($s['created'] ?? time()));
-    $pierwszy = $pakiet === '12dni' ? 13 : 1;
-    $plan = [];
-    if ($start <= $pierwszy - 1 || ($pierwszy === 1 && $start <= 1)) {
-        if ($pakiet === '12dni') {
-            $plan[] = ['dzien' => 12, 'typ' => 'startowy'];
-        }
-        for ($d = $pierwszy; $d <= 24; $d++) {
-            $plan[] = ['dzien' => $d, 'typ' => 'list'];
-        }
-    } else {
-        // Spóźnialscy: list startowy na dzień zamówienia, potem kolejne dni.
-        $plan[] = ['dzien' => min($start, 24), 'typ' => 'startowy'];
-        for ($d = $start + 1; $d <= 24; $d++) {
-            $plan[] = ['dzien' => $d, 'typ' => 'list'];
-        }
-    }
+    $plan = plan_listow($liczba, $swieta, dzien_grudnia((int)($s['created'] ?? time())));
 
     return [
         'id' => $s['id'] ?? '',
-        'pakiet' => $pakiet,
-        'pakiet_nazwa' => PAKIETY[$pakiet]['nazwa'],
+        'liczba' => $liczba,
+        'swieta' => $swieta,
+        'magia' => $magia,
+        'pakiet_nazwa' => nazwa_zamowienia($liczba, $swieta, $magia),
         'dzieci' => $dzieci,
         'plan' => $plan,
         'email' => $s['customer_details']['email'] ?? ($s['customer_email'] ?? ''),

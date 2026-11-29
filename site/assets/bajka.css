@@ -293,3 +293,40 @@ img{max-width:100%}
 .ups-obraz{max-width:40vw;height:auto}
 .hero-obraz img,.final-obraz img,.kraina-obraz img{max-width:none}
 @media (max-width:980px){.cennik{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
+
+/* ===== wybór liczby listów ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.liczba-box{background:var(--papier);border:2px solid var(--linia);border-radius:24px;padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px}
+.liczba-gora{display:flex;align-items:center;justify-content:center;gap:28px}
+.krok-btn{width:52px;height:52px;border-radius:50%;border:0;background:var(--czerwien);color:#fff;font:800 28px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--czerwien-ciemna);transition:transform .15s}
+.krok-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--czerwien-ciemna)}
+.krok-btn:disabled{opacity:.35;cursor:default}
+.liczba-wynik{display:flex;align-items:baseline;gap:10px;min-width:180px;justify-content:center}
+.liczba-wynik b{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-size:64px;line-height:1;color:var(--czerwien)}
+.liczba-wynik span{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;color:var(--tusz)}
+#liczba{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--czerwien) var(--wypelnienie,100%),#E9DDC4 var(--wypelnienie,100%));outline:none}
+#liczba::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--czerwien);box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:pointer}
+#liczba::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--czerwien);cursor:pointer}
+#liczba:focus-visible{outline:3px solid var(--zloto);outline-offset:6px}
+.liczba-opis{margin:0;text-align:center;font-weight:700;color:var(--ziel)}
+.po-wigilii{margin:0;background:#FFF4D6;border-radius:18px;padding:16px 20px;font-weight:700;color:var(--tusz)}
+.opcja{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--linia);border-radius:18px;padding:16px 18px;cursor:pointer;line-height:1.5;color:var(--tusz-2);transition:border-color .2s,background .2s}
+.opcja b{display:block;color:var(--tusz);font-size:17px}
+.opcja em{font-style:normal;color:var(--czerwien);margin-left:6px}
+.opcja input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--czerwien)}
+.opcja:has(input:checked){border-color:var(--czerwien);background:#FFF8F4}
+.opcja[hidden]{display:none}
+.suma span{display:block;font-size:14px;color:var(--tusz-2)}
+
+/* dodatki w cenniku */
+.dodatki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.dodatek{display:flex;gap:18px;align-items:center;background:#FFFCF4;border-radius:24px;box-shadow:0 6px 0 var(--linia);padding:18px 24px}
+.dodatek img{width:110px;height:110px;flex:none}
+.dodatek h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-size:21px;margin:0 0 6px;color:var(--tusz)}
+.dodatek h3 span{color:var(--czerwien)}
+.dodatek p{margin:0;font-size:15px;line-height:1.6;color:var(--tusz-2)}
+@media (max-width:980px){.dodatki{grid-template-columns:minmax(0,1fr);max-width:520px;margin-left:auto;margin-right:auto}}
+@media (max-width:720px){.liczba-wynik b{font-size:52px}.liczba-gora{gap:16px}.dodatek img{width:80px;height:80px}}
+.formularz fieldset{min-width:0}
+@media (max-width:720px){.liczba-box{padding:18px 14px 14px}.liczba-wynik{min-width:0}.krok-btn{width:46px;height:46px}}
+html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
