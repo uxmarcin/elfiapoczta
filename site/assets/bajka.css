@@ -709,3 +709,16 @@ details.duma[open]>summary{margin-bottom:10px}
   .formularz .podsumowanie .suma{flex-basis:100%}
 }
 .btn[hidden]{display:none!important}
+
+/* Jeden stały, biały pasek na dole na każdym ekranie; suma w formularzu zostaje na swoim miejscu (bez przyklejania = bez mrugania) */
+.formularz .podsumowanie,.formularz .podsumowanie.przyklejone{position:static;box-shadow:none;backdrop-filter:none;background:transparent}
+.formularz .podsumowanie.przyklejone::after{display:none}
+@media (min-width:721px){
+  .pasek-mobile,body.w-formularzu .pasek-mobile{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--linia);box-shadow:0 -8px 24px rgba(14,26,58,.08);align-items:center;gap:24px;padding:12px max(32px,calc((100vw - 1120px) / 2)) calc(12px + env(safe-area-inset-bottom))}
+  .pasek-mobile div{flex:1;display:flex;flex-direction:column;font-size:14px;color:#4A5468}
+  .pasek-mobile #pasek-opis{max-width:none}
+  .pasek-mobile strong{font-size:22px;color:#1D2433;font-family:Fraunces,Georgia,serif}
+  .pasek-mobile .btn{min-height:50px;padding:0 30px;white-space:nowrap}
+  body{padding-bottom:84px}
+  .zgoda-baner{bottom:96px}
+}

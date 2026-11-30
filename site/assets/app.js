@@ -266,9 +266,8 @@
   (function () {
     var k = document.querySelector('.podsumowanie-koniec'), p = document.querySelector('.formularz .podsumowanie');
     if (!k || !p || !('IntersectionObserver' in window)) { return; }
-    new IntersectionObserver(function (w) {
-      p.classList.toggle('przyklejone', !w[0].isIntersecting && w[0].boundingClientRect.top > 0);
-    }).observe(k);
+    // wyłączone: przełączanie zmieniało wysokość sumy i strona mrugała; jest jeden stały pasek na dole
+    return;
   })();
   // Dolny pasek pojawia się dopiero po przewinięciu nagłówka (pierwszy ekran zostaje czysty)
   (function () {
