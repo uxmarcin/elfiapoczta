@@ -19,7 +19,7 @@ function cfg(string $key, $default = null)
 // Ceny w groszach. Listy: 15 zł zestaw startowy + 2,08 zł za list, zaokrąglone do pełnych złotych minus 1 gr (x,99).
 const CENA_START = 1500;
 const CENA_ZA_LIST = 208;
-const CENA_SWIETA_DODATEK = 1000;   // listy świąteczne do zakupu z listami adwentowymi
+const CENA_SWIETA_DODATEK = 499;    // listy świąteczne do zakupu z listami adwentowymi
 const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
 const CENA_MAGIA = 499;             // gra wigilijna „Wigilijne śledztwo Psotka” dokupiona do listów
 const CENA_MAGIA_OSOBNO = 999;      // sama gra wigilijna
