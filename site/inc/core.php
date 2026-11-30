@@ -57,7 +57,7 @@ function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis, 
         }
         if ($magia) {
             $pelny = $liczba > 0 && $od !== null && $liczba >= max_od($od); // cały Adwent: gra w cenie
-            $poz[] = ['Gra wigilijna: Wigilijne śledztwo Psotka (do druku)' . ($pelny ? ', za darmo przy zakupie pakietu adwentowego' : ''), $pelny ? 0 : ($liczba > 0 ? CENA_MAGIA : CENA_MAGIA_OSOBNO), 1];
+            $poz[] = ['Gra wigilijna: Wigilijne śledztwo Psotka (do druku)' . ($pelny ? ', za darmo przy zakupie pakietu „Adwent”' : ''), $pelny ? 0 : ($liczba > 0 ? CENA_MAGIA : CENA_MAGIA_OSOBNO), 1];
         }
     }
     if ($dzieci > 1) {

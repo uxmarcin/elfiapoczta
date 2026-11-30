@@ -182,3 +182,5 @@ h1,h2,h3{margin:0}
   .pasek-mobile .btn{min-height:46px;font-size:16px;padding:0 22px}
   body{padding-bottom:76px}
 }
+
+.link-pakiet{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}

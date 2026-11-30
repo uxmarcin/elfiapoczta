@@ -187,7 +187,7 @@
       if (pelny) { if (!opMagia.disabled) { opMagia.dataset.wybor = opMagia.checked ? '1' : '0'; } opMagia.checked = true; opMagia.disabled = true; }
       else if (opMagia.disabled) { opMagia.disabled = false; opMagia.checked = opMagia.dataset.wybor === '1'; }
       if (gl) { gl.classList.toggle('w-cenie', pelny); }
-      var gd = document.getElementById('gra-dopisek'); if (gd) { gd.textContent = pelny ? 'Za darmo przy zakupie pakietu adwentowego.' : ''; }
+      var gd = document.getElementById('gra-dopisek'); if (gd) { gd.textContent = pelny ? 'Za darmo przy zakupie pakietu „Adwent”.' : ''; }
     }
     var swieta = opSwieta && opSwieta.checked;
     var magia = opMagia && opMagia.checked && DZIS <= 24;
