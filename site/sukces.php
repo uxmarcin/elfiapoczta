@@ -20,14 +20,17 @@ if (preg_match('/^cs_[A-Za-z0-9_]+$/', $id)) {
 <meta name="robots" content="noindex">
 <title>Dziękujemy! – Elfia Poczta</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;800&display=swap">
 <style>
-body{margin:0;min-height:100vh;background:#0E1A3A;color:#fff;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
-main{max-width:520px}
-h1{font-family:Fraunces,serif;font-size:40px;margin:8px 0 12px}
-p{color:#C9D2EA;line-height:1.6;font-size:17px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#E9B949;color:#0E1A3A;font-weight:700;text-decoration:none;font-size:17px;margin-top:12px}
-.reka{font-family:Caveat,cursive;font-size:30px;color:#E9B949}
+body{margin:0;min-height:100vh;background:#F3E9D6;color:#3B2A1E;font-family:Nunito,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+main{max-width:560px;background:#FFFBF3;border:1px solid #E6D3AE;border-radius:24px;padding:36px 28px 32px;box-shadow:0 10px 0 #E6D3AE,0 20px 40px rgba(59,42,30,.08);position:relative;overflow:hidden}
+main::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#A8261D 0 28px,#FFFBF3 28px 40px,#2F5D3A 40px 68px,#FFFBF3 68px 80px)}
+h1{font-family:Fraunces,Georgia,serif;font-size:38px;margin:8px 0 12px;color:#3B2A1E}
+p{color:#6B5A3A;line-height:1.6;font-size:17px}
+p b{color:#3B2A1E}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:999px;background:#A8261D;color:#fff;font-weight:800;text-decoration:none;font-size:17px;margin-top:8px;box-shadow:0 5px 0 #7A1A13}
+.reka{font-family:Caveat,cursive;font-size:30px;color:#2F5D3A;margin:18px 0 0}
+.mini{font-size:14px}
 </style>
 </head>
 <body>
@@ -35,8 +38,9 @@ p{color:#C9D2EA;line-height:1.6;font-size:17px}
   <img src="assets/img/psotek-podpis.png" alt="Elf Psotek" width="180">
   <?php if ($z && $z['oplacone']): ?>
     <h1>Dziękujemy!</h1>
-    <p>Psotek już pisze do: <strong><?= h(implode(', ', array_column($z['dzieci'], 'imie'))) ?></strong>. Listy są gotowe do druku, a link wysłaliśmy też na <?= h($z['email']) ?>.</p>
+    <p>Psotek już siedzi przy biurku. Listy są gotowe do druku.<br><?= count($z['dzieci']) > 1 ? 'Adresaci' : 'Adresat' ?>: <b><?= h(implode(', ', array_column($z['dzieci'], 'imie'))) ?></b></p>
     <a class="btn" href="<?= h(link_listy($z['id'])) ?>">Otwórz listy do druku</a>
+    <p class="mini">Link do listów wysłaliśmy też na <b><?= h($z['email']) ?></b>. Jeśli maila nie ma za kilka minut, zajrzyj do folderu Spam lub Oferty. Co wieczór o 18:00 przypomnimy Ci o liście na jutro.</p>
     <p class="reka">Wesołych Świąt!</p>
   <?php elseif ($z): ?>
     <h1>Czekamy na płatność</h1>

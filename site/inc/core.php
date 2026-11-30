@@ -292,7 +292,8 @@ function wyslij_mail(string $do, string $temat, string $html): bool
         return $code < 300;
     }
     $naglowki = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $od . "\r\n" . ($odpowiedz ? "Reply-To: " . $odpowiedz . "\r\n" : "");
-    return mail($do, '=?UTF-8?B?' . base64_encode($temat) . '?=', $html, $naglowki);
+    $koperta = preg_match('/<([^>]+)>/', $od, $m) ? $m[1] : $od;
+    return mail($do, '=?UTF-8?B?' . base64_encode($temat) . '?=', $html, $naglowki, '-f' . $koperta);
 }
 
 function szablon_maila(string $tytul, string $tresc, string $przycisk, string $url): string
