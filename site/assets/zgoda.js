@@ -1,10 +1,23 @@
-// Zgoda na pliki cookie + piksel Meta i Google Analytics (ładowane wyłącznie po zgodzie)
+// Zgoda na pliki cookie + piksel Meta, Google Analytics i Microsoft Clarity (ładowane wyłącznie po zgodzie)
 (function () {
   'use strict';
   var KLUCZ = 'elfia-zgoda';
   var kolejka = [];
   var GA_ID = 'G-VGWSCZ7VMZ'; // identyfikator pomiaru Google Analytics (nie jest sekretem)
   var gaGotowe = false;
+  var CLARITY_ID = 'zlvwaxbs2y'; // identyfikator projektu Microsoft Clarity (nie jest sekretem)
+  var clarityGotowe = false;
+
+  // Microsoft Clarity (nagrania wizyt i mapy kliknięć): ładuje się dopiero po zgodzie
+  function clarityStart() {
+    if (clarityGotowe || !CLARITY_ID) { return; }
+    clarityGotowe = true;
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var t = document.createElement('script');
+    t.async = true; t.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(t);
+    window.clarity('consent');
+  }
 
   // Google Analytics: tag ładuje się dopiero po zgodzie, zdarzenia czekają w dataLayer
   function gtagStart() {
@@ -63,7 +76,7 @@
   };
 
   function start() {
-    if (zgoda() === 'tak') { gtagStart(); wczytajId(zaladujPiksel); return; }
+    if (zgoda() === 'tak') { gtagStart(); clarityStart(); wczytajId(zaladujPiksel); return; }
     if (zgoda() === 'nie') { return; }
     pokazBaner();
   }
@@ -80,7 +93,7 @@
     b.className = 'zgoda-baner';
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', 'Pliki cookie');
-    b.innerHTML = '<p><b>Ciasteczka, ale nie te z Fabryki Pierników.</b> Używamy plików cookie, żeby mierzyć ruch na stronie i skuteczność naszych reklam (piksel Meta i Google Analytics). Szczegóły w <a href="/polityka-prywatnosci.html">polityce prywatności</a>.</p>'
+    b.innerHTML = '<p><b>Ciasteczka, ale nie te z Fabryki Pierników.</b> Używamy plików cookie, żeby mierzyć ruch na stronie i skuteczność naszych reklam (piksel Meta, Google Analytics i Microsoft Clarity). Szczegóły w <a href="/polityka-prywatnosci.html">polityce prywatności</a>.</p>'
       + '<div class="zgoda-przyciski"><button type="button" data-z="nie">Tylko niezbędne</button><button type="button" data-z="tak" class="tak">Akceptuję</button></div>';
     b.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-z');
@@ -88,7 +101,7 @@
       zapisz(v);
       document.cookie = 'elfia_zgoda=' + v + ';path=/;max-age=31536000;SameSite=Lax;Secure';
       b.remove();
-      if (v === 'tak') { gtagStart(); wczytajId(zaladujPiksel); }
+      if (v === 'tak') { gtagStart(); clarityStart(); wczytajId(zaladujPiksel); }
     });
     document.body.appendChild(b);
   }
