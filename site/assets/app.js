@@ -159,7 +159,7 @@
     if (false) { }
     else {
       if (swieta) { poz.push(bonus ? 0 : (n > 0 ? 1000 : 1500)); }
-      if (magia) { poz.push(n > 0 ? 999 : 1999); }
+      if (magia) { poz.push(n > 0 ? 499 : 999); }
     }
     if (dzieci > 1) { poz.push(cenaRodzenstwa() * (dzieci - 1)); }
     return poz.reduce(function (s, x) { return s + x; }, 0);
@@ -184,7 +184,7 @@
     var magia = opMagia && opMagia.checked && DZIS <= 24;
     var bonus = n > 0 && DZIS <= 6 && n >= MAX;
     document.getElementById('cena-swieta').textContent = bonus ? 'GRATIS do 6 grudnia' : (n > 0 ? '+10 zł' + (DZIS <= 6 ? ' (gratis przy całym Adwencie)' : '') : '15 zł');
-    var cm = document.getElementById('cena-magia'); if (cm) { cm.textContent = n > 0 ? '+9,99 zł' : '19,99 zł'; }
+    var cm = document.getElementById('cena-magia'); if (cm) { cm.textContent = n > 0 ? '+4,99 zł' : '9,99 zł'; }
     var pl = document.getElementById('opcja-pakiet-label');
     if (pl) { pl.hidden = true; }
     if (opPakiet) { opPakiet.checked = swieta && magia; }
@@ -198,7 +198,7 @@
     if (false) { }
     else {
       if (swieta) { cz.push('święta ' + (bonus ? 'gratis' : (n > 0 ? '+10 zł' : '15 zł'))); }
-      if (magia) { cz.push('gra ' + (n > 0 ? '+9,99 zł' : '19,99 zł')); }
+      if (magia) { cz.push('gra ' + (n > 0 ? '+4,99 zł' : '9,99 zł')); }
     }
     if (dzieci > 1) { cz.push((dzieci - 1) + ' × rodzeństwo +' + zl(cr)); }
     document.getElementById('suma-opis').textContent = cz.join(' · ');
