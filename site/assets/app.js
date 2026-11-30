@@ -18,60 +18,103 @@
     }
   }
 
-  // Formularz: dzieci
+  // Formularz: dzieci (wybór liczby dzieci + zakładki)
   var lista = document.getElementById('dzieci');
   var szablon = document.getElementById('szablon-dziecka');
-  var dodaj = document.getElementById('dodaj');
-  var podpowiedzi = {
-    c: ['nauczyłaś się jeździć na rowerze', 'pomagasz młodszemu bratu', 'byłaś bardzo dzielna u dentysty'],
-    s: ['nauczyłeś się jeździć na rowerze', 'pomagasz młodszej siostrze', 'byłeś bardzo dzielny u dentysty']
-  };
+  var zakladki = document.getElementById('zakladki');
+  var aktywne = 0;
+
+  function plecK(k) { return (k.querySelector('[data-name="plec"]:checked') || {}).value || 'c'; }
+  function imieK(k) { return k.querySelector('[data-name="imie"]').value.trim(); }
+
+  function odswiezKarte(k) {
+    var p = plecK(k), im = imieK(k);
+    k.querySelectorAll('[data-lc]').forEach(function (el) { el.textContent = el.getAttribute(p === 'c' ? 'data-lc' : 'data-ls'); });
+    k.querySelectorAll('[data-ph-c]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + p); });
+    var w = k.querySelector('[data-name="wolacz"]').value.trim() || (p === 'c' ? 'Zosiu' : 'Kubo');
+    k.querySelector('[data-witaj]').textContent = 'Tak zacznie się każdy list: „' + (p === 'c' ? 'Kochana ' : 'Kochany ') + w + '!”';
+    k.querySelector('[data-duma-tytul]').textContent = 'Z czego ' + (p === 'c' ? 'jest dumna ' : 'jest dumny ') + (im || (p === 'c' ? 'Twoja córka' : 'Twój syn')) + '?';
+  }
+
+  function rysujZakladki() {
+    var karty = lista.querySelectorAll('.dziecko');
+    zakladki.hidden = karty.length < 2;
+    zakladki.innerHTML = '';
+    karty.forEach(function (k, i) {
+      var im = imieK(k);
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(i === aktywne));
+      b.className = 'zakladka' + (im ? ' gotowa' : '');
+      b.innerHTML = '<span class="znak">' + (im ? '✓' : (i + 1)) + '</span>';
+      b.appendChild(document.createTextNode(im || 'Dziecko ' + (i + 1)));
+      b.addEventListener('click', function () { pokaz(i); });
+      zakladki.appendChild(b);
+    });
+  }
+
+  function pokaz(i) {
+    var karty = lista.querySelectorAll('.dziecko');
+    aktywne = Math.max(0, Math.min(i, karty.length - 1));
+    karty.forEach(function (k, j) { k.hidden = karty.length > 1 && j !== aktywne; });
+    rysujZakladki();
+  }
 
   function przenumeruj() {
     var karty = lista.querySelectorAll('.dziecko');
     karty.forEach(function (k, idx) {
       var n = idx + 1;
-      k.querySelector('[data-tytul]').textContent = karty.length > 1 ? 'Dziecko ' + n : 'Dziecko';
-      k.querySelector('[data-usun]').hidden = n === 1;
       k.querySelectorAll('[data-name]').forEach(function (el) {
         var nazwa = 'c' + n + '_' + el.getAttribute('data-name');
         el.name = nazwa;
         if (el.type !== 'radio') { el.id = nazwa; }
       });
-      k.querySelectorAll('[data-for]').forEach(function (l) {
-        l.htmlFor = 'c' + n + '_' + l.getAttribute('data-for');
-      });
-      k.querySelector('[data-name="imie"]').required = n === 1;
+      k.querySelectorAll('[data-for]').forEach(function (l) { l.htmlFor = 'c' + n + '_' + l.getAttribute('data-for'); });
+      k.querySelector('[data-name="imie"]').required = true;
+      var d = k.querySelector('[data-dalej]');
+      d.hidden = n >= karty.length;
+      d.textContent = 'Dalej: Dziecko ' + (n + 1) + ' →';
     });
-    dodaj.hidden = karty.length >= 3;
+    pokaz(aktywne);
     przelicz();
-  }
-
-  function ustawPodpowiedzi(k) {
-    var plec = (k.querySelector('[data-name="plec"]:checked') || {}).value || 'c';
-    ['o1', 'o2', 'o3'].forEach(function (o, i) {
-      k.querySelector('[data-name="' + o + '"]').placeholder = podpowiedzi[plec][i];
-    });
   }
 
   function nowe() {
     var k = szablon.content.firstElementChild.cloneNode(true);
-    k.querySelector('[data-usun]').addEventListener('click', function () { k.remove(); przenumeruj(); });
-    k.querySelectorAll('[data-name="plec"]').forEach(function (r) {
-      r.addEventListener('change', function () { ustawPodpowiedzi(k); });
+    k.addEventListener('change', function () { odswiezKarte(k); });
+    k.addEventListener('input', function () { odswiezKarte(k); rysujZakladki(); });
+    k.querySelector('[data-dalej]').addEventListener('click', function () {
+      var karty = [].slice.call(lista.querySelectorAll('.dziecko'));
+      pokaz(karty.indexOf(k) + 1);
+      zakladki.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      lista.querySelectorAll('.dziecko')[aktywne].querySelector('[data-name="imie"]').focus({ preventScroll: true });
     });
     lista.appendChild(k);
-    przenumeruj();
-    ustawPodpowiedzi(k);
+    odswiezKarte(k);
     return k;
+  }
+
+  function ustawLiczbeDzieci(n) {
+    var karty = lista.querySelectorAll('.dziecko');
+    for (var i = karty.length; i < n; i++) { nowe(); }
+    for (var j = karty.length - 1; j >= n; j--) { karty[j].remove(); }
+    przenumeruj();
   }
 
   if (lista && szablon) {
     nowe();
-    dodaj.addEventListener('click', function () {
-      var k = nowe();
-      k.querySelector('[data-name="imie"]').focus();
+    przenumeruj();
+    document.querySelectorAll('input[name="ile_dzieci"]').forEach(function (r) {
+      r.addEventListener('change', function () { ustawLiczbeDzieci(parseInt(r.value, 10)); });
     });
+    // Brakujące imię w ukrytej zakładce: pokaż tę zakładkę
+    var form = document.getElementById('formularz');
+    if (form) {
+      form.addEventListener('invalid', function (e) {
+        var k = e.target.closest && e.target.closest('.dziecko');
+        if (k && k.hidden) { pokaz([].slice.call(lista.querySelectorAll('.dziecko')).indexOf(k)); }
+      }, true);
+    }
   }
 
   // ===== Liczba listów, dodatki i suma =====
@@ -132,8 +175,8 @@
     var dzieci = lista.querySelectorAll('.dziecko').length;
     var suma = wycena(n, swieta, magia, dzieci);
     document.getElementById('suma').textContent = zl(suma);
-    var dodaj = document.getElementById('dodaj');
-    if (dodaj) { dodaj.textContent = '+ Dodaj brata lub siostrę (+' + zl(n > 0 ? cenaRodzenstwa(n) : 900) + ')'; }
+    var cr = n > 0 ? cenaRodzenstwa(n) : 900;
+    document.querySelectorAll('[data-doplata]').forEach(function (el) { el.textContent = '+' + zl(cr * parseInt(el.getAttribute('data-doplata'), 10)); });
     var cz = [];
     if (n > 0) { cz.push(n + ' ' + slowo(n)); }
     if (swieta && magia && n > 0 && !bonus) { cz.push('pakiet Magiczne Święta'); }
