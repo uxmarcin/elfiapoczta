@@ -89,29 +89,99 @@ function ucfirst_pl(string $s): string
 
 function html_legitymacji(array $d, int $nr): string
 {
-    return '<section class="kartka dodatki"><h2 class="tytul-dodatku">Legitymacja do wycięcia</h2>'
-        . '<div class="legit"><div class="foto">Tu wklej lub narysuj swoje zdjęcie</div><div class="dane">'
-        . '<div class="nad zl">Warsztat Świętego Mikołaja</div><div class="legit-tytul">Legitymacja Pomocnika Mikołaja</div>'
-        . '<div class="pole"><span>Imię</span><b class="reka">' . h($d['imie']) . '</b></div>'
-        . '<div class="pole"><span>Stopień</span><b>Pomocnik Pierwszej Gwiazdki</b></div>'
-        . '<div class="pole"><span>Ważna do</span><b>24.12.' . ROK . '</b></div>'
-        . '<div class="pole"><span>Numer</span><b>' . ROK . '-' . str_pad((string)$nr, 4, '0', STR_PAD_LEFT) . '</b></div>'
-        . '<div class="legit-podpis"><span class="reka">Psotek</span><img src="assets/img/logo-256.png" alt=""></div></div></div>'
-        . '<h2 class="tytul-dodatku">Mapa warsztatu Mikołaja</h2>' . mapa_svg() . '</section>';
+    $numer = ROK . '-' . str_pad((string)$nr, 4, '0', STR_PAD_LEFT);
+    return '<section class="kartka dodatki">'
+        . '<h2 class="tytul-dodatku">Legitymacja Pomocnika Mikołaja <small>wytnij wzdłuż przerywanej linii, możesz zalaminować albo nakleić na tekturkę</small></h2>'
+        . '<div class="legit-ciecie"><span class="nozyczki">✂</span>'
+        . '<div class="legit2">'
+        . '<div class="l2-tlo"></div>'
+        . '<div class="l2-gora"><img src="assets/img/logo-256.png" alt=""><div><b>Warsztat Świętego Mikołaja</b><span>Laponia · Biegun Północny</span></div><div class="l2-chip"></div></div>'
+        . '<div class="l2-srodek">'
+        . '<div class="l2-foto"><div class="tasma"></div><span>Tu wklej swoje zdjęcie albo narysuj autoportret</span></div>'
+        . '<div class="l2-dane">'
+        . '<div class="l2-tytul">Legitymacja<br>Pomocnika Mikołaja</div>'
+        . '<div class="l2-pole"><span>Imię</span><b class="reka">' . h($d['imie']) . '</b></div>'
+        . '<div class="l2-rzad"><div class="l2-pole"><span>Stopień</span><b>Pomocnik Pierwszej Gwiazdki</b></div></div>'
+        . '<div class="l2-rzad"><div class="l2-pole"><span>Ważna do</span><b>24.12.' . ROK . '</b></div><div class="l2-pole"><span>Numer</span><b>' . $numer . '</b></div></div>'
+        . '</div></div>'
+        . '<div class="l2-dol"><span class="reka">Psotek</span><span class="l2-kod">' . str_repeat('❄ ', 7) . '</span><div class="l2-holo">★</div></div>'
+        . '</div></div>'
+        . '<h2 class="tytul-dodatku">Mapa warsztatu Mikołaja <small>tu dzieją się przygody z listów</small></h2>' . mapa_ilustrowana() . '</section>';
+}
+
+/** Ilustrowana mapa warsztatu: medaliony z ilustracjami połączone ścieżką. */
+function mapa_ilustrowana(): string
+{
+    $miejsca = [
+        ['latanie', 'Szkoła Latania', 16, 22],
+        ['dom', 'Dom Mikołaja', 50, 30],
+        ['wieza', 'Wieża Listów', 84, 18],
+        ['hala', 'Hala Zabawek', 16, 72],
+        ['piernik', 'Fabryka Pierników', 50, 80],
+        ['stajnia', 'Stajnia Reniferów', 84, 66],
+    ];
+    $h = '<div class="mapa2"><div class="m2-tlo"></div>'
+        . '<svg class="m2-sciezka" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M16 22 C30 14 38 34 50 30 S72 10 84 18 M50 30 C52 46 22 52 16 72 M16 72 C30 92 40 84 50 80 S76 82 84 66 M84 66 C92 50 80 36 84 18" fill="none" stroke="#A8261D" stroke-width=".6" stroke-dasharray="1.6 1.4" vector-effect="non-scaling-stroke"/></svg>'
+        . '<div class="m2-roza">N<br>✦</div>';
+    foreach ($miejsca as [$plik, $nazwa, $x, $y]) {
+        $h .= '<div class="m2-miejsce" style="left:' . $x . '%;top:' . $y . '%"><img src="assets/img/mapa/' . $plik . '.jpg" alt=""><span>' . h($nazwa) . '</span></div>';
+    }
+    return $h . '<div class="m2-podpis">rys. elf Psotek</div></div>';
 }
 
 function html_certyfikatu(array $d, string $gdzie = 'w domu'): string
 {
     $p = fn(string $s) => personalizuj($s, $d);
-    return '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
-        . '<img class="elf-cert" src="assets/img/av-psotek.png" alt="">'
-        . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
-        . '<div class="cert-tytul">CERTYFIKAT</div><div class="cert-pod">Lista Grzecznych Dzieci · Adwent ' . ROK . '</div>'
-        . '<div class="cert-tekst">Niniejszym potwierdzam, że</div><div class="cert-imie">' . h($d['imie']) . '</div>'
-        . '<div class="cert-tekst">' . $p('przez cały grudzień {wykonywała|wykonywał} misje dobroci, {pomagała|pomagał} ' . $gdzie . ' i {była|był} dla innych {dobra|dobry}, i zostaje {wpisana|wpisany} na Listę Grzecznych Dzieci.') . '</div>'
-        . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
-        . '<div class="pieczec pieczec-logo"><img src="assets/img/logo-256.png" alt=""></div>'
-        . '<div><span class="reka">Psotek</span><i></i>Świadek: elf Psotek</div></div></section>';
+    return html_cert_swiateczny('Certyfikat', 'Lista Grzecznych Dzieci · Adwent ' . ROK, 'Niniejszym potwierdzam, że', $d['imie'],
+        $p('przez cały grudzień {wykonywała|wykonywał} misje dobroci, {pomagała|pomagał} ' . $gdzie . ' i {była|był} dla innych {dobra|dobry}, i zostaje {wpisana|wpisany} na Listę Grzecznych Dzieci.'),
+        'mikolaj.jpg');
+}
+
+/** Okrągła pieczątka tuszem (SVG) z napisem po okręgu. */
+function svg_pieczatka(string $srodek): string
+{
+    $id = 'pk' . substr(md5($srodek . mt_rand()), 0, 6);
+    return '<svg class="cs-pieczatka" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="' . $id . '" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>'
+        . '<circle cx="100" cy="100" r="94" fill="none" stroke="#B3261E" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#B3261E" stroke-width="2"/>'
+        . '<circle cx="100" cy="100" r="52" fill="none" stroke="#B3261E" stroke-width="2"/>'
+        . '<text font-family="Fraunces, serif" font-weight="800" font-size="15.5" letter-spacing="3" fill="#B3261E"><textPath href="#' . $id . '" startOffset="0">BIURO MIKOŁAJA ★ LAPONIA ★ LISTA GRZECZNYCH DZIECI ★</textPath></text>'
+        . '<text x="100" y="92" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="13" letter-spacing="1" fill="#B3261E">' . h(mb_strtoupper($srodek)) . '</text>'
+        . '<text x="100" y="118" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="24" fill="#B3261E">' . ROK . '</text>'
+        . '<text x="100" y="140" text-anchor="middle" font-size="16" fill="#B3261E">★ ★ ★</text></svg>';
+}
+
+/** Gałązka ostrokrzewu (SVG) do rogów certyfikatu. */
+function svg_ostrokrzew(string $klasa): string
+{
+    return '<svg class="ostrokrzew ' . $klasa . '" viewBox="0 0 120 120" aria-hidden="true">'
+        . '<path d="M14 62c10-6 16-18 14-30 8 6 18 6 26 0-2 10 4 20 14 24-10 4-16 14-14 24-8-6-18-6-26 0 2-10-4-16-14-18z" fill="#2F5D3A"/>'
+        . '<path d="M58 30c8-8 10-20 6-30 8 8 20 10 30 6-6 8-6 20 2 28-10-2-20 2-26 10-2-10-6-12-12-14z" fill="#3E7A4C"/>'
+        . '<path d="M28 34 L52 58 M64 6 L74 34" stroke="#1F3F27" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+        . '<circle cx="54" cy="56" r="9" fill="#C0392B"/><circle cx="68" cy="50" r="8" fill="#A8261D"/><circle cx="62" cy="66" r="7.5" fill="#D64535"/>'
+        . '<circle cx="51" cy="53" r="2.4" fill="#fff" opacity=".7"/><circle cx="65.5" cy="47.5" r="2" fill="#fff" opacity=".7"/></svg>';
+}
+
+/** Świąteczny certyfikat / dyplom A4 z ilustracją, wstęgą i ostrokrzewem. */
+function html_cert_swiateczny(string $tytul, string $pod, string $wstep, string $imie, string $tekstHtml, string $obraz, string $rolaPsotka = 'Świadek: elf Psotek', string $pieczatka = 'Zatwierdzono'): string
+{
+    return '<section class="kartka certyfikat cert-swiateczny">'
+        . '<div class="cs-sniezynki" aria-hidden="true"></div>'
+        . '<div class="cs-ramka"></div>'
+        . svg_ostrokrzew('lg') . svg_ostrokrzew('pg') . svg_ostrokrzew('ld') . svg_ostrokrzew('pd')
+        . '<div class="cs-obraz"><img src="assets/img/' . h($obraz) . '" alt=""></div>'
+        . '<div class="cs-wstega"><span>' . h($tytul) . '</span></div>'
+        . '<div class="cs-pod">' . h($pod) . '</div>'
+        . '<div class="cs-wstep">' . h($wstep) . '</div>'
+        . '<div class="cs-imie"><i>★</i>' . h($imie) . '<i>★</i></div>'
+        . '<div class="cs-tekst">' . $tekstHtml . '</div>'
+        . '<div class="cs-podpisy">'
+        . '<div class="cs-osoba"><img class="cs-portret" src="assets/img/av-mikolaj.png" alt=""><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
+        . '<div class="cs-srodek">' . svg_pieczatka($pieczatka) . '</div>'
+        . '<div class="cs-osoba"><img class="cs-portret" src="assets/img/av-psotek.png" alt=""><span class="reka">Psotek</span><i></i>' . h($rolaPsotka) . '</div>'
+        . '</div>'
+        . '<div class="cs-datownik">★ Elfia Poczta ★<b>24 XII ' . ROK . '</b>Laponia</div>'
+        . '<div class="cs-stopka">Warsztat Świętego Mikołaja · Laponia · Elfia Poczta</div>'
+        . '</section>';
 }
 
 /**
@@ -185,15 +255,9 @@ function html_gry(array $d): string
         . '<div class="gra-pole"><b>Narysuj, jak wyglądała Twoja najtrudniejsza kryjówka:</b></div></section>';
 
     // 6. Dyplom
-    $html .= '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
-        . '<img class="elf-cert" src="assets/img/av-psotek.png" alt="">'
-        . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
-        . '<div class="cert-tytul">DYPLOM</div><div class="cert-pod">' . $p('{Detektywka|Detektyw} Wigilijnego Śledztwa · ' . ROK) . '</div>'
-        . '<div class="cert-tekst">Niniejszym potwierdzam, że</div><div class="cert-imie">' . h($d['imie']) . '</div>'
-        . '<div class="cert-tekst">' . $p('{odnalazła|odnalazł} wszystkie złote karteczki, {odczytała|odczytał} tajne hasło i {uratowała|uratował} wigilijny worek z prezentami.') . '</div>'
-        . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
-        . '<div class="pieczec pieczec-logo"><img src="assets/img/logo-256.png" alt=""></div>'
-        . '<div><span class="reka">Psotek</span><i></i>Główny detektyw: elf Psotek</div></div></section>';
+    $html .= html_cert_swiateczny('Dyplom', $p('{Detektywka|Detektyw} Wigilijnego Śledztwa · ' . ROK), 'Niniejszym potwierdzam, że', $d['imie'],
+        $p('{odnalazła|odnalazł} wszystkie złote karteczki, {odczytała|odczytał} tajne hasło i {uratowała|uratował} wigilijny worek z prezentami.'),
+        'detektyw.jpg', 'Główny detektyw: elf Psotek', 'Rozwiązano');
     return $html;
 }
 
@@ -221,13 +285,7 @@ function mapa_svg(): string
 /** Dyplom dla całej grupy przedszkolnej. */
 function html_dyplomu_grupy(string $grupa, string $placowka): string
 {
-    return '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
-        . '<img class="elf-cert" src="assets/img/av-psotek.png" alt="">'
-        . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
-        . '<div class="cert-tytul">DYPLOM</div><div class="cert-pod">Najlepsza Grupa Pomocników Mikołaja · Adwent ' . ROK . '</div>'
-        . '<div class="cert-tekst">Niniejszym potwierdzam, że grupa</div><div class="cert-imie">' . h($grupa) . '</div>'
-        . '<div class="cert-tekst">' . ($placowka !== '' ? h($placowka) . '<br>' : '') . 'przez cały grudzień razem wykonywała misje dobroci, pomagała sobie nawzajem i zostaje wpisana do Wielkiej Księgi Mikołaja jako Najlepsza Grupa Pomocników.</div>'
-        . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
-        . '<div class="pieczec pieczec-logo"><img src="assets/img/logo-256.png" alt=""></div>'
-        . '<div><span class="reka">Psotek</span><i></i>Świadek: elf Psotek</div></div></section>';
+    return html_cert_swiateczny('Dyplom', 'Najlepsza Grupa Pomocników Mikołaja · Adwent ' . ROK, 'Niniejszym potwierdzam, że grupa', $grupa,
+        ($placowka !== '' ? h($placowka) . '<br>' : '') . 'przez cały grudzień razem wykonywała misje dobroci, pomagała sobie nawzajem i zostaje wpisana do Wielkiej Księgi Mikołaja jako Najlepsza Grupa Pomocników.',
+        'prezenty.jpg');
 }
