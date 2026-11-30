@@ -21,8 +21,8 @@ const CENA_START = 1500;
 const CENA_ZA_LIST = 208;
 const CENA_SWIETA_DODATEK = 1000;   // listy świąteczne do zakupu z listami adwentowymi
 const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
-const CENA_MAGIA = 2000;            // gra wigilijna „Wigilijne śledztwo Psotka” dokupiona do listów
-const CENA_MAGIA_OSOBNO = 2900;     // sama gra wigilijna
+const CENA_MAGIA = 999;             // gra wigilijna „Wigilijne śledztwo Psotka” dokupiona do listów
+const CENA_MAGIA_OSOBNO = 1999;     // sama gra wigilijna
 const CENA_PAKIET_MAGICZNY = 2200;  // listy świąteczne + gra razem (zamiast 30 zł)
 const BONUS_SWIETA_DO = 6;
 const MAX_DZIECI = 7; // limit metadanych Stripe: 50 kluczy (4 + 6 na dziecko)          // do 6 grudnia listy świąteczne gratis przy zakupie listów
@@ -50,8 +50,7 @@ function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis, 
     }
     // listy świąteczne gratis do 6 grudnia tylko przy listach aż do Wigilii
     $bonus = $swieta && $liczba > 0 && $dzis <= BONUS_SWIETA_DO && ($od === null || $liczba >= max_od($od));
-    if ($swieta && $magia && $liczba > 0 && !$bonus) {
-        $poz[] = ['Pakiet Magiczne Święta: listy świąteczne + gra wigilijna', CENA_PAKIET_MAGICZNY, 1];
+    if (false) { // pakiet Magiczne Święta wycofany (gra 9,99 zł + listy świąteczne 10 zł osobno)
     } else {
         if ($swieta) {
             $poz[] = ['Listy świąteczne od Psotka (25 i 26 grudnia, Sylwester, Trzech Króli)' . ($bonus ? ' – gratis do 6 grudnia' : ''), $bonus ? 0 : ($liczba > 0 ? CENA_SWIETA_DODATEK : CENA_SWIETA_OSOBNO), 1];
