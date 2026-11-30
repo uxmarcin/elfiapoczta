@@ -617,3 +617,21 @@ body.w-formularzu .pasek-mobile{display:none!important}
 .formularz .podsumowanie.przyklejone #suma-opis,.formularz .podsumowanie.przyklejone .dopelnij,.formularz .podsumowanie.przyklejone .od-razu{display:none}
 .formularz .podsumowanie.przyklejone .suma b{font-size:26px}
 .formularz .podsumowanie.przyklejone .btn{min-height:46px}
+
+/* Formularz, krok 1: kafle pakietów */
+.kafle-pakietow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 10px}
+.kafel{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:2px solid var(--linia);border-radius:20px;padding:22px 18px 16px;cursor:pointer;font-family:Nunito,sans-serif;color:var(--tusz-2);transition:border-color .2s,box-shadow .2s,transform .2s}
+.kafel:hover{border-color:var(--zloto)}
+.kafel[aria-checked="true"]{border-color:var(--czerwien);box-shadow:0 0 0 4px rgba(168,38,29,.12);background:#FFFBF3}
+.kafel[aria-checked="true"]::after{content:"✓";position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--czerwien);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px}
+.kafel b{font-family:Fraunces,Georgia,serif;font-size:21px;color:var(--tusz)}
+.kafel-etykieta{position:absolute;top:-12px;left:16px;background:var(--ziel);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.kafel-polecany .kafel-etykieta{background:var(--zloto);color:var(--tusz)}
+.kafel-daty{font-size:14px;line-height:1.35}
+.kafel-cena{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:800;color:var(--czerwien);margin-top:4px}
+.kafel-pod{font-size:13px;line-height:1.35;color:var(--ziel);font-weight:700}
+.kafel[hidden]{display:none}
+.inna-liczba{border:0;background:none;padding:2px 0;margin:0 0 10px;color:var(--ziel);font:800 14px/1.4 Nunito,sans-serif;text-decoration:underline;cursor:pointer}
+.liczba-box[hidden]{display:none}
+@media (max-width:520px){.kafle-pakietow{gap:10px}.kafel{padding:20px 12px 14px}.kafel b{font-size:18px}.kafel-cena{font-size:24px}.kafel-daty{font-size:13px}}
+.kafel[aria-checked="true"]::after{top:-13px;right:12px;width:26px;height:26px;font-size:14px;box-shadow:0 0 0 3px #FFFBF3}

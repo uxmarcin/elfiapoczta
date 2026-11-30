@@ -215,6 +215,16 @@
     if (ps) { ps.textContent = zl(suma); }
     if (po) { po.textContent = !ruszone && n > 0 ? 'Pierwszy list ' + (OD === DZIS ? 'dziś' : 'jutro') + ' rano · ' + n + ' ' + slowo(n)
       : (n > 0 ? n + ' ' + slowo(n) : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
+    // Kafle pakietów w formularzu: zaznaczony ten, który odpowiada liczbie listów; inna liczba = rozwinięty suwak
+    var kafle = document.querySelectorAll('[data-wybierz]'), trafiony = false;
+    kafle.forEach(function (kf) {
+      var w = kf.getAttribute('data-wybierz') === 'max' ? MAX : Math.min(TYDZIEN, MAX);
+      var tak = n === w && !(kf.getAttribute('data-wybierz') !== 'max' && w === MAX && kafle.length > 1);
+      kf.setAttribute('aria-checked', tak ? 'true' : 'false'); if (tak) { trafiony = true; }
+      if (kf.getAttribute('data-wybierz') !== 'max') { kf.hidden = MAX <= TYDZIEN; }
+    });
+    var lb = document.getElementById('liczba-box'), il = document.getElementById('inna-liczba');
+    if (lb && MAX > 0 && !trafiony) { lb.hidden = false; if (il) { il.setAttribute('aria-expanded', 'true'); } }
     // Podpowiedź pod sumą: ile kosztuje cały Adwent zamiast krótszej serii
     var dop = document.getElementById('dopelnij');
     if (dop) {
@@ -288,6 +298,14 @@
   })();
   if (suwak) {
     suwak.addEventListener('input', przelicz);
+    document.querySelectorAll('[data-wybierz]').forEach(function (kf) {
+      kf.addEventListener('click', function () {
+        suwak.value = kf.getAttribute('data-wybierz') === 'max' ? MAX : Math.min(TYDZIEN, MAX);
+        ruszone = true; przelicz();
+      });
+    });
+    var il = document.getElementById('inna-liczba');
+    if (il) { il.addEventListener('click', function () { var lb = document.getElementById('liczba-box'); lb.hidden = !lb.hidden; il.setAttribute('aria-expanded', String(!lb.hidden)); }); }
     ['input', 'change'].forEach(function (zd) { document.getElementById('formularz').addEventListener(zd, function () { if (!ruszone) { ruszone = true; przelicz(); } }, true); });
     document.getElementById('formularz').addEventListener('click', function (e) { if (e.target && e.target.id === 'na-adwent') { suwak.value = MAX; ruszone = true; przelicz(); } });
     document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(1, +suwak.value - 1); przelicz(); });
