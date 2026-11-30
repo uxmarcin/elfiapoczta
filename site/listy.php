@@ -35,36 +35,75 @@ $dzis = dzien_grudnia(time());
 </head>
 <body>
 <div class="pasek nie-drukuj">
-  <a href="./" class="logo"><img src="assets/img/logo-256.png" alt="">Elfia Poczta</a>
+  <a href="./" class="logo"><img src="assets/img/logo-256.png" alt=""><span>Elfia Poczta</span></a>
   <?php if ($z && !$blad): ?>
-  <label class="ilu-przelacznik"><input type="checkbox" id="z-ilustracjami" checked> Drukuj z ilustracjami</label>
+  <label class="ilu-przelacznik"><input type="checkbox" id="z-ilustracjami" checked> <span>Drukuj z ilustracjami</span></label>
   <button type="button" onclick="window.print()">Drukuj wszystko</button>
   <?php endif; ?>
 </div>
 
 <?php if ($blad): ?>
   <main class="info nie-drukuj"><img class="elf-info" src="assets/img/av-psotek.png" alt="" width="160"><h1>Ups!</h1><p><?= h($blad) ?></p></main>
-<?php else: ?>
+<?php else:
+  $wiele = count($z['dzieci']) > 1;
+  $jutro = $dzis + 1;
+  $grupy = function (array $plan): array {
+      $g = ['adwent' => [], 'swieta' => []];
+      foreach ($plan as $n => $w) {
+          $sw = $w['typ'] === 'swieta-start' || ($w['dzien'] !== null && $w['dzien'] > 24);
+          $g[$sw ? 'swieta' : 'adwent'][] = [$n, $w];
+      }
+      return $g;
+  };
+  $krotko = fn(int $d) => $d > 31 ? ($d - 31) . ' sty' : $d . ' gru';
+  $zId = function (string $html, string $id): string { return preg_replace('/<section class="kartka/', '<section id="' . $id . '" class="kartka', $html, 1); };
+?>
   <main class="info nie-drukuj">
     <h1>Listy od Psotka są gotowe!</h1>
-    <p>Twoje zamówienie: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4. Kliknij „Drukuj wszystko” albo wydrukuj pojedynczy list przyciskiem przy nim. Co wieczór o 18:00 przypomnimy Ci mailem o liście na następny dzień.</p>
-    <?php if ($z['magia']): ?><p class="uwaga">Na końcu znajdziesz też <a href="#gra-0">Wigilijne śledztwo Psotka</a>, czyli grę dla całej rodziny na 24 grudnia. Wydrukuj ją dzień wcześniej.</p><?php endif; ?>
-    <nav class="spis">
-      <?php foreach ($z['dzieci'] as $i => $d): foreach ($z['plan'] as $w): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
-        <a href="#<?= h($k) ?>" class="<?= $w['dzien'] === $dzis + 1 ? 'jutro' : '' ?>"><?= count($z['dzieci']) > 1 ? h($d['imie']) . ' · ' : '' ?><?= h(data_listu((int)$w['dzien'])) ?></a>
-      <?php endforeach; endforeach; ?>
-    </nav>
+    <p>Twoje zamówienie: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4, najlepiej w kolorze. Co wieczór o 18:00 przypomnimy Ci mailem, który list wydrukować na następny dzień.</p>
+    <ol class="jak-drukowac">
+      <li><b>Wybierz dzień</b> w pasku u góry.</li>
+      <li><b>Kliknij „Drukuj ten list”</b> przy liście na jutro.</li>
+      <li><b>Połóż go wieczorem</b> na parapecie, zanim dziecko zaśnie.</li>
+    </ol>
   </main>
 
-  <?php foreach ($z['dzieci'] as $i => $d): ?>
-    <?php foreach ($z['plan'] as $n => $w): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
-      <div class="drukuj-jeden nie-drukuj" id="dzien-<?= (int)$w['dzien'] ?>"><button type="button" data-cel="<?= h($k) ?>">Drukuj tylko ten list</button></div>
-      <?= html_listu($w, $d, $k) ?>
-      <?= html_ilustracji($w, $k) ?>
-      <?php if ($n === 0): ?><?= html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000) ?><?php endif; ?>
+  <nav class="nawigacja nie-drukuj" id="nawigacja" aria-label="Spis listów">
+    <?php if ($wiele): ?>
+    <div class="nav-dzieci" role="tablist">
+      <?php foreach ($z['dzieci'] as $i => $d): ?><button type="button" role="tab" data-dziecko="<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><?= h($d['imie']) ?></button><?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+    <?php foreach ($z['dzieci'] as $i => $d): $g = $grupy($z['plan']); ?>
+    <div class="nav-rzad" data-dla="<?= $i ?>"<?= $i > 0 ? ' hidden' : '' ?>>
+      <?php if ($g['adwent']): ?><div class="nav-grupa"><span class="nav-etykieta">Listy adwentowe</span><?php foreach ($g['adwent'] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?><a href="#<?= h($k) ?>-bar" class="<?= $w['dzien'] === $jutro ? 'jutro' : ($w['dzien'] <= $dzis && $dzis > 0 ? 'minal' : '') ?>"><?= h($krotko((int)$w['dzien'])) ?><?= $w['dzien'] === $jutro ? ' · jutro' : '' ?></a><?php endforeach; ?></div><?php endif; ?>
+      <?php if ($g['swieta']): ?><div class="nav-grupa swieta"><span class="nav-etykieta">Listy świąteczne</span><?php foreach ($g['swieta'] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?><a href="#<?= h($k) ?>-bar" class="<?= $w['dzien'] === $jutro ? 'jutro' : '' ?>"><?= h($krotko((int)$w['dzien'])) ?></a><?php endforeach; ?></div><?php endif; ?>
+      <div class="nav-grupa dodatki"><span class="nav-etykieta">Dodatki do druku</span><a href="#c<?= $i ?>-legitymacja-bar">Legitymacja</a><a href="#c<?= $i ?>-certyfikat-bar">Certyfikat</a><?php if ($z['magia']): ?><a href="#c<?= $i ?>-gra-bar" class="gra">Gra wigilijna</a><?php endif; ?></div>
+    </div>
     <?php endforeach; ?>
-    <?= html_certyfikatu($d) ?>
-    <?php if ($z['magia']): ?><div class="drukuj-jeden nie-drukuj gra-naglowek" id="gra-<?= (int)$i ?>"><b>Wigilijne śledztwo Psotka</b> · gra dla całej rodziny na 24 grudnia (6 stron)</div><?= html_gry($d) ?><?php endif; ?>
+  </nav>
+
+  <?php foreach ($z['dzieci'] as $i => $d): $g = $grupy($z['plan']); $razem = count($z['plan']); ?>
+  <div class="dla-dziecka" data-dla="<?= $i ?>">
+    <?php foreach (['adwent' => 'Listy adwentowe', 'swieta' => 'Listy świąteczne'] as $gk => $gt): if (!$g[$gk]) { continue; } ?>
+      <h2 class="sekcja-naglowek nie-drukuj"><?= $gt ?><?= $wiele ? ' · ' . h($d['imie']) : '' ?><small><?= count($g[$gk]) ?> <?= count($g[$gk]) === 1 ? 'list' : (count($g[$gk]) < 5 ? 'listy' : 'listów') ?></small></h2>
+      <?php foreach ($g[$gk] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
+        <div class="list-bar nie-drukuj<?= $w['dzien'] === $jutro ? ' jutro' : '' ?>" id="<?= h($k) ?>-bar"><span class="lb-data"><b><?= h(data_listu((int)$w['dzien'])) ?></b> · list <?= $n + 1 ?> z <?= $razem ?><?= $w['dzien'] === $jutro ? '<em>Na jutro rano</em>' : '' ?></span><span id="dzien-<?= (int)$w['dzien'] ?>"></span><button type="button" data-cel="<?= h($k) ?>">Drukuj ten list</button></div>
+        <?= html_listu($w, $d, $k) ?>
+        <?= html_ilustracji($w, $k) ?>
+      <?php endforeach; ?>
+    <?php endforeach; ?>
+
+    <h2 class="sekcja-naglowek nie-drukuj">Dodatki do druku<?= $wiele ? ' · ' . h($d['imie']) : '' ?><small>w zestawie</small></h2>
+    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-legitymacja-bar"><span class="lb-data"><b>Legitymacja Pomocnika Mikołaja</b> · do wycięcia, najlepiej razem z pierwszym listem</span><button type="button" data-cel="c<?= $i ?>-legitymacja">Drukuj</button></div>
+    <?= $zId(html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000), 'c' . $i . '-legitymacja') ?>
+    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Certyfikat Grzecznego Dziecka</b> · na ostatni dzień listów</span><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj</button></div>
+    <?= $zId(html_certyfikatu($d), 'c' . $i . '-certyfikat') ?>
+    <?php if ($z['magia']): ?>
+    <div class="list-bar nie-drukuj dodatek gra" id="c<?= $i ?>-gra-bar"><span class="lb-data"><b>Gra wigilijna: Wigilijne śledztwo Psotka</b> · 6 stron, wydrukuj 23 grudnia</span><span id="gra-<?= (int)$i ?>"></span><button type="button" data-cel="c<?= $i ?>-gra">Drukuj grę</button></div>
+    <div id="c<?= $i ?>-gra" class="gra-paczka"><?= html_gry($d) ?></div>
+    <?php endif; ?>
+  </div>
   <?php endforeach; ?>
 <?php endif; ?>
 
@@ -75,6 +114,33 @@ $dzis = dzien_grudnia(time());
   try { cb.checked = localStorage.getItem('elfia-ilu') !== '0'; } catch (e) {}
   var ustaw = function () { document.body.classList.toggle('bez-ilustracji', !cb.checked); try { localStorage.setItem('elfia-ilu', cb.checked ? '1' : '0'); } catch (e) {} };
   cb.addEventListener('change', ustaw); ustaw();
+})();
+// Wysokość górnego paska, żeby nawigacja przyklejała się tuż pod nim
+(function () { var p = document.querySelector('.pasek'), n = document.getElementById('nawigacja'); if (!p) { return; } var u = function () { document.documentElement.style.setProperty('--pasek', p.offsetHeight + 'px'); document.documentElement.style.scrollPaddingTop = (p.offsetHeight + (n ? n.offsetHeight : 0) + 12) + 'px'; }; u(); window.addEventListener('resize', u); })();
+// Dzieci: zakładki
+document.querySelectorAll('[data-dziecko]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var i = b.getAttribute('data-dziecko');
+    document.querySelectorAll('[data-dziecko]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    document.querySelectorAll('.nav-rzad').forEach(function (r) { r.hidden = r.getAttribute('data-dla') !== i; });
+    var sek = document.querySelector('.dla-dziecka[data-dla="' + i + '"]'); if (sek) { sek.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+// Podświetlenie aktywnego dnia w nawigacji i przewinięcie paska do niego
+(function () {
+  var linki = {}; document.querySelectorAll('.nav-rzad a').forEach(function (a) { linki[a.getAttribute('href').slice(1)] = a; });
+  var bary = document.querySelectorAll('.list-bar');
+  if (!('IntersectionObserver' in window) || !bary.length) { return; }
+  var io = new IntersectionObserver(function (w) {
+    w.forEach(function (e) {
+      if (!e.isIntersecting) { return; }
+      var a = linki[e.target.id]; if (!a) { return; }
+      document.querySelectorAll('.nav-rzad a.aktywny').forEach(function (x) { x.classList.remove('aktywny'); });
+      a.classList.add('aktywny');
+      var r = a.parentElement; if (r.scrollWidth > r.clientWidth) { r.scrollLeft = a.offsetLeft - r.offsetLeft - 60; }
+    });
+  }, { rootMargin: '0px 0px -68% 0px' });
+  bary.forEach(function (b) { io.observe(b); });
 })();
 document.querySelectorAll('[data-cel]').forEach(function (b) {
   b.addEventListener('click', function () {

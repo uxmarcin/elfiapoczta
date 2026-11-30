@@ -169,7 +169,7 @@
       document.getElementById('liczba-slowo').textContent = n === 0 ? 'listów' : slowo(n);
       document.getElementById('liczba-opis').textContent = n === 0 ? 'Bez listów adwentowych, tylko dodatki poniżej'
         : (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię');
-      document.getElementById('mniej').disabled = n <= 0;
+      document.getElementById('mniej').disabled = n <= 1;
       document.getElementById('wiecej').disabled = n >= MAX;
       suwak.style.setProperty('--wypelnienie', (MAX > 0 ? (n / MAX) * 100 : 100) + '%');
     }
@@ -261,7 +261,7 @@
   })();
   if (suwak) {
     suwak.addEventListener('input', przelicz);
-    document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(0, +suwak.value - 1); przelicz(); });
+    document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(1, +suwak.value - 1); przelicz(); });
     document.getElementById('wiecej').addEventListener('click', function () { suwak.value = Math.min(MAX, +suwak.value + 1); przelicz(); });
     [opSwieta, opMagia].forEach(function (o) { if (o) { o.addEventListener('change', przelicz); } });
     przelicz();

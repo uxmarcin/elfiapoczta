@@ -15,7 +15,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $dzis = dzien_grudnia(time());
-$liczba = max(0, min((int)($_POST['liczba'] ?? 0), max_listow($dzis)));
+$liczba = max(max_listow($dzis) > 0 ? 1 : 0, min((int)($_POST['liczba'] ?? 0), max_listow($dzis)));
 $swieta = !empty($_POST['swieta']) && swieta_dostepne($dzis);
 $magia = !empty($_POST['magia']) && $dzis <= 24;
 if ($dzis > 36) {
