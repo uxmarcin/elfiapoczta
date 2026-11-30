@@ -498,19 +498,15 @@ html{scroll-padding-top:80px}
 .opcja-pakiet{border-color:var(--zloto);background:#FFFBEF}
 .opcja-pakiet s{color:#9A8A6A;font-weight:600;margin-left:4px;font-size:14px}
 /* Krok 2: liczba dzieci, zakładki, duma */
-.ile-dzieci-pyt{margin:0 0 10px;font-weight:700;font-size:16px;color:var(--tusz)}
-.ile-dzieci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ile-dzieci label{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:2px solid var(--linia);border-radius:16px;background:#fff;cursor:pointer;text-align:center}
-.ile-dzieci input{position:absolute;opacity:0;pointer-events:none}
-.ile-dzieci b{font-size:16px;color:var(--tusz)}
-.ile-dzieci small{font-size:13px;color:#6B5A3A}
-.ile-dzieci label:has(input:checked){border-color:var(--czerwien);background:#FFF8F4;box-shadow:0 0 0 4px rgba(168,38,29,.12)}
-.ile-dzieci label:has(input:checked) small{color:var(--czerwien);font-weight:700}
-.ile-dzieci label:has(input:focus-visible){outline:3px solid var(--zloto);outline-offset:3px}
+.ile-dzieci{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;border:2px solid var(--linia);border-radius:16px;background:#fff}
+.ile-dzieci-pyt{margin:0;font-weight:700;font-size:16px;color:var(--tusz)}
+.ile-stepper{display:flex;align-items:center;gap:14px}
+.ile-stepper output{min-width:28px;text-align:center;font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;color:var(--tusz)}
+.ile-stepper .krok-btn:disabled{opacity:.35;cursor:default}
 .ile-dzieci-info{margin:8px 0 18px;font-size:13px;color:#6B5A3A}
-.zakladki{display:flex;gap:6px;margin-bottom:-2px;overflow-x:auto;scroll-margin-top:90px}
+.zakladki{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-2px;scroll-margin-top:90px}
 .zakladki[hidden]{display:none}
-.zakladka{display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--linia);border-bottom:none;border-radius:14px 14px 0 0;background:#F3EAD8;font:600 15px Nunito,sans-serif;color:#6B5A3A;cursor:pointer;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.zakladka{display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--linia);border-bottom:none;border-radius:14px 14px 0 0;background:#F3EAD8;font:600 15px Nunito,sans-serif;color:#6B5A3A;cursor:pointer;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .zakladka .znak{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid var(--linia);display:flex;align-items:center;justify-content:center;font-size:12px}
 .zakladka.gotowa .znak{background:var(--ziel);border-color:var(--ziel);color:#fff}
 .zakladka[aria-selected="true"]{background:var(--papier);color:var(--tusz);border-color:var(--czerwien)}
@@ -525,3 +521,13 @@ html{scroll-padding-top:80px}
 .pole .zdanie input[type=text]{flex:1;min-width:0;border:0;min-height:46px;padding:0 12px 0 0;background:transparent;box-shadow:none;outline:none}
 .dalej-dziecko{align-self:flex-end}
 @media (max-width:520px){.zdanie{flex-direction:column;align-items:stretch;padding:8px 12px 0}.zdanie .pre{margin:0}.pole .zdanie input[type=text]{min-height:40px;padding:0}}
+.dalej-dziecko[hidden]{display:none}
+.ile-dzieci-info b{color:var(--czerwien)}
+/* Jedna suma, zawsze widoczna podczas konfiguracji */
+.formularz .podsumowanie{position:sticky;bottom:0;z-index:5;margin:0 -40px;padding:14px 40px calc(14px + env(safe-area-inset-bottom));background:rgba(255,251,243,.97);backdrop-filter:blur(6px);border-top:2px solid var(--linia);border-radius:0;box-shadow:0 -10px 24px rgba(59,42,30,.08)}
+.formularz .suma{display:flex;flex-direction:column;gap:2px}
+.formularz .suma-gora{font-size:16px;color:var(--tusz)}
+.formularz #suma-opis{font-size:13px;color:#6B5A3A;line-height:1.4}
+body.w-formularzu .pasek-mobile{display:none!important}
+@media (max-width:720px){.formularz .podsumowanie{margin:0 -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));gap:10px}.formularz .podsumowanie .btn{min-height:48px;font-size:16px;padding:0 18px}.formularz .suma-gora b{font-size:24px}}
+@media (max-width:720px){.formularz .podsumowanie{flex-wrap:nowrap;align-items:center}.formularz .suma{min-width:0;flex:1}.formularz #suma-opis{font-size:12px}.formularz .podsumowanie .btn{flex:none}}

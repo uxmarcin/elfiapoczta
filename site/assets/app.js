@@ -104,9 +104,18 @@
   if (lista && szablon) {
     nowe();
     przenumeruj();
-    document.querySelectorAll('input[name="ile_dzieci"]').forEach(function (r) {
-      r.addEventListener('change', function () { ustawLiczbeDzieci(parseInt(r.value, 10)); });
-    });
+    var MAX_DZIECI = 7;
+    var dMniej = document.getElementById('dzieci-mniej'), dWiecej = document.getElementById('dzieci-wiecej'), dIle = document.getElementById('dzieci-ile');
+    function zmienDzieci(d) {
+      var n = Math.max(1, Math.min(MAX_DZIECI, lista.querySelectorAll('.dziecko').length + d));
+      ustawLiczbeDzieci(n);
+      if (d > 0) { aktywne = n - 1; pokaz(aktywne); }
+      dIle.textContent = n;
+      dMniej.disabled = n <= 1;
+      dWiecej.disabled = n >= MAX_DZIECI;
+    }
+    dMniej.addEventListener('click', function () { zmienDzieci(-1); });
+    dWiecej.addEventListener('click', function () { zmienDzieci(1); });
     // Brakujące imię w ukrytej zakładce: pokaż tę zakładkę
     var form = document.getElementById('formularz');
     if (form) {
@@ -159,7 +168,7 @@
       document.getElementById('liczba-wartosc').textContent = n;
       document.getElementById('liczba-slowo').textContent = n === 0 ? 'listów' : slowo(n);
       document.getElementById('liczba-opis').textContent = n === 0 ? 'Bez listów adwentowych, tylko dodatki poniżej'
-        : (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię') + ' · ' + zl(cenaListow(n));
+        : (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię');
       document.getElementById('mniej').disabled = n <= 0;
       document.getElementById('wiecej').disabled = n >= MAX;
       suwak.style.setProperty('--wypelnienie', (MAX > 0 ? (n / MAX) * 100 : 100) + '%');
@@ -176,13 +185,16 @@
     var suma = wycena(n, swieta, magia, dzieci);
     document.getElementById('suma').textContent = zl(suma);
     var cr = n > 0 ? cenaRodzenstwa(n) : 900;
-    document.querySelectorAll('[data-doplata]').forEach(function (el) { el.textContent = '+' + zl(cr * parseInt(el.getAttribute('data-doplata'), 10)); });
+    document.querySelectorAll('[data-doplata]').forEach(function (el) { el.textContent = '+' + zl(cr); });
     var cz = [];
-    if (n > 0) { cz.push(n + ' ' + slowo(n)); }
-    if (swieta && magia && n > 0 && !bonus) { cz.push('pakiet Magiczne Święta'); }
-    else { if (swieta) { cz.push('listy świąteczne' + (bonus ? ' gratis' : '')); } if (magia) { cz.push('gra wigilijna'); } }
-    if (dzieci > 1) { cz.push('rodzeństwo ×' + (dzieci - 1)); }
-    document.getElementById('suma-opis').textContent = cz.length ? ' · ' + cz.join(', ') : '';
+    if (n > 0) { cz.push(n + ' ' + slowo(n) + ' ' + zl(cenaListow(n))); }
+    if (swieta && magia && n > 0 && !bonus) { cz.push('Magiczne Święta +22 zł'); }
+    else {
+      if (swieta) { cz.push('święta ' + (bonus ? 'gratis' : (n > 0 ? '+10 zł' : '15 zł'))); }
+      if (magia) { cz.push('gra ' + (n > 0 ? '+20 zł' : '29 zł')); }
+    }
+    if (dzieci > 1) { cz.push((dzieci - 1) + ' × rodzeństwo +' + zl(cr)); }
+    document.getElementById('suma-opis').textContent = cz.join(' · ');
     var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');
     if (ps) { ps.textContent = zl(suma); }
     if (po) { po.textContent = (n > 0 ? n + ' ' + slowo(n) : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
@@ -190,6 +202,12 @@
     document.querySelectorAll('[data-3zl]').forEach(function (el) { if (MAX < 16) { el.textContent = el.getAttribute('data-3zl'); } });
     document.querySelectorAll('[data-bonus]').forEach(function (el) { el.hidden = !(DZIS <= 6); });
   }
+  // Pasek na dole ekranu znika, gdy widać formularz (tam jest własna, przyklejona suma)
+  (function () {
+    var f = document.getElementById('formularz');
+    if (!f || !('IntersectionObserver' in window)) { return; }
+    new IntersectionObserver(function (w) { document.body.classList.toggle('w-formularzu', w[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe(f);
+  })();
   if (opPakiet) {
     opPakiet.addEventListener('change', function () { opSwieta.checked = opPakiet.checked; opMagia.checked = opPakiet.checked; przelicz(); });
   }

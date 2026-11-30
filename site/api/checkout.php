@@ -36,7 +36,7 @@ $czysc = function ($v, int $max): string {
 
 $meta = ['liczba' => (string)$liczba, 'swieta' => $swieta ? '1' : '0', 'magia' => $magia ? '1' : '0', 'zgoda_tresc_cyfrowa' => 'tak'];
 $dzieci = 0;
-for ($i = 1; $i <= 3; $i++) {
+for ($i = 1; $i <= MAX_DZIECI; $i++) {
     $imie = $czysc($_POST["c{$i}_imie"] ?? '', 30);
     if ($imie === '') {
         continue;

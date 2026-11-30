@@ -24,7 +24,8 @@ const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
 const CENA_MAGIA = 2000;            // gra wigilijna „Wigilijne śledztwo Psotka” dokupiona do listów
 const CENA_MAGIA_OSOBNO = 2900;     // sama gra wigilijna
 const CENA_PAKIET_MAGICZNY = 2200;  // listy świąteczne + gra razem (zamiast 30 zł)
-const BONUS_SWIETA_DO = 6;          // do 6 grudnia listy świąteczne gratis przy zakupie listów
+const BONUS_SWIETA_DO = 6;
+const MAX_DZIECI = 7; // limit metadanych Stripe: 50 kluczy (4 + 6 na dziecko)          // do 6 grudnia listy świąteczne gratis przy zakupie listów
 const DNI_SWIETA = [25, 26, 31, 37]; // 37 = 6 stycznia (31 + 6)
 
 function cena_listow(int $n): int
@@ -236,7 +237,7 @@ function zamowienie(array $s): array
         $magia = $pk === 'magiczny';
     }
     $dzieci = [];
-    for ($i = 1; $i <= 3; $i++) {
+    for ($i = 1; $i <= MAX_DZIECI; $i++) {
         $imie = trim((string)($m["c{$i}_imie"] ?? ''));
         if ($imie === '') {
             continue;
