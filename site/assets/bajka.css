@@ -597,3 +597,9 @@ body.w-formularzu .pasek-mobile{display:none!important}
 .dopelnij[hidden]{display:none}
 .dopelnij b{color:var(--czerwien)}
 .dopelnij button{border:0;background:none;padding:0;color:var(--ziel);font:800 14px/1.4 Nunito,sans-serif;text-decoration:underline;cursor:pointer}
+
+/* Linijka pod nagłówkiem: pierwszy list jutro · tydzień · druk w domu */
+.hero-cena{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 0;margin:14px 0 4px;color:#FFF4DC;font-size:16px;font-weight:700}
+.hero-cena strong{color:#F2C35B;font-weight:800}
+.hero-cena>*+*::before{content:"·";margin:0 10px;color:rgba(255,244,220,.6);font-weight:700}
+@media (max-width:520px){.hero-cena>span:last-child{display:none}}
