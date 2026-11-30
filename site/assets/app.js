@@ -274,7 +274,20 @@
   (function () {
     var f = document.getElementById('formularz');
     if (!f || !('IntersectionObserver' in window)) { return; }
-    new IntersectionObserver(function (w) { document.body.classList.toggle('w-formularzu', w[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe(f);
+    var pasekBtn = document.querySelector('.pasek-mobile .btn');
+    new IntersectionObserver(function (w) {
+      var w_f = w[0].isIntersecting;
+      document.body.classList.toggle('w-formularzu', w_f);
+      // Na telefonie zostaje jeden, biały pasek: w formularzu jego przycisk wysyła zamówienie
+      if (pasekBtn) { pasekBtn.textContent = w_f ? 'Zamawiam i płacę' : 'Zamawiam'; }
+    }, { rootMargin: '0px 0px -30% 0px' }).observe(f);
+    if (pasekBtn) {
+      pasekBtn.addEventListener('click', function (e) {
+        if (!document.body.classList.contains('w-formularzu')) { return; }
+        e.preventDefault();
+        if (f.requestSubmit) { f.requestSubmit(); } else if (f.reportValidity()) { f.submit(); }
+      });
+    }
   })();
   if (opPakiet) {
     opPakiet.addEventListener('change', function () { opSwieta.checked = opPakiet.checked; opMagia.checked = opPakiet.checked; przelicz(); });
