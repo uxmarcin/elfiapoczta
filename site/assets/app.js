@@ -344,6 +344,10 @@
   var form = document.getElementById('formularz');
   if (form) {
     form.addEventListener('submit', function () {
+      if (window.elfTrack) {
+        var kw = parseFloat(((document.getElementById('suma') || {}).textContent || '0').replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
+        window.elfTrack('InitiateCheckout', { value: kw, currency: 'PLN', num_items: document.querySelectorAll('.dziecko').length });
+      }
       var btn = document.getElementById('zaplac');
       btn.disabled = true;
       btn.textContent = 'Otwieram płatność…';
@@ -734,4 +738,14 @@
     lista.hidden = false; puste.hidden = true;
     var sek = document.getElementById('opinie'); if (sek) { sek.hidden = false; }
   }).catch(function () {});
+})();
+
+// Meta: obejrzenie przykładowego listu (raz)
+(function () {
+  var l = document.getElementById('podglad-list');
+  if (!l || !('IntersectionObserver' in window)) { return; }
+  var io = new IntersectionObserver(function (w) {
+    if (w[0].isIntersecting) { io.disconnect(); if (window.elfTrack) { window.elfTrack('ViewContent', { content_name: 'Przykładowy list od Psotka', content_type: 'product' }); } }
+  }, { threshold: 0.4 });
+  io.observe(l);
 })();

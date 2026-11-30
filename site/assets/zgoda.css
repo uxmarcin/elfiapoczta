@@ -1,0 +1,7 @@
+.zgoda-baner{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:0 auto;background:#FFFBF3;border:1.5px solid #E6D3AE;border-radius:18px;box-shadow:0 12px 40px rgba(59,42,30,.25);padding:16px 18px;display:flex;gap:14px;align-items:center;font:15px/1.5 Nunito,Arial,sans-serif;color:#3B2A1E}
+.zgoda-baner p{margin:0;flex:1}
+.zgoda-baner a{color:#A8261D}
+.zgoda-przyciski{display:flex;gap:8px;flex:none}
+.zgoda-baner button{border:1.5px solid #E6D3AE;background:#fff;color:#3B2A1E;border-radius:999px;padding:10px 16px;font:700 14px Nunito,Arial,sans-serif;cursor:pointer}
+.zgoda-baner button.tak{background:#A8261D;border-color:#A8261D;color:#fff}
+@media (max-width:600px){.zgoda-baner{flex-direction:column;align-items:stretch;bottom:calc(84px + env(safe-area-inset-bottom))}.zgoda-przyciski button{flex:1}}

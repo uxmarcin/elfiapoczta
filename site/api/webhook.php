@@ -40,6 +40,7 @@ if ($wyslij) {
     $z = zamowienie($s);
     [$temat, $html] = mail_potwierdzenie($z, $s);
     wyslij_mail($z['email'], $temat, $html);
+    try { meta_zakup($s, $z); } catch (Throwable $e) { error_log('[elfiapoczta] meta: ' . $e->getMessage()); }
 
     $wlasciciel = (string)cfg('owner_email', '');
     if ($wlasciciel !== '') {

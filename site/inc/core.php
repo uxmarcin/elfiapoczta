@@ -308,3 +308,43 @@ function szablon_maila(string $tytul, string $tresc, string $przycisk, string $u
         . '<p style="font-size:13px;color:#6B5A3A;margin-top:24px">Ten link jest tylko dla Ciebie, nie udostępniaj go dalej.</p>'
         . '</div></div></body></html>';
 }
+
+/**
+ * Meta Conversions API: zdarzenie Purchase z serwera (tylko gdy klient zgodził się na cookie).
+ * event_id = id sesji Stripe, tak samo jak w pikselu na stronie sukcesu (deduplikacja).
+ */
+function meta_zakup(array $s, array $z): void
+{
+    $piksel = (string)cfg('meta_pixel_id', '');
+    $token = (string)cfg('meta_capi_token', '');
+    $m = $s['metadata'] ?? [];
+    if ($piksel === '' || $token === '' || !isset($m['meta'])) {
+        return;
+    }
+    [$fbp, $fbc, $ip] = array_pad(explode('|', (string)$m['meta']), 3, '');
+    $user = ['em' => [hash('sha256', strtolower(trim((string)$z['email'])))], 'country' => [hash('sha256', 'pl')]];
+    if ($fbp !== '') { $user['fbp'] = $fbp; }
+    if ($fbc !== '') { $user['fbc'] = $fbc; }
+    if ($ip !== '') { $user['client_ip_address'] = $ip; }
+    if (!empty($m['meta_ua'])) { $user['client_user_agent'] = (string)$m['meta_ua']; }
+    $dane = ['data' => [[
+        'event_name' => 'Purchase',
+        'event_time' => (int)($s['created'] ?? time()),
+        'event_id' => (string)$z['id'],
+        'action_source' => 'website',
+        'event_source_url' => rtrim((string)cfg('site_url', 'https://elfiapoczta.pl'), '/') . '/sukces.php',
+        'user_data' => $user,
+        'custom_data' => ['currency' => 'PLN', 'value' => round(((int)($s['amount_total'] ?? 0)) / 100, 2), 'content_name' => (string)$z['pakiet_nazwa'], 'num_items' => count($z['dzieci'])],
+    ]]];
+    $test = (string)cfg('meta_test_code', '');
+    if ($test !== '') { $dane['test_event_code'] = $test; }
+    $ch = curl_init('https://graph.facebook.com/v21.0/' . rawurlencode($piksel) . '/events?access_token=' . rawurlencode($token));
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 10,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($dane)]);
+    $odp = curl_exec($ch);
+    $kod = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($kod >= 300) {
+        error_log('[elfiapoczta] meta capi ' . $kod . ': ' . substr((string)$odp, 0, 300));
+    }
+}

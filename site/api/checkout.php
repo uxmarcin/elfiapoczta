@@ -53,6 +53,13 @@ if ($dzieci === 0) {
     wroc_z_bledem('Wpisz imię dziecka.');
 }
 
+if (($_COOKIE['elfia_zgoda'] ?? '') === 'tak') {
+    $ip = (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '');
+    $ip = trim(explode(',', $ip)[0]);
+    $meta['meta'] = substr(($_COOKIE['_fbp'] ?? '') . '|' . ($_COOKIE['_fbc'] ?? '') . '|' . $ip, 0, 480);
+    $meta['meta_ua'] = substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 480);
+}
+
 $site = rtrim((string)cfg('site_url', ''), '/');
 $params = [
     'mode' => 'payment',
