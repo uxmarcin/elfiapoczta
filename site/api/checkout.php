@@ -84,7 +84,7 @@ try {
     $s = stripe('POST', 'checkout/sessions', $params);
 } catch (Throwable $e) {
     error_log('[elfiapoczta] checkout: ' . $e->getMessage());
-    wroc_z_bledem('Nie udało się otworzyć płatności. Spróbuj ponownie za chwilę.');
+    wroc_z_bledem('Nie udało się otworzyć płatności. Spróbuj ponownie za chwilę.' . (isset($_POST['diag']) ? ' [' . substr($e->getMessage(), 0, 160) . ']' : ''));
 }
 
 header('Location: ' . $s['url'], true, 303);
