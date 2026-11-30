@@ -33,22 +33,23 @@ function cena_listow(int $n): int
     return $n <= 0 ? 0 : (int)(round((CENA_START + CENA_ZA_LIST * $n) / 100) * 100) - 1;
 }
 
-/** Dopłata za każde kolejne dziecko: 15 zł przy 8+ listach, 9 zł przy krótszych. */
+/** Dopłata za każde kolejne dziecko: stałe 9,99 zł, niezależnie od liczby listów. */
 function cena_rodzenstwa(int $n): int
 {
-    return $n >= 8 ? 1500 : 900;
+    return 999;
 }
 
 /**
  * Pozycje zamówienia: [[nazwa, kwota_w_groszach, ilość], ...]. Kwota 0 = gratis.
  */
-function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis): array
+function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis, ?int $od = null): array
 {
     $poz = [];
     if ($liczba > 0) {
-        $poz[] = ['Listy od Psotka: ' . nazwa_zamowienia($liczba, false, false), cena_listow($liczba), 1];
+        $poz[] = ['Listy od Psotka: ' . nazwa_zamowienia($liczba, false, false, $od), cena_listow($liczba), 1];
     }
-    $bonus = $swieta && $liczba > 0 && $dzis <= BONUS_SWIETA_DO;
+    // listy świąteczne gratis do 6 grudnia tylko przy listach aż do Wigilii
+    $bonus = $swieta && $liczba > 0 && $dzis <= BONUS_SWIETA_DO && ($od === null || $liczba >= max_od($od));
     if ($swieta && $magia && $liczba > 0 && !$bonus) {
         $poz[] = ['Pakiet Magiczne Święta: listy świąteczne + gra wigilijna', CENA_PAKIET_MAGICZNY, 1];
     } else {
@@ -60,9 +61,27 @@ function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis):
         }
     }
     if ($dzieci > 1) {
-        $poz[] = ['Listy dla rodzeństwa', $liczba > 0 ? cena_rodzenstwa($liczba) : 900, $dzieci - 1];
+        $poz[] = ['Listy dla rodzeństwa', cena_rodzenstwa($liczba), $dzieci - 1];
     }
     return $poz;
+}
+
+/**
+ * Pierwszy dzień listów przy zakupie w chwili $ts: zawsze jutro rano.
+ * Zakup do 5:00 liczy się jako zakup z poprzedniego dnia (nocny zakup nie przesuwa startu).
+ */
+function dzien_startu(int $ts): int
+{
+    $d = dzien_grudnia($ts - 5 * 3600);
+    if ($d >= 99) { return 99; }
+    if (dzien_grudnia($ts) === 24) { return 24; } // w Wigilię rano: jeszcze list na dziś, przed kolacją
+    return max(1, $d + 1);
+}
+
+/** Ile listów adwentowych zmieści się od dnia $od do Wigilii. */
+function max_od(int $od): int
+{
+    return $od <= 24 ? 25 - $od : 0;
 }
 
 /** Ile listów adwentowych da się jeszcze kupić danego dnia (ostatni zawsze 24 grudnia). */
@@ -84,7 +103,7 @@ function data_listu(int $dzien): string
     return $dzien > 31 ? ($dzien - 31) . ' stycznia' : $dzien . ' grudnia';
 }
 
-const CENA_RODZENSTWO = 900;
+const CENA_RODZENSTWO = 999;
 const ROK = 2026;
 
 function h(?string $s): string
@@ -165,14 +184,29 @@ function dzien_grudnia(int $ts): int
 }
 
 /**
- * Plan listów: [['dzien' => int, 'typ' => 'list'|'startowy'|'swieta-start'], ...]
- * Ostatni list adwentowy zawsze 24 grudnia. Spóźnialscy dostają list startowy.
+ * Plan listów: [['dzien' => int, 'typ' => 'list'|'startowy'|'swieta-start', 'koniec' => bool?], ...]
+ * Z $start (zamówienia od 1 grudnia 2026 wieczorem): $liczba kolejnych poranków od dnia $start,
+ * ostatni list krótszej serii ma 'koniec' => true (Psotek zamyka historię bez urywania).
+ * Bez $start (starsze zamówienia i placówki): ostatni list zawsze 24 grudnia.
+ * Seria zaczynająca się po 1 grudnia otwiera się listem startowym.
  */
-function plan_listow(int $liczba, bool $swieta, int $dzisiaj): array
+function plan_listow(int $liczba, bool $swieta, int $dzisiaj, ?int $start = null): array
 {
     $od = max(1, $dzisiaj);
-    $liczba = max(0, min($liczba, max_listow($dzisiaj)));
     $plan = [];
+    if ($start !== null) {
+        $liczba = max(0, min($liczba, max_od($start)));
+        for ($i = 0; $i < $liczba; $i++) {
+            $d = $start + $i;
+            $plan[] = ['dzien' => $d, 'typ' => ($i === 0 && $d > 1 && $liczba > 1) ? 'startowy' : 'list'];
+        }
+        if ($plan && $plan[count($plan) - 1]['dzien'] < 24) {
+            $plan[count($plan) - 1]['koniec'] = true;
+        }
+        $liczba = 0; // listy adwentowe gotowe, niżej już tylko świąteczne
+        $maAdwent = (bool)$plan;
+    }
+    $liczba = max(0, min($liczba, max_listow($dzisiaj)));
     if ($liczba > 0) {
         $start = 25 - $liczba;
         if ($start === 1 || $liczba === 1) {
@@ -187,7 +221,7 @@ function plan_listow(int $liczba, bool $swieta, int $dzisiaj): array
         }
     }
     if ($swieta && swieta_dostepne($dzisiaj)) {
-        if ($liczba > 0) {
+        if ($liczba > 0 || !empty($maAdwent)) {
             foreach (DNI_SWIETA as $d) {
                 if ($d >= $od) {
                     $plan[] = ['dzien' => $d, 'typ' => 'list'];
@@ -206,11 +240,12 @@ function plan_listow(int $liczba, bool $swieta, int $dzisiaj): array
     return $plan;
 }
 
-function nazwa_zamowienia(int $liczba, bool $swieta, bool $magia): string
+function nazwa_zamowienia(int $liczba, bool $swieta, bool $magia, ?int $od = null): string
 {
     $cz = [];
     if ($liczba > 0) {
-        $cz[] = $liczba . ' ' . ($liczba === 1 ? 'list' : (in_array($liczba % 10, [2, 3, 4], true) && !in_array($liczba % 100, [12, 13, 14], true) ? 'listy' : 'listów')) . ' do Wigilii';
+        $slowo = $liczba === 1 ? 'list' : (in_array($liczba % 10, [2, 3, 4], true) && !in_array($liczba % 100, [12, 13, 14], true) ? 'listy' : 'listów');
+        $cz[] = $liczba . ' ' . $slowo . ($od !== null && $od + $liczba - 1 < 24 ? ' od ' . data_listu($od) : ' do Wigilii');
     }
     if ($swieta) {
         $cz[] = 'listy świąteczne';
@@ -252,12 +287,13 @@ function zamowienie(array $s): array
         ];
     }
 
-    $plan = plan_listow($liczba, $swieta, dzien_grudnia((int)($s['created'] ?? time())));
+    $start = isset($m['od']) ? (int)$m['od'] : null;
+    $plan = plan_listow($liczba, $swieta, dzien_grudnia((int)($s['created'] ?? time())), $start);
 
     $placowka = ($m['typ'] ?? '') === 'placowka';
     $wariant = (string)($m['wariant'] ?? '');
     $grupy = [];
-    $nazwa = nazwa_zamowienia($liczba, $swieta, $magia);
+    $nazwa = nazwa_zamowienia($liczba, $swieta, $magia, $start);
     if ($placowka) {
         $dzieci = rozpakuj_dzieci($m);
         $grupy = array_values(array_filter(array_map('trim', explode(';', (string)($m['grupy'] ?? ''))), 'strlen'));
@@ -273,6 +309,7 @@ function zamowienie(array $s): array
         'placowka_nazwa' => (string)($m['placowka'] ?? ''),
         'id' => $s['id'] ?? '',
         'liczba' => $liczba,
+        'od' => $start,
         'swieta' => $swieta,
         'magia' => $magia,
         'pakiet_nazwa' => $nazwa,

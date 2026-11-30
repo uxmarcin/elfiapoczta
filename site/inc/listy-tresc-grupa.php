@@ -9,7 +9,7 @@ return [
         'powitanie' => 'Kochane Dzieci z grupy {GRUPA}!',
         'akapity' => [
             'Psst! To ja zostawiłem ten list w Waszej sali, zanim przyszliście. Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Poznacie mnie po rudych włosach, piegach na nosie i zielonej czapce z dzwoneczkiem. A teraz posłuchajcie, bo mam wielką nowinę!',
-            'Wczoraj Mikołaj zawołał mnie i powiedział: „Psotku, do samej Wigilii będziesz pisać listy do pewnej wyjątkowej grupy przedszkolaków”. Potem pokazał mi w Wielkiej Księdze nazwę Waszej grupy! Tak się ucieszyłem, że dzwoneczek na mojej czapce dzwonił aż do kolacji.',
+            'Wczoraj Mikołaj zawołał mnie i powiedział: „Psotku, od jutra będziesz pisać listy do pewnej wyjątkowej grupy przedszkolaków”. Potem pokazał mi w Wielkiej Księdze nazwę Waszej grupy! Tak się ucieszyłem, że dzwoneczek na mojej czapce dzwonił aż do kolacji.',
             'Słyszałem też, że w Waszej sali dzieci pięknie sobie pomagają. Od razu pobiegłem z tym do Mikołaja. Uśmiechnął się szeroko i coś dopisał w Księdze. Nie powiedział, co napisał, ale wesoło do mnie mrugnął!',
         ],
         'misja' => 'niech każdy narysuje siebie na swojej kartce. Potem powieście wszystkie rysunki razem w oknie sali, obrazkami do szyby. Dziś w nocy zajrzę przez okno i wreszcie zobaczę, do kogo piszę!',

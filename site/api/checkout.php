@@ -15,7 +15,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $dzis = dzien_grudnia(time());
-$liczba = max(max_listow($dzis) > 0 ? 1 : 0, min((int)($_POST['liczba'] ?? 0), max_listow($dzis)));
+$od = dzien_startu(time());                 // każda seria zaczyna się jutro rano
+$maks = max_od($od);
+$liczba = max($maks > 0 ? 1 : 0, min((int)($_POST['liczba'] ?? 0), $maks));
 $swieta = !empty($_POST['swieta']) && swieta_dostepne($dzis);
 $magia = !empty($_POST['magia']) && $dzis <= 24;
 if ($dzis > 36) {
@@ -34,7 +36,7 @@ $czysc = function ($v, int $max): string {
     return mb_substr($v, 0, $max);
 };
 
-$meta = ['liczba' => (string)$liczba, 'swieta' => $swieta ? '1' : '0', 'magia' => $magia ? '1' : '0', 'zgoda_tresc_cyfrowa' => 'tak'];
+$meta = ['liczba' => (string)$liczba, 'od' => (string)$od, 'swieta' => $swieta ? '1' : '0', 'magia' => $magia ? '1' : '0', 'zgoda_tresc_cyfrowa' => 'tak'];
 $dzieci = 0;
 for ($i = 1; $i <= MAX_DZIECI; $i++) {
     $imie = $czysc($_POST["c{$i}_imie"] ?? '', 30);
@@ -77,9 +79,9 @@ $params = [
     'customer_creation' => 'always',
     'metadata' => $meta,
     'custom_text' => [
-        'submit' => ['message' => 'Listy otrzymasz od razu po płatności: na ekranie i mailem. Co wieczór o 18:00 przypomnimy Ci o liście na jutro.'],
+        'submit' => ['message' => ($liczba > 0 ? 'Pierwszy list na ' . data_listu($od) . ' rano. ' : '') . 'Listy otrzymasz od razu po płatności: na ekranie i mailem. Co wieczór o 18:00 przypomnimy Ci o liście na jutro.'],
     ],
-    'payment_intent_data' => ['metadata' => ['zamowienie' => nazwa_zamowienia($liczba, $swieta, $magia)]],
+    'payment_intent_data' => ['metadata' => ['zamowienie' => nazwa_zamowienia($liczba, $swieta, $magia, $od)]],
 ];
 $pozycja = function (string $nazwa, int $kwota, int $ilosc = 1, string $opis = ''): array {
     $pd = ['name' => $nazwa];
@@ -95,7 +97,7 @@ $pozycja = function (string $nazwa, int $kwota, int $ilosc = 1, string $opis = '
     return ['quantity' => $ilosc, 'price_data' => ['currency' => 'pln', 'unit_amount' => $kwota, 'product_data' => $pd]];
 };
 $pozycje = [];
-foreach (wycena($liczba, $swieta, $magia, $dzieci, $dzis) as [$nazwa, $kwota, $ilosc]) {
+foreach (wycena($liczba, $swieta, $magia, $dzieci, $dzis, $od) as [$nazwa, $kwota, $ilosc]) {
     if ($kwota > 0) { // pozycje gratis zapisujemy tylko w metadanych (swieta = 1)
         $pozycje[] = $pozycja($nazwa, $kwota, $ilosc, $nazwa === 'Listy dla rodzeństwa' ? '' : 'Dla: ' . $meta['c1_imie']);
     }

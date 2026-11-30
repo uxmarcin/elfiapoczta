@@ -49,6 +49,9 @@ function html_ilustracji(array $wpis, string $klucz): string
         . '</section>';
 }
 
+const PS_KONIEC = 'Mikołaj właśnie zawołał mnie do Szkoły Latania i do pakowania prezentów. Nie wiem, kiedy znów znajdę chwilę na pisanie. Ale jeśli któregoś ranka zobaczysz na parapecie list z nadgryzionym rogiem, to znak, że mi się udało. A w Wigilię, kiedy zobaczysz pierwszą gwiazdkę, pomachaj w stronę nieba. Mikołaj ma dla Ciebie coś specjalnego z Wielkiej Księgi.';
+const PS_KONIEC_GRUPA = 'Mikołaj właśnie zawołał mnie do Szkoły Latania i do pakowania prezentów. Nie wiem, kiedy znów znajdę chwilę na pisanie. Ale jeśli któregoś ranka zobaczycie w sali list z nadgryzionym rogiem, to znak, że mi się udało. A w Wigilię, kiedy zobaczycie pierwszą gwiazdkę, pomachajcie w stronę nieba.';
+
 function html_listu(array $wpis, array $d, string $klucz): string
 {
     $L = tresc_listow(!empty($d['grupowy']));
@@ -67,8 +70,10 @@ function html_listu(array $wpis, array $d, string $klucz): string
     $html .= '<div class="misja"><div class="etykieta">' . h($l['misja_etykieta'] ?? 'Misja na dziś') . '</div><div>'
         . $p(ucfirst_pl($l['misja'])) . '</div><div class="check"><span></span>Misja wykonana!</div></div>';
     $html .= '<div class="podpis-rzad"><div class="podpis">' . $p($l['podpis']) . '</div><img class="podpis-elf" src="assets/img/psotek-podpis.png" alt=""></div>';
-    if (!empty($l['ps'])) {
-        $html .= '<div class="ps">P.S. ' . $p($l['ps']) . '</div>';
+    // Ostatni list krótszej serii: Psotek zamyka historię, zamiast zapowiadać jutrzejszy list
+    $ps = !empty($wpis['koniec']) ? (!empty($d['grupowy']) ? PS_KONIEC_GRUPA : PS_KONIEC) : ($l['ps'] ?? '');
+    if ($ps !== '') {
+        $html .= '<div class="ps">P.S. ' . $p($ps) . '</div>';
     }
     if (!empty($l['dla_rodzica'])) {
         $html .= '<div class="rodzic">Dla rodzica: ' . h($l['dla_rodzica']) . '</div>';

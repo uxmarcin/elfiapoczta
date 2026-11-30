@@ -203,6 +203,7 @@ function mail_potwierdzenie(array $z, array $s): array
     }
     $tresc .= mail_przycisk('Otwórz listy do druku', $link);
     $tresc .= mail_p('Zachowaj tę wiadomość. Link działa przez cały Adwent i święta.', 'text-align:center;font-size:13px;color:' . MAIL_TUSZ2);
+    $tresc .= mail_p('Przy zamówieniu zgodziłeś się na dostarczenie listów od razu po płatności i przyjąłeś do wiadomości, że w związku z tym nie przysługuje prawo odstąpienia od umowy (treść cyfrowa).', 'text-align:center;font-size:12px;color:' . MAIL_TUSZ2);
 
     $wiersze = [['Zamówienie', strtoupper(substr((string)$z['id'], -8))], ['Pakiet', $z['pakiet_nazwa']]];
     $wiersze[] = [$wiele ? 'Adresaci' : 'Adresat', $imiona];
@@ -255,7 +256,9 @@ function mail_przypomnienie(array $z, int $jutro): array
         $tresc .= mail_p('Jutro Wigilia! Psotek pisze wyjątkowy list. ' . ($z['magia'] ? 'Pamiętaj też o grze wigilijnej: karty z zagadkami najlepiej schować dziś wieczorem.' : ''));
     }
     if ($ostatni) {
-        $tresc .= mail_p('To już ostatni list od Psotka w tym roku. Dziękujemy, że byliście z nami!');
+        $tresc .= ($wpis['dzien'] ?? 0) < 24
+            ? mail_p('To ostatni list z Twojego pakietu. Psotek zamyka w nim historię i zostawia furtkę: jeśli zechcesz, może pisać dalej aż do Wigilii.')
+            : mail_p('To już ostatni list od Psotka w tym roku. Dziękujemy, że byliście z nami!');
     }
     if ($nr === 4 || $ostatni) {
         $tresc .= mail_p('<b>Jak Psotek się sprawuje?</b> Odpisz na tę wiadomość i napisz, jak dziecko reaguje na listy. Możesz dołączyć zdjęcie. Za zgodą pokażemy Twoją historię na stronie.', 'background:#FFF4DC;border-radius:12px;padding:14px 16px;font-size:15px');

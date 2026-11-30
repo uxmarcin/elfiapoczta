@@ -9,7 +9,7 @@ return [
         'powitanie' => '{Kochana|Kochany} {WOLACZ}!',
         'akapity' => [
             'Psst! To ja zostawiłem ten list na Twoim parapecie, kiedy {spałaś|spałeś}. Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Poznasz mnie po rudych włosach, piegach na nosie i zielonej czapce z dzwoneczkiem. A teraz posłuchaj, bo mam wielką nowinę!',
-            'Wczoraj Mikołaj zawołał mnie i powiedział: „Psotku, do samej Wigilii będziesz pisać listy do {pewnej wyjątkowej dziewczynki|pewnego wyjątkowego chłopca}”. Potem pokazał mi w Wielkiej Księdze Twoje imię! Tak się ucieszyłem, że dzwoneczek na mojej czapce dzwonił aż do kolacji.',
+            'Wczoraj Mikołaj zawołał mnie i powiedział: „Psotku, od jutra będziesz pisać listy do {pewnej wyjątkowej dziewczynki|pewnego wyjątkowego chłopca}”. Potem pokazał mi w Wielkiej Księdze Twoje imię! Tak się ucieszyłem, że dzwoneczek na mojej czapce dzwonił aż do kolacji.',
             'Słyszałem też, że {O1}. Od razu pobiegłem z tym do Mikołaja. Uśmiechnął się szeroko i coś dopisał przy Twoim imieniu. Nie powiedział, co napisał, ale wesoło do mnie mrugnął!',
         ],
         'misja' => 'narysuj siebie i połóż rysunek na parapecie, obrazkiem do szyby. Dziś w nocy zajrzę przez okno i wreszcie zobaczę, do kogo piszę!',

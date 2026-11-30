@@ -119,7 +119,7 @@ $dzis = dzien_grudnia(time());
     <?php else: ?>
     <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-legitymacja-bar"><span class="lb-data"><b>Zestaw Pomocnika i mapa warsztatu</b> · legitymacja, order i gwiazda na choinkę do wycięcia (2 strony)</span><button type="button" data-cel="c<?= $i ?>-legitymacja">Drukuj</button></div>
     <div id="c<?= $i ?>-legitymacja" class="gra-paczka"><?= html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000) ?></div>
-    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Certyfikat Grzecznego Dziecka</b> · na ostatni dzień listów</span><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj</button></div>
+    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Certyfikat Grzecznego Dziecka</b> · do wręczenia w Wigilię</span><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj</button></div>
     <?= $zId(html_certyfikatu($d, $gdzie), 'c' . $i . '-certyfikat') ?>
     <?php endif; ?>
     <?php if ($z['magia']): ?>

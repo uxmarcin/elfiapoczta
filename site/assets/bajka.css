@@ -586,3 +586,14 @@ body.w-formularzu .pasek-mobile{display:none!important}
   .hero-list .list.zwiniety{max-height:470px}
   .hero-list .list.zwiniety::after{height:150px}
 }
+
+/* Cennik: dwa pakiety startujące od jutra */
+.cennik.cennik-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-left:auto;margin-right:auto}
+@media (max-width:980px){.cennik.cennik-2{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.pakiet .etykieta.etykieta-start{background:var(--ziel);color:#fff}
+.doplata-info{margin:-4px 0 0;font-weight:800;color:var(--ziel);font-size:15px}
+.doplata-info[hidden]{display:none}
+.dopelnij{margin:4px 0 2px;font-size:14px;line-height:1.45;color:var(--tusz-2);text-align:center}
+.dopelnij[hidden]{display:none}
+.dopelnij b{color:var(--czerwien)}
+.dopelnij button{border:0;background:none;padding:0;color:var(--ziel);font:800 14px/1.4 Nunito,sans-serif;text-decoration:underline;cursor:pointer}
