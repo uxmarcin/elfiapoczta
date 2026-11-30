@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /listy.php
+Disallow: /sukces.php
+
+Sitemap: https://elfiapoczta.pl/sitemap.xml
