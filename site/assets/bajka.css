@@ -471,12 +471,7 @@ html{scroll-padding-top:80px}
 .kraina{min-height:380px}
 .kraina-tekst{padding-top:56px;padding-bottom:56px}
 @media (max-width:900px){.kraina{min-height:0}}
-.list-rozwin{display:none}
 @media (max-width:900px){
-  .hero-list .list.zwiniety{max-height:560px;overflow:hidden;position:relative}
-  .hero-list .list.zwiniety::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(255,253,247,0),#FFFDF7 85%)}
-  .list-rozwin{display:block;margin:-6px auto 0;position:relative;z-index:2;background:#fff;border:2px solid var(--ziel);color:var(--ziel);font-weight:800;border-radius:999px;padding:10px 22px;font-size:15px}
-  .list-rozwin[hidden]{display:none}
   /* kroki kompaktowo */
   .kroki .krok{display:grid;grid-template-columns:96px 1fr;column-gap:16px;text-align:left;align-items:start}
   .kroki .krok .obrazek{grid-row:1/4;width:96px;height:96px;margin:0;border-radius:18px;overflow:hidden}
@@ -589,3 +584,16 @@ body.w-formularzu .pasek-mobile{display:none!important}
 .film-dzwiek[aria-pressed="true"] .krzyz{display:none}
 .film-dzwiek:focus-visible{outline:3px solid var(--zloto);outline-offset:2px}
 @media (max-width:640px){.filmy-sekcja{padding-top:44px}.film{flex-basis:62vw}.filmy{justify-content:flex-start;margin:20px -20px 0;padding-left:20px;padding-right:20px;scroll-padding:0 20px}}
+
+/* Podgląd listu: zwinięty z wygaszeniem, rozwijany przyciskiem */
+.hero-list .list.zwiniety{max-height:600px;overflow:hidden;position:relative}
+.hero-list .list.zwiniety::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(rgba(255,252,244,0),#FFFCF4 80%);pointer-events:none}
+.list-rozwin{display:block;margin:-34px auto 0;position:relative;z-index:2;background:#fff;border:2px solid var(--ziel);color:var(--ziel);font:800 15px/1 Nunito,sans-serif;border-radius:999px;padding:12px 24px;cursor:pointer;box-shadow:0 6px 16px rgba(59,42,30,.15)}
+.list-rozwin:hover{background:var(--ziel);color:#fff}
+.list-rozwin[hidden]{display:none}
+@media (max-width:900px){
+  .hero-list .pismo{font-size:21px;line-height:1.3;gap:8px}
+  .hero-list .pismo .powitanie{font-size:29px}
+  .hero-list .list.zwiniety{max-height:470px}
+  .hero-list .list.zwiniety::after{height:150px}
+}

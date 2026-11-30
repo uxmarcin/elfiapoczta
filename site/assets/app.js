@@ -306,9 +306,8 @@
   (function () {
     var btn = document.getElementById('list-rozwin'), l = document.querySelector('.hero-list .list');
     if (!btn || !l) { return; }
-    btn.hidden = true; return; // pokazujemy cały list
     l.classList.add('zwiniety');
-    btn.addEventListener('click', function () { l.classList.remove('zwiniety'); btn.hidden = true; });
+    btn.addEventListener('click', function () { l.classList.remove('zwiniety'); btn.hidden = true; l.focus && l.setAttribute('tabindex','-1'); });
   })();
   // Imię z podglądu przechodzi do formularza (pole „Jak wołasz…” pierwszego dziecka)
   (function () {
