@@ -159,12 +159,12 @@
       tekst = 'Dziś jest ' + data + '. Zdążysz na cały Adwent: Psotek napisze 24 listy, pierwszy 1 grudnia, ostatni w Wigilię.';
     } else if (DZIS <= 24) {
       tekst = 'Dziś jest ' + data + '. Psotek zdąży napisać jeszcze ' + MAX + ' ' + slowo(MAX) + ', ostatni w Wigilię.';
-      if (DZIS <= 17) { wariant = 'Do Wigilii zostało jeszcze sporo poranków. Psotek zdąży się przedstawić, narozrabiać w warsztacie i wysłać certyfikat na Wigilię.'; }
-      else if (DZIS <= 23) { wariant = 'Kilka listów, a na koniec certyfikat z Listy Grzecznych Dzieci. Psotek wpada w ostatniej chwili, z czapką na oczach i śniegiem w butach.'; }
-      else { wariant = 'Jeszcze zdążysz. Jeden list, kilka minut przy drukarce i parapet, zanim dzieci zaczną wypatrywać pierwszej gwiazdki.'; btn.textContent = 'Zamawiam list na Wigilię'; }
+      if (DZIS <= 17) { wariant = 'Psotek zdąży się przedstawić, narozrabiać w warsztacie i przynieść certyfikat na Wigilię.'; }
+      else if (DZIS <= 23) { wariant = 'Kilka listów i certyfikat na Wigilię. Zdążysz.'; }
+      else { wariant = 'Zamów rano, wydrukuj i połóż list na parapecie przed kolacją.'; btn.textContent = 'Zamawiam list na Wigilię'; }
     } else if (DZIS <= 36) {
       tekst = 'Dziś jest ' + data + '. Psotek pisze dalej, aż do Trzech Króli.';
-      wariant = 'Po Wigilii listy świąteczne kupisz osobno za 15 zł, do 5 stycznia. Psotek odezwie się jeszcze w Sylwestra i na Trzech Króli.';
+      wariant = 'Listy świąteczne za 15 zł, do 5 stycznia. Psotek odezwie się w Sylwestra i na Trzech Króli.';
       btn.textContent = 'Zamawiam listy świąteczne';
     }
     if (tekst) { dzis.textContent = tekst; dzis.hidden = false; }
