@@ -312,6 +312,15 @@ function mapa_svg(): string
 
 
 /** Dyplom dla całej grupy przedszkolnej. */
+/** Dyplom do wpisania imienia ręcznie (placówki): pusta linia zamiast imienia, tekst bez form zależnych od płci. */
+function html_dyplomu_do_wpisania(string $grupa): string
+{
+    $h = html_cert_swiateczny('Dyplom', 'Pomocnik Mikołaja · Adwent ' . ROK, 'Niniejszym potwierdzam, że', ' ',
+        'z grupy „' . h($grupa) . '” należy do Najlepszej Grupy Pomocników Mikołaja. Za misje dobroci, wspólną pracę i uśmiech każdego dnia trafia do Wielkiej Księgi Mikołaja.',
+        'prezenty.jpg');
+    return str_replace('<div class="cs-imie">', '<div class="cs-imie cs-imie-puste" aria-label="miejsce na imię i nazwisko">', $h);
+}
+
 function html_dyplomu_grupy(string $grupa, string $placowka): string
 {
     return html_cert_swiateczny('Dyplom', 'Najlepsza Grupa Pomocników Mikołaja · Adwent ' . ROK, 'Niniejszym potwierdzam, że grupa', $grupa,

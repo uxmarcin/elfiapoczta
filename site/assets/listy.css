@@ -411,3 +411,8 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .order img{width:22mm;height:22mm;order:0;margin-top:-3mm}
 .order-wst{position:static;order:1;color:#A8261D;font-size:22px;line-height:1;margin-top:.5mm;max-width:30mm;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .order-napis{order:2}
+
+/* Dyplom do wpisania imienia: pusta, kropkowana linia */
+.cs-imie.cs-imie-puste{min-width:120mm;min-height:24mm;border-bottom:2px dotted #B0812A;justify-content:space-between}
+.cs-imie.cs-imie-puste::after{content:"imię i nazwisko";position:absolute;transform:translateY(17mm);left:0;right:0;text-align:center;font:600 10px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B0812A}
+.cs-imie.cs-imie-puste{position:relative}
