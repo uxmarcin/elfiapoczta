@@ -635,3 +635,51 @@ body.w-formularzu .pasek-mobile{display:none!important}
 .liczba-box[hidden]{display:none}
 @media (max-width:520px){.kafle-pakietow{gap:10px}.kafel{padding:20px 12px 14px}.kafel b{font-size:18px}.kafel-cena{font-size:24px}.kafel-daty{font-size:13px}}
 .kafel[aria-checked="true"]::after{top:-13px;right:12px;width:26px;height:26px;font-size:14px;box-shadow:0 0 0 3px #FFFBF3}
+
+.hero-cena i,.btn i[data-cena-tydz]{font-style:normal}
+
+/* Pola „z czego dumne”: zwinięte, opcjonalne */
+details.duma{border-top:1px dashed var(--linia);padding-top:14px}
+details.duma>summary{list-style:none;cursor:pointer;display:block;position:relative;padding:12px 44px 12px 16px;border:1.5px dashed #D9C49A;border-radius:14px;background:#FFFBF3}
+details.duma>summary::-webkit-details-marker{display:none}
+details.duma>summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--ziel);color:#fff;font:900 18px/26px Nunito,sans-serif;text-align:center}
+details.duma[open]>summary::after{content:"−"}
+details.duma>summary .duma-tytul{font-weight:800;color:var(--tusz)}
+details.duma>summary em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ziel);margin-left:6px}
+details.duma>summary small{display:block;margin-top:2px;font-size:13px;color:var(--tusz-2)}
+details.duma[open]>summary{margin-bottom:10px}
+.duma-rada{display:block;font-size:13px;color:var(--tusz-2);margin-bottom:4px}
+.pole .zdanie textarea{flex:1;min-width:0;border:0;min-height:44px;padding:12px 12px 10px 0;background:transparent;box-shadow:none;outline:none;resize:none;overflow:hidden;font:inherit;font-size:16px;line-height:1.4;color:var(--tusz)}
+@media (max-width:520px){.pole .zdanie textarea{flex:none;padding:4px 0 10px}}
+
+/* Gra: checkbox i tytuł w jednym rzędzie, obrazek mały z prawej, opis na całą szerokość */
+.opcja.opcja-gra{display:grid;grid-template-columns:24px 1fr 60px;grid-template-areas:"in tx im";column-gap:12px;align-items:start;position:relative}
+.opcja.opcja-gra>input{grid-area:in;margin-top:2px}
+.opcja.opcja-gra>img{grid-area:im;width:60px;height:60px;border-radius:10px}
+.opcja.opcja-gra>span{grid-area:tx;min-width:0}
+.opcja.opcja-gra b{font-size:16.5px;line-height:1.3;margin-bottom:4px}
+.opcja.opcja-gra em{white-space:nowrap}
+.opcja.opcja-gra .gra-dopisek{display:block;margin-top:4px;font-size:14px;font-weight:700;color:var(--ziel)}
+.opcja.opcja-gra .gra-dopisek:empty{display:none}
+/* W pakiecie Adwent: zamiast wyblakłego, zablokowanego pola wyraźny zielony znaczek */
+.opcja.opcja-gra.w-cenie>input{visibility:hidden}
+.opcja.opcja-gra.w-cenie::before{content:"✓";position:absolute;left:18px;top:16px;width:24px;height:24px;border-radius:7px;background:var(--ziel);color:#fff;font:900 15px/24px Nunito,sans-serif;text-align:center}
+.opcja.opcja-gra.w-cenie{border-color:var(--ziel);background:#F4FAF2}
+@media (max-width:520px){.opcja.opcja-gra{grid-template-columns:24px 1fr 52px;padding:14px}.opcja.opcja-gra>img{width:52px;height:52px}.opcja.opcja-gra.w-cenie::before{left:14px;top:14px}}
+/* Przyklejona suma na telefonie: „Razem” nad kwotą, kwota nigdy nie wchodzi pod przycisk */
+.formularz .podsumowanie.przyklejone .suma{flex:1;min-width:0}
+.formularz .podsumowanie.przyklejone .suma-gora{display:flex;flex-direction:column;align-items:flex-start;font-size:13px;line-height:1.15}
+.formularz .podsumowanie.przyklejone .suma b{font-size:25px;white-space:nowrap}
+.formularz .podsumowanie.przyklejone .btn{flex:none;white-space:nowrap;padding-left:20px;padding-right:20px}
+@media (max-width:360px){.formularz .podsumowanie.przyklejone .suma b{font-size:21px}.formularz .podsumowanie.przyklejone .btn{padding-left:14px;padding-right:14px;font-size:15px}}
+
+.pasek-placowki{display:block;max-width:720px;margin:22px auto 0;padding:14px 18px;border:1.5px dashed #D9C49A;border-radius:14px;background:#FFFBF3;color:var(--tusz-2);text-decoration:none;text-align:center;font-size:15px;line-height:1.45}
+.pasek-placowki b{color:var(--tusz)}
+.pasek-placowki span{color:var(--czerwien);font-weight:800}
+.pasek-placowki:hover{border-color:var(--czerwien)}
+
+.liczba-cena{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px;margin:10px 0 0;font-size:14px;color:var(--tusz-2)}
+.liczba-cena:empty{display:none}
+.liczba-cena b{font:800 24px/1 Fraunces,Georgia,serif;color:var(--czerwien)}
+.liczba-cena .lc-gratis{color:var(--ziel);font-weight:800}
+.liczba-cena .lc-dalej{flex-basis:100%;text-align:center;font-size:13px;color:#8A7A5A}

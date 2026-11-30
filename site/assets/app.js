@@ -79,10 +79,13 @@
     przelicz();
   }
 
+  // Pola „z czego dumne”: rosną razem z tekstem, nic się nie ucina
+  function rozciagnij(t) { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight, 44) + 'px'; }
+
   function nowe() {
     var k = szablon.content.firstElementChild.cloneNode(true);
     k.addEventListener('change', function () { odswiezKarte(k); });
-    k.addEventListener('input', function () { odswiezKarte(k); rysujZakladki(); });
+    k.addEventListener('input', function (e) { odswiezKarte(k); rysujZakladki(); if (e.target.tagName === 'TEXTAREA') { rozciagnij(e.target); } });
     k.querySelector('[data-dalej]').addEventListener('click', function () {
       var karty = [].slice.call(lista.querySelectorAll('.dziecko'));
       pokaz(karty.indexOf(k) + 1);
@@ -109,7 +112,13 @@
     function zmienDzieci(d) {
       var n = Math.max(1, Math.min(MAX_DZIECI, lista.querySelectorAll('.dziecko').length + d));
       ustawLiczbeDzieci(n);
-      if (d > 0) { aktywne = n - 1; pokaz(aktywne); }
+      // nowa zakładka tylko wtedy, gdy obecne dziecko ma już imię; inaczej zostajemy przy pustym
+      if (d > 0) {
+        var karty = lista.querySelectorAll('.dziecko'), puste = -1;
+        for (var q = 0; q < karty.length - 1; q++) { if (!imieK(karty[q])) { puste = q; break; } }
+        aktywne = puste >= 0 ? puste : n - 1;
+        pokaz(aktywne);
+      }
       dIle.textContent = n;
       dMniej.disabled = n <= 1;
       dWiecej.disabled = n >= MAX_DZIECI;
@@ -120,9 +129,12 @@
     var form = document.getElementById('formularz');
     if (form) {
       form.addEventListener('invalid', function (e) {
+        var el = e.target;
+        el.setCustomValidity(el.type === 'checkbox' ? 'Zaznacz to pole, żeby przejść dalej.' : (el.getAttribute('data-name') === 'imie' ? 'Wpisz imię dziecka.' : 'Uzupełnij to pole.'));
         var k = e.target.closest && e.target.closest('.dziecko');
         if (k && k.hidden) { pokaz([].slice.call(lista.querySelectorAll('.dziecko')).indexOf(k)); }
       }, true);
+      ['input', 'change'].forEach(function (t) { form.addEventListener(t, function (e) { if (e.target.setCustomValidity) { e.target.setCustomValidity(''); } }, true); });
     }
   }
 
@@ -176,6 +188,17 @@
       document.getElementById('liczba-opis').textContent = n === 0 ? 'Bez listów adwentowych, tylko dodatki poniżej'
         : (n === 1 ? 'Jeden list na ' + (OD === 24 ? 'Wigilię, 24 grudnia' : jutroTxt().replace(/^jutra/, 'jutro').replace(/^dziś/, 'dziś'))
           : 'Od ' + jutroTxt() + (koniec >= 24 ? ' aż do Wigilii' : ' do ' + dataDnia(koniec)) + ', codziennie rano');
+      // Przelicznik: cena za wybraną liczbę listów i za jeden poranek; przy całym Adwencie co jest w prezencie
+      var lc = document.getElementById('liczba-cena');
+      if (lc) {
+        if (n <= 0) { lc.innerHTML = ''; }
+        else {
+          var c = cenaListow(n), por = Math.floor(c / n);
+          lc.innerHTML = '<b>' + zl(c) + '</b>' + (n > 1 ? '<span>ok. ' + zl(por).replace(' zł', '') + ' zł za poranek</span>' : '')
+            + (n >= MAX ? '<span class="lc-gratis">' + (DZIS <= 6 ? 'gra i listy świąteczne gratis' : 'gra gratis') + '</span>'
+              : '<span class="lc-dalej">cały Adwent (' + MAX + ' ' + slowo(MAX) + '): ' + zl(cenaListow(MAX)) + '</span>');
+        }
+      }
       document.getElementById('mniej').disabled = n <= 1;
       document.getElementById('wiecej').disabled = n >= MAX;
       suwak.style.setProperty('--wypelnienie', (MAX > 0 ? (n / MAX) * 100 : 100) + '%');
@@ -187,7 +210,8 @@
       if (pelny) { if (!opMagia.disabled) { opMagia.dataset.wybor = opMagia.checked ? '1' : '0'; } opMagia.checked = true; opMagia.disabled = true; }
       else if (opMagia.disabled) { opMagia.disabled = false; opMagia.checked = opMagia.dataset.wybor === '1'; }
       if (gl) { gl.classList.toggle('w-cenie', pelny); }
-      var gd = document.getElementById('gra-dopisek'); if (gd) { gd.textContent = pelny ? 'Za darmo przy zakupie pakietu „Adwent”.' : ''; }
+      var gd = document.getElementById('gra-dopisek'); if (gd) { gd.textContent = pelny ? 'Dodajemy ją do pakietu Adwent.' : ''; }
+      var gt = document.getElementById('gra-tytul'); if (gt) { gt.textContent = pelny ? 'W prezencie: gra' : 'Dodaj grę'; }
     }
     var swieta = opSwieta && opSwieta.checked;
     var magia = opMagia && opMagia.checked && DZIS <= 24;
@@ -327,6 +351,7 @@
       el.textContent = n + ' ' + slowo(n) + ': od ' + jutroTxt() + (k >= 24 ? ' do Wigilii' : ' do ' + dataDnia(k));
     });
     document.querySelectorAll('[data-cena-max]').forEach(function (el) { el.textContent = zl(cenaListow(MAX)); });
+    document.querySelectorAll('[data-cena-tydz]').forEach(function (el) { el.textContent = zl(cenaListow(Math.min(TYDZIEN, MAX))); });
     document.querySelectorAll('[data-roznica]').forEach(function (el) {
       var r = cenaListow(MAX) - cenaListow(Math.min(TYDZIEN, MAX));
       if (r > 0) { el.textContent = 'Tylko +' + zl(r) + ' więcej niż tydzień'; } else { el.hidden = true; }
@@ -366,6 +391,16 @@
   }
   window.wolaczImienia = wolaczImienia;
   function plecPodgladu() { var b = document.querySelector('[data-plec][aria-pressed="true"]'); return b ? b.getAttribute('data-plec') : 'c'; }
+  // Złoty przycisk w nagłówku: przewiń do podglądu i od razu daj wpisać imię
+  (function () {
+    var cta = document.getElementById('cta-imie'), pole = document.getElementById('podglad-imie');
+    if (!cta || !pole) { return; }
+    cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('podglad').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { try { pole.focus({ preventScroll: true }); pole.select(); } catch (er) { pole.focus(); } }, 650);
+    });
+  })();
   // Podgląd listu w hero
   var podgladImie = document.getElementById('podglad-imie');
   var recznie = false;

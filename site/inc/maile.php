@@ -285,6 +285,7 @@ function mail_wlasciciel(array $z, array $s): array
     $imiona = mail_adresaci($z);
     $kwota = (int)($s['amount_total'] ?? 0);
     $wiersze = [['Pakiet', $z['pakiet_nazwa']], ['Dzieci', $imiona . ' (' . count($z['dzieci']) . ')'], ['E-mail', $z['email']], ['Listy', (string)count($z['plan'])]];
+    if (($z['fv_nabywca'] ?? '') !== '') { $wiersze[] = ['Faktura: nabywca', $z['fv_nabywca']]; $wiersze[] = ['Faktura: odbiorca', $z['fv_odbiorca']]; }
     $tresc = mail_ramka('Nowe zamówienie', $wiersze, ['Kwota', mail_zl($kwota)]) . mail_przycisk('Podgląd listów', link_listy($z['id']));
     return ['Nowe zamówienie ' . mail_zl($kwota) . ': ' . $z['pakiet_nazwa'] . ' (' . $imiona . ')', mail_szkielet('Nowe zamówienie: ' . mail_zl($kwota), 'Ho, ho! Nowe zamówienie', $tresc, null, false)];
 }

@@ -13,10 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT@9..144,600,100;9..144,700,100;9..144,800,100&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=46">
-<link rel="stylesheet" href="assets/bajka.css?v=37">
-<link rel="stylesheet" href="assets/zgoda.css?v=46">
-<link rel="stylesheet" href="assets/placowki.css?v=37">
+<link rel="stylesheet" href="assets/style.css?v=58">
+<link rel="stylesheet" href="assets/bajka.css?v=58">
+<link rel="stylesheet" href="assets/zgoda.css?v=58">
+<link rel="stylesheet" href="assets/placowki.css?v=58">
 </head>
 <body class="placowki">
 
@@ -116,6 +116,22 @@
   </div>
 </section>
 
+<section id="tresc" class="sekcja">
+  <div class="wrap">
+    <div class="naglowek naglowek-srodek">
+      <span class="kicker">Zanim zapytają rodzice</span>
+      <h2 class="h2">Co jest w listach, a czego w nich nie ma</h2>
+      <p class="lead">Każda grupa jest inna. Oto, jak listy podchodzą do spraw, o które pytają nauczyciele.</p>
+    </div>
+    <div class="pl-wartosci">
+      <div><h3>Religia</h3><p>Listy nie mają treści religijnych: bez modlitw, kościoła, aniołów i szopki. To świat Mikołaja, elfów, pierników i reniferów. W dwóch ostatnich misjach pojawia się wigilijny stół i pierwsza gwiazdka, jako zwyczaj rodzinny.</p></div>
+      <div><h3>Prezenty</h3><p>Psotek nie obiecuje konkretnych prezentów i nigdy nie namawia dzieci, żeby prosiły rodziców o zakupy. W misjach dzieci same robią drobiazgi dla bliskich, np. narysowany „bon na przytulasa”.</p></div>
+      <div><h3>Grzeczność</h3><p>Nikt nie trafia na listę niegrzecznych dzieci. Nie ma straszenia rózgą ani węglem. Misje nagradzają pomaganie i współpracę, a dyplom dostaje cała grupa.</p></div>
+      <div><h3>Dziecko, które nie obchodzi świąt</h3><p>Np. z rodziny Świadków Jehowy albo innego wyznania. Wszystkie listy przeczytacie od razu po zakupie, przed pierwszym dniem. Możecie wcześniej pokazać je rodzicom, pominąć wybrane misje albo dać dziecku inne zadanie w tym czasie.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="zamow" class="sekcja">
   <div class="wrap zamow">
     <div class="naglowek naglowek-srodek" style="margin-bottom:32px">
@@ -164,6 +180,18 @@
           <p class="pl-licznik" id="pl-licznik-imion">0 dzieci</p>
         </div>
       </fieldset>
+      <fieldset>
+        <legend>4. Faktura</legend>
+        <p class="pl-pomoc pl-pomoc-gora">NIP i adres podacie na stronie płatności. Jeśli na fakturze nabywcą ma być gmina lub powiat, a odbiorcą przedszkole albo szkoła, zaznaczcie poniżej.</p>
+        <label class="zgoda pl-fv-przelacznik"><input type="checkbox" name="fv_jst" value="1" id="pl-fv-jst"><span>Nabywca i odbiorca są różni (np. gmina i przedszkole)</span></label>
+        <div class="pl-fv" id="pl-fv" hidden>
+          <div class="pl-dwa">
+            <div class="pole"><label for="pl-nabywca">Nabywca *</label><textarea id="pl-nabywca" name="fv_nabywca" rows="4" maxlength="240" placeholder="Gmina Miasto Rzeszów&#10;ul. Rynek 1, 35-064 Rzeszów&#10;NIP 813-000-00-00"></textarea></div>
+            <div class="pole"><label for="pl-odbiorca">Odbiorca *</label><textarea id="pl-odbiorca" name="fv_odbiorca" rows="4" maxlength="240" placeholder="Przedszkole Miejskie nr 5&#10;ul. Słoneczna 3, 35-001 Rzeszów"></textarea></div>
+          </div>
+          <small class="pl-pomoc">Na stronie płatności wpiszcie wtedy NIP nabywcy. Fakturę wystawimy dokładnie z tymi danymi.</small>
+        </div>
+      </fieldset>
       <label class="zgoda"><input type="checkbox" name="zgoda" value="1" required><span>Akceptuję <a href="regulamin.html" target="_blank">regulamin</a> i proszę o dostarczenie listów od razu po płatności. Wiem, że po rozpoczęciu dostarczania treści cyfrowej tracę prawo do odstąpienia od umowy.</span></label>
       <div class="podsumowanie">
         <div class="suma"><span class="suma-gora">Razem: <b id="pl-suma">129 zł</b></span><span id="pl-suma-opis"></span></div>
@@ -193,7 +221,7 @@
   <div class="wrap">
     <div class="naglowek naglowek-srodek"><span class="kicker">Pytania</span><h2 class="h2">Pytania od dyrektorów i nauczycieli</h2></div>
     <div class="faq">
-      <details><summary>Jak dostaniemy fakturę?</summary><p>Na stronie płatności zaznaczcie zakup jako firma i wpiszcie NIP placówki. Fakturę VAT wystawimy w Krajowym Systemie e-Faktur i wyślemy na podany e-mail, zwykle w ciągu jednego dnia roboczego.</p></details>
+      <details><summary>Jak dostaniemy fakturę?</summary><p>Na stronie płatności zaznaczcie zakup jako firma i wpiszcie NIP placówki. Jeśli nabywcą jest gmina, a odbiorcą przedszkole, zaznaczcie to w formularzu zamówienia i wpiszcie oba podmioty. Fakturę VAT wystawimy w Krajowym Systemie e-Faktur i wyślemy na podany e-mail, zwykle w ciągu jednego dnia roboczego.</p></details>
       <details><summary>Czy możemy zapłacić przelewem?</summary><p>Tak. Na stronie płatności wybierzcie Przelewy24: to zwykły przelew z bankowości internetowej, księgowany od razu. Działa też BLIK i karta służbowa.</p></details>
       <details><summary>Dla jakiego wieku są listy?</summary><p>Dla dzieci od 3 do 7 lat. Listy są krótkie, czyta je nauczyciel. Misje nie wymagają specjalnych materiałów: wystarczą kartki, kredki, muzyka albo dobra zabawa ruchowa.</p></details>
       <details><summary>Co z dniami wolnymi i weekendami?</summary><p>Listy mają daty, ale nic się nie stanie, jeśli przeczytacie dwa naraz w poniedziałek. Psotek też czasem zaspał. List na 24 grudnia jest napisany tak, żeby przeczytać go przed przerwą świąteczną.</p></details>
@@ -211,7 +239,8 @@
   </div>
 </footer>
 
-<script src="assets/zgoda.js?v=46"></script>
-<script src="assets/placowki.js?v=37"></script>
+<script src="assets/licznik.js?v=58" defer></script>
+<script src="assets/zgoda.js?v=58"></script>
+<script src="assets/placowki.js?v=58"></script>
 </body>
 </html>

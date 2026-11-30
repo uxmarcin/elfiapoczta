@@ -100,6 +100,20 @@
     setTimeout(function () { b.disabled = false; b.textContent = 'Zamawiam i płacę'; }, 8000);
   });
 
+  // Faktura: nabywca i odbiorca
+  var fvJst = document.getElementById('pl-fv-jst'), fvBox = document.getElementById('pl-fv');
+  if (fvJst && fvBox) {
+    var fvSync = function () { fvBox.hidden = !fvJst.checked; fvBox.querySelectorAll('textarea').forEach(function (t) { t.required = fvJst.checked; }); };
+    fvJst.addEventListener('change', fvSync); fvSync();
+  }
+  // Komunikaty przeglądarki po polsku, niezależnie od języka telefonu
+  form.addEventListener('invalid', function (e) {
+    var el = e.target;
+    el.setCustomValidity(el.type === 'checkbox' ? 'Zaznaczcie to pole, żeby przejść dalej.' : 'Uzupełnijcie to pole.');
+  }, true);
+  form.addEventListener('input', function (e) { if (e.target.setCustomValidity) { e.target.setCustomValidity(''); } }, true);
+  form.addEventListener('change', function (e) { if (e.target.setCustomValidity) { e.target.setCustomValidity(''); } }, true);
+
   function pokazBlad(t) { var b = document.getElementById('blad'); b.textContent = t; b.hidden = false; b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   var q = new URLSearchParams(location.search).get('blad');
   if (q) { pokazBlad(q); }

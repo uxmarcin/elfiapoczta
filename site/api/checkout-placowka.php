@@ -84,6 +84,16 @@ if ($wariant === 'grupa') {
 }
 
 $meta['grupy'] = mb_substr(implode(';', $grupy), 0, 480);
+// Faktura dla jednostek samorządu: nabywca (np. gmina) i odbiorca (placówka)
+if (!empty($_POST['fv_jst'])) {
+    $fv = static fn(string $k): string => mb_substr(trim(preg_replace('/[ \t]+/u', ' ', str_replace(["\r\n", "\r", "\n"], ' | ', strip_tags((string)($_POST[$k] ?? ''))))), 0, 240);
+    $nab = $fv('fv_nabywca'); $odb = $fv('fv_odbiorca');
+    if ($nab === '' || $odb === '') {
+        wroc_z_bledem('Wpiszcie dane nabywcy i odbiorcy do faktury albo odznaczcie to pole.');
+    }
+    $meta['fv_nabywca'] = $nab;
+    $meta['fv_odbiorca'] = $odb;
+}
 $pak = pakuj_dzieci($wpisy);
 if (count($meta) + count($pak) > 48) {
     wroc_z_bledem('Za długa lista dzieci w jednym zamówieniu. Podziel zamówienie na dwa.');

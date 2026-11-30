@@ -344,6 +344,8 @@ function zamowienie(array $s): array
         'wariant' => $wariant,
         'grupy' => $grupy,
         'placowka_nazwa' => (string)($m['placowka'] ?? ''),
+        'fv_nabywca' => (string)($m['fv_nabywca'] ?? ''),
+        'fv_odbiorca' => (string)($m['fv_odbiorca'] ?? ''),
         'id' => $s['id'] ?? '',
         'liczba' => $liczba,
         'od' => $start,

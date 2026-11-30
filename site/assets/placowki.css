@@ -36,3 +36,12 @@
 [data-pokaz][hidden]{display:none}
 @media (max-width:860px){.pl-hero-in,.pl-oferty,.pl-warianty,.pl-dwa{grid-template-columns:1fr}.pl-menu{display:none}.pl-hero-obraz{max-width:300px;margin:0 auto}}
 @media (max-width:520px){.pl-logo span{display:none}}
+
+.pl-wartosci{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:960px;margin:28px auto 0}
+.pl-wartosci>div{background:#FFFBF3;border:1.5px solid #E6D3AE;border-radius:18px;padding:18px 20px}
+.pl-wartosci h3{margin:0 0 6px;font:700 19px/1.25 Fraunces,Georgia,serif;color:#3B2A1E}
+.pl-wartosci p{margin:0;font-size:15px;line-height:1.55;color:#4A3A2A}
+@media (max-width:720px){.pl-wartosci{grid-template-columns:1fr;gap:12px}}
+.pl-pomoc-gora{margin:0 0 10px}
+.pl-fv{margin-top:8px}
+@media (max-width:560px){.pl-dwa{grid-template-columns:1fr}}
