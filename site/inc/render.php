@@ -120,12 +120,12 @@ function html_gry(array $d): string
 {
     $p = fn(string $s) => personalizuj($s, $d);
     $karty = [
-        ['P', 'Tam, gdzie co wieczór kładziesz głowę i śnisz o saniach Mikołaja.', 'łóżko, pod poduszką', 'Zaśpiewajcie razem jedną zwrotkę ulubionej kolędy.'],
+        ['P', 'Co wieczór kładziesz na niej głowę, a rano jest cała pognieciona. Zajrzyj pod nią!', 'łóżko, pod poduszką', 'Zaśpiewajcie razem jedną zwrotkę ulubionej kolędy.'],
         ['S', 'Stoją parami przy drzwiach i czekają, aż ktoś wsunie w nie stopy. Jeden jest lewy, drugi prawy!', 'buty w przedpokoju', 'Każdy mówi jedną miłą rzecz osobie po swojej prawej stronie.'],
-        ['O', 'Tu myjesz ręce i zęby. Bąbelki mydła pachną jak zima.', 'łazienka, przy umywalce', 'Zróbcie najśmieszniejszą minę świata. Kto pierwszy się zaśmieje?'],
-        ['T', 'Jest w nim zimno jak w Laponii, a w środku chłodzi się coś pysznego.', 'lodówka (na drzwiach albo obok)', 'Przytulcie się wszyscy naraz, jak pingwiny na mrozie.'],
-        ['E', 'Przez nią patrzysz, czy pada śnieg i czy świeci już pierwsza gwiazdka.', 'okno', 'Wypatrzcie razem przez okno pierwszą gwiazdkę. Albo wymyślcie, gdzie się schowała.'],
-        ['K', 'Wróć tam, gdzie rano czekały na Ciebie listy ode mnie!', 'parapet, na którym leżały listy', 'Hasło gotowe? Powiedzcie je wszyscy razem, głośno!'],
+        ['O', 'Odkręcasz kurek i leci z niego woda. Tu myjesz ręce i zęby przed snem.', 'łazienka, przy umywalce', 'Zróbcie najśmieszniejszą minę świata. Kto pierwszy się zaśmieje?'],
+        ['T', 'Duża i zimna jak Laponia. Otwierasz ją, gdy masz ochotę na mleko albo jogurt.', 'lodówka (na drzwiach albo obok)', 'Przytulcie się wszyscy naraz, jak pingwiny na mrozie.'],
+        ['E', 'Ma szybę, przez którą widać, czy pada śnieg. Wieczorem wypatrujesz przez nią pierwszej gwiazdki.', 'okno', 'Wypatrzcie razem przez okno pierwszą gwiazdkę. Albo wymyślcie, gdzie się schowała.'],
+        ['K', 'Codziennie rano czekał tu na Ciebie list ode mnie. Wróć w to miejsce!', 'parapet, na którym leżały listy', 'Hasło gotowe? Powiedzcie je wszyscy razem, głośno!'],
     ];
     $ilu = fn(string $plik) => is_file(__DIR__ . '/../assets/img/' . $plik) ? '<img class="gra-ilu" src="assets/img/' . $plik . '" alt="">' : '';
 
