@@ -537,3 +537,17 @@ body.w-formularzu .pasek-mobile{display:none!important}
 .pasek-mobile::after{background:#fff}
 .formularz .suma-gora b{white-space:nowrap}
 @media (max-width:720px){.formularz .suma-gora{white-space:nowrap}.formularz .suma-gora b{font-size:22px}.formularz .podsumowanie .btn{padding:0 16px;font-size:15px}}
+/* Opinie */
+.opinie{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:28px}
+.opinie[hidden],.opinie-puste[hidden]{display:none}
+.opinia{margin:0;background:#fff;border:1.5px solid var(--linia);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.opinia img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.opinia .gwiazdki{color:var(--zloto);letter-spacing:2px}
+.opinia blockquote{margin:0;font-size:16px;line-height:1.55;color:var(--tusz)}
+.opinia figcaption{font-size:14px;color:var(--tusz-2);font-weight:600}
+.opinie-puste{display:flex;gap:20px;align-items:center;max-width:720px;margin:28px auto 0;background:#fff;border:2px dashed var(--linia);border-radius:24px;padding:24px}
+.opinie-puste img{width:88px;height:88px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #fff,0 4px 12px rgba(59,42,30,.15)}
+.opinie-puste h3{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:21px;color:var(--tusz)}
+.opinie-puste p{margin:0 0 14px;color:var(--tusz-2);line-height:1.55}
+.opinie-info{text-align:center;font-size:13px;color:var(--tusz-2);margin:18px auto 0;max-width:560px}
+@media (max-width:600px){.opinie-puste{flex-direction:column;text-align:center}}

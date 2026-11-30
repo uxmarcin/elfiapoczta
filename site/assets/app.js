@@ -713,3 +713,23 @@
     linki.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) { io.observe(s); } });
   }
 })();
+
+// Opinie rodziców: tylko prawdziwe, z pliku assets/opinie.json
+// Format wpisu: {"tekst": "...", "autor": "Ania, mama Zosi (5 l.)", "miasto": "Kraków", "gwiazdki": 5, "zdjecie": "assets/img/opinie/ania.jpg"}
+(function () {
+  var lista = document.getElementById('opinie-lista'), puste = document.getElementById('opinie-puste');
+  if (!lista || !window.fetch) { return; }
+  fetch('assets/opinie.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (op) {
+    if (!Array.isArray(op) || !op.length) { return; }
+    op.forEach(function (o) {
+      var f = document.createElement('figure'); f.className = 'opinia';
+      if (o.zdjecie) { var im = document.createElement('img'); im.src = o.zdjecie; im.alt = ''; im.loading = 'lazy'; f.appendChild(im); }
+      var g = document.createElement('div'); g.className = 'gwiazdki'; g.setAttribute('aria-label', (o.gwiazdki || 5) + ' na 5');
+      g.textContent = '★★★★★'.slice(0, o.gwiazdki || 5); f.appendChild(g);
+      var q = document.createElement('blockquote'); q.textContent = o.tekst; f.appendChild(q);
+      var c = document.createElement('figcaption'); c.textContent = o.autor + (o.miasto ? ', ' + o.miasto : ''); f.appendChild(c);
+      lista.appendChild(f);
+    });
+    lista.hidden = false; puste.hidden = true;
+  }).catch(function () {});
+})();
