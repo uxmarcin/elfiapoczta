@@ -8,13 +8,13 @@ return [
         'tytul' => 'Psotek się przedstawia',
         'powitanie' => '{Kochana|Kochany} {WOLACZ}!',
         'akapity' => [
-            'Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Mam rude włosy, piegi na nosie i czapkę, która ciągle zjeżdża mi na oczy. Dlatego czasem witam się z drzwiami. Głową.',
-            'Dziś rano Mikołaj zawołał mnie i powiedział: „Psotku, masz ważne zadanie. Do samej Wigilii będziesz pisać listy do pewnego dziecka, które bardzo czeka na święta”. Do Ciebie! Tak się ucieszyłem, że zrobiłem fikołka i wpadłem do kosza z szyszkami.',
-            'Słyszałem też, że {O1}. Powiedziałem o tym Mikołajowi. Uśmiechnął się w brodę i coś zapisał w Wielkiej Księdze. Nie wiem co, bo Księga leży wysoko, a ja jestem niski.',
+            'Psst! To ja zostawiłem ten list na Twoim parapecie, kiedy {spałaś|spałeś}. Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Poznasz mnie po rudych włosach, piegach na nosie i zielonej czapce z dzwoneczkiem. A teraz posłuchaj, bo mam wielką nowinę!',
+            'Wczoraj Mikołaj zawołał mnie i powiedział: „Psotku, do samej Wigilii będziesz pisać listy do {pewnej wyjątkowej dziewczynki|pewnego wyjątkowego chłopca}”. Potem pokazał mi w Wielkiej Księdze Twoje imię! Tak się ucieszyłem, że dzwoneczek na mojej czapce dzwonił aż do kolacji.',
+            'Słyszałem też, że {O1}. Od razu pobiegłem z tym do Mikołaja. Uśmiechnął się w brodę i coś dopisał przy Twoim imieniu. Nie powiedział, co napisał, ale wesoło do mnie mrugnął!',
         ],
-        'misja' => 'narysuj siebie i zostaw rysunek w oknie. Muszę przecież zobaczyć, do kogo piszę!',
+        'misja' => 'narysuj siebie i połóż rysunek na parapecie, obrazkiem do szyby. Dziś w nocy zajrzę przez okno i wreszcie zobaczę, do kogo piszę!',
         'podpis' => "Ściskam Cię mocno,\nTwój Psotek",
-        'ps' => 'Dołączam mapę warsztatu i Twoją legitymację Pomocnika Mikołaja. Schowaj ją dobrze, bo mieszka u nas reniferka Kometka, która zjada papier. Jeśli ten list ma nadgryziony róg, to już wiesz, czyja to sprawka. A jutro oprowadzę Cię po warsztacie!',
+        'ps' => 'Dołączam mapę warsztatu i Twoją legitymację Pomocnika Mikołaja. Schowaj ją dobrze, bo reniferka Kometka zjada papier! Jeśli róg tego listu jest nadgryziony, już wiesz, kto to zrobił. A jutro zabieram Cię na wycieczkę po całym warsztacie!',
     ],
     2 => [
         'tytul' => 'Wycieczka po warsztacie',
@@ -353,7 +353,7 @@ return [
         'tytul' => 'Psotek po wielkiej nocy',
         'powitanie' => 'Hej, {WOLACZ}! Tu Psotek, elf Świętego Mikołaja!',
         'akapity' => [
-            'Jestem najmłodszym elfem w warsztacie. Mam rude włosy, piegi i czapkę, która ciągle zjeżdża mi na oczy. W Wigilię pierwszy raz leciałem saniami i trzymałem mapę. Bardzo się bałem, że pomylę drogę i wylądujemy na Hawajach. Ale trafiliśmy wszędzie, gdzie trzeba. Do Ciebie też!',
+            'Jestem najmłodszym elfem w warsztacie. Mam rude włosy, piegi i zieloną czapkę z dzwoneczkiem. W Wigilię pierwszy raz leciałem saniami i trzymałem mapę. Bardzo się bałem, że pomylę drogę i wylądujemy na Hawajach. Ale trafiliśmy wszędzie, gdzie trzeba. Do Ciebie też!',
             'W stajni czekała na nas reniferka Kometka. Na powitanie zjadła pół mojej mapy. Kometka uwielbia papier, więc jeśli ten list ma nadgryziony róg, to już wiesz dlaczego.',
             'Rano Mikołaj otworzył Wielką Księgę, w której każde dziecko ma swoją stronę. Przy Twojej zatrzymał się i powiedział, że {O1}. A potem dał mi zadanie specjalne: napisać do Ciebie kilka świątecznych listów.',
         ],

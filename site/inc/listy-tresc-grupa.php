@@ -8,13 +8,13 @@ return [
         'tytul' => 'Psotek się przedstawia',
         'powitanie' => 'Kochane Dzieci z grupy {GRUPA}!',
         'akapity' => [
-            'Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Mam rude włosy, piegi na nosie i czapkę, która ciągle zjeżdża mi na oczy. Dlatego czasem witam się z drzwiami. Głową. Bum!',
-            'Dziś rano Mikołaj zawołał mnie i powiedział: „Psotku, masz ważne zadanie. Do samej Wigilii będziesz pisać listy do pewnej grupy przedszkolaków, która bardzo czeka na święta”. Do Was! Tak się ucieszyłem, że zrobiłem fikołka i wpadłem do kosza z szyszkami.',
-            'Słyszałem też, że w Waszej sali dzieci pięknie sobie pomagają. Powiedziałem o tym Mikołajowi. Uśmiechnął się w brodę i coś zapisał w Wielkiej Księdze. Nie wiem co, bo Księga leży wysoko, a ja jestem niski.',
+            'Psst! To ja zostawiłem ten list w Waszej sali, zanim przyszliście. Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Poznacie mnie po rudych włosach, piegach na nosie i zielonej czapce z dzwoneczkiem. A teraz posłuchajcie, bo mam wielką nowinę!',
+            'Wczoraj Mikołaj zawołał mnie i powiedział: „Psotku, do samej Wigilii będziesz pisać listy do pewnej wyjątkowej grupy przedszkolaków”. Potem pokazał mi w Wielkiej Księdze nazwę Waszej grupy! Tak się ucieszyłem, że dzwoneczek na mojej czapce dzwonił aż do kolacji.',
+            'Słyszałem też, że w Waszej sali dzieci pięknie sobie pomagają. Od razu pobiegłem z tym do Mikołaja. Uśmiechnął się w brodę i coś dopisał w Księdze. Nie powiedział, co napisał, ale wesoło do mnie mrugnął!',
         ],
-        'misja' => 'niech każdy narysuje siebie na swojej kartce. Potem powieście wszystkie rysunki razem w oknie sali. Muszę przecież zobaczyć, do kogo piszę!',
+        'misja' => 'niech każdy narysuje siebie na swojej kartce. Potem powieście wszystkie rysunki razem w oknie sali, obrazkami do szyby. Dziś w nocy zajrzę przez okno i wreszcie zobaczę, do kogo piszę!',
         'podpis' => "Ściskam Was mocno,\nWasz Psotek",
-        'ps' => 'Mieszka u nas reniferka Kometka, która zjada papier. Jeśli ten list ma nadgryziony róg, to już wiecie, czyja to sprawka. A jutro oprowadzę Was po warsztacie!',
+        'ps' => 'Uważajcie na ten list, bo reniferka Kometka zjada papier! Jeśli róg jest nadgryziony, już wiecie, kto to zrobił. A jutro zabieram Was na wycieczkę po całym warsztacie!',
     ],
     2 => [
         'tytul' => 'Wycieczka po warsztacie',
