@@ -235,7 +235,7 @@ function mail_przypomnienie(array $z, int $jutro): array
     if ($ostatni) {
         $tresc .= mail_p('To już ostatni list od Psotka w tym roku. Dziękujemy, że byliście z nami!');
     }
-    if ($nr === 5 || $ostatni) {
+    if ($nr === 4 || $ostatni) {
         $tresc .= mail_p('<b>Jak Psotek się sprawuje?</b> Odpisz na tę wiadomość i napisz, jak dziecko reaguje na listy. Możesz dołączyć zdjęcie. Za zgodą pokażemy Twoją historię na stronie.', 'background:#FFF4DC;border-radius:12px;padding:14px 16px;font-size:15px');
     }
     $tresc .= mail_przycisk('Otwórz list na jutro', link_listy($z['id'], $jutro));

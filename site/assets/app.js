@@ -306,6 +306,7 @@
   (function () {
     var btn = document.getElementById('list-rozwin'), l = document.querySelector('.hero-list .list');
     if (!btn || !l) { return; }
+    btn.hidden = true; return; // pokazujemy cały list
     l.classList.add('zwiniety');
     btn.addEventListener('click', function () { l.classList.remove('zwiniety'); btn.hidden = true; });
   })();
@@ -731,5 +732,6 @@
       lista.appendChild(f);
     });
     lista.hidden = false; puste.hidden = true;
+    var sek = document.getElementById('opinie'); if (sek) { sek.hidden = false; }
   }).catch(function () {});
 })();
