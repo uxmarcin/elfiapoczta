@@ -235,7 +235,6 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .cs-pieczec{width:32mm!important;height:32mm;transform:rotate(-8deg)}
 .cs-pieczec img{width:100%;height:100%;display:block;filter:drop-shadow(0 2mm 3mm rgba(0,0,0,.2))}
 .cs-stopka{margin-top:auto;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8A7A58;position:relative;z-index:1}
-@media screen and (max-width:820px){.kartka.cert-swiateczny{padding:0 0 10mm}.cs-obraz{height:52vw}.cs-wstega{font-size:28px;padding:2mm 12mm;margin-top:-10mm}.cs-imie{font-size:52px}.cs-podpisy{width:100%}.ostrokrzew{width:18mm;height:18mm}.cs-pod{font-size:16px}}
 /* ===== Legitymacja „wow” ===== */
 .tytul-dodatku small{display:block;font:500 12px Inter,sans-serif;color:#8A7A58;margin-top:1mm;letter-spacing:0;text-transform:none}
 .legit-ciecie{position:relative;border:1.4px dashed #6B5A3A;border-radius:7mm;padding:3mm;margin:2mm 0 9mm}
@@ -283,7 +282,6 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 /* ===== Linie cięcia na złotych karteczkach gry ===== */
 .gra-karta{position:relative;outline:1.3px dashed #6B5A3A;outline-offset:3mm;margin:4mm 3mm}
 .gra-karta::before{content:"✂";position:absolute;top:-6.2mm;left:8mm;font-size:15px;line-height:1;color:#6B5A3A;background:#FFFBF3;padding:0 1.2mm}
-@media screen and (max-width:820px){.legit2{width:100%;height:auto;min-height:60vw}.l2-srodek{padding:3mm 5mm 0;gap:4mm}.l2-foto{width:26mm;height:32mm;font-size:13px}.m2-miejsce img{width:17vw;height:17vw}.m2-miejsce span{font-size:14px}.mapa2{aspect-ratio:1/1}}
 /* ===== Dyplom do ramki: portrety i pieczątki ===== */
 .cs-podpisy{width:160mm;align-items:flex-end;margin-top:10mm}
 .cs-osoba{display:flex;flex-direction:column;align-items:center;width:48mm}
@@ -293,7 +291,6 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .cs-datownik{position:absolute;z-index:4;right:17mm;top:17mm;transform:rotate(9deg);border:1mm solid #2F5D3A;border-radius:2.5mm;padding:1.5mm 4mm;color:#2F5D3A;font:800 10px/1.25 Fraunces,serif;letter-spacing:1.6px;text-transform:uppercase;text-align:center;opacity:.78;mix-blend-mode:multiply;background:rgba(255,251,243,.75)}
 .cs-datownik b{display:block;font-size:17px;letter-spacing:1px}
 .cs-imie{position:relative}
-@media screen and (max-width:820px){.cs-podpisy{width:100%}.cs-portret{width:18mm;height:18mm}.cs-srodek{width:28mm;height:28mm}.cs-pieczatka{width:28mm;height:28mm}.cs-datownik{top:56vw;right:6mm;font-size:8px}.cs-datownik b{font-size:12px}}
 /* ===== Strony świąteczne (gra, zestaw, mapa) ===== */
 .kartka.swiat{background:#FFFBF3;position:relative;overflow:hidden;align-items:center;padding:16mm 16mm 14mm;justify-content:flex-start;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .kartka.swiat>*{position:relative;z-index:3}
@@ -332,7 +329,8 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .gra-instr .gra-mini{font-size:12px;color:#6B5A3A;margin-top:3mm;max-width:160mm}
 /* złote karteczki */
 .kartka.gra-karty2{background:#FFFBF3;padding:12mm 14mm;display:flex;flex-direction:column;justify-content:space-between;gap:6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.zk-ciecie{position:relative;border:1.4px dashed #6B5A3A;border-radius:7mm;padding:2.6mm;flex:1}
+.zk-ciecie{position:relative;border:1.4px dashed #6B5A3A;border-radius:7mm;padding:2.6mm;flex:1;display:flex;flex-direction:column}
+.zk-ciecie>.zk{flex:1;align-items:center}
 .zk-ciecie .nozyczki{top:-3.6mm}
 .zk{height:100%;box-sizing:border-box;display:flex;gap:6mm;align-items:center;border-radius:5mm;padding:5mm 7mm;background:linear-gradient(135deg,#FFF6D6 0%,#F7DF92 45%,#FFF1C2 70%,#EFCB6A 100%);box-shadow:inset 0 0 0 1mm #fff,inset 0 0 0 1.6mm #C99A2E;position:relative;overflow:hidden}
 .zk::after{content:"★";position:absolute;right:5mm;top:3mm;color:#C99A2E;font-size:18px;opacity:.7}
@@ -400,7 +398,8 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .zp-gwiazda-imie{position:absolute;left:0;right:0;top:46%;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:24px;color:#7A1A13}
 .zp-gwiazda-rok{position:absolute;left:0;right:0;top:63%;text-align:center;font:800 10px Fraunces,serif;color:#7A4E1C}
 .mapa-strona .mapa2{margin-top:6mm;width:172mm}
-@media screen and (max-width:820px){.kartka.swiat{padding:12mm 6mm}.zp-rzad,.gra-kroki,.gra-tabela2,.kd-rys,.kd-haslo,.mapa-strona .mapa2{width:100%}.zp-rzad{flex-direction:column}.zp-legit{flex-direction:column}.lk-zgiecie{width:auto;height:0;border-left:0;border-top:1.2px dashed #A8261D;margin:2mm 0}.lk-zgiecie span{transform:translate(-50%,-50%)}.zk{flex-direction:column;text-align:center}.zk-moneta{width:24mm;height:24mm}.zk-moneta span{font-size:40px}.kd-okienka{flex-wrap:wrap;justify-content:center}.zp-opis{width:auto}.gra-pismo{padding:6mm 8mm 0}.gra-zagadka1{margin:3mm 4mm 0}}
+/* Na wąskich ekranach strona świąteczna pokazuje się jak wydruk, pomniejszona do szerokości ekranu */
+@media screen and (max-width:820px){.kartka.swiat,.kartka.cert-swiateczny,.kartka.gra-karty2{width:210mm;min-height:297mm;margin:0 auto 16px;zoom:var(--skala-a4,.46)}.kartka.swiat{padding:16mm 16mm 14mm}.kartka.cert-swiateczny{padding:0 0 12mm}.kartka.gra-karty2{padding:12mm 14mm}}
 .gra-list .cs-wstega{font-size:36px;white-space:nowrap;padding:3mm 18mm}
 .zp-rzad{flex-direction:column;align-items:center;gap:2.5mm;margin-top:6mm}
 .zp-rzad .zp-opis{width:auto;max-width:160mm;text-align:center}

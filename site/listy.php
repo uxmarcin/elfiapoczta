@@ -31,7 +31,7 @@ $dzis = dzien_grudnia(time());
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/listy.css">
+<link rel="stylesheet" href="assets/listy.css?v=<?= @filemtime(__DIR__.'/assets/listy.css') ?>">
 </head>
 <body>
 <div class="pasek nie-drukuj">
@@ -184,6 +184,8 @@ document.querySelectorAll('[data-cel]').forEach(function (b) {
     setTimeout(function () { document.body.classList.remove('tryb-jeden'); cel.classList.remove('wybrany'); if (ilu) { ilu.classList.remove('wybrany'); } }, 500);
   });
 });
+
+(function(){function sk(){var w=document.documentElement.clientWidth;document.documentElement.style.setProperty('--skala-a4',Math.min(1,(w-16)/794).toFixed(4));}sk();addEventListener('resize',sk);})();
 </script>
 </body>
 </html>
