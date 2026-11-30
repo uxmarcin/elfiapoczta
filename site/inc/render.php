@@ -3,10 +3,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/core.php';
 
-function tresc_listow(): array
+function tresc_listow(bool $grupa = false): array
 {
-    static $t = null;
-    return $t ??= require __DIR__ . '/listy-tresc.php';
+    static $t = [];
+    $plik = $grupa && is_file(__DIR__ . '/listy-tresc-grupa.php') ? 'listy-tresc-grupa.php' : 'listy-tresc.php';
+    return $t[$plik] ??= require __DIR__ . '/' . $plik;
 }
 
 /** Podstawia dane dziecka i odmienia formy {córka|syn}. Zwraca bezpieczny HTML. */
@@ -21,6 +22,7 @@ function personalizuj(string $tekst, array $d): string
     $out = h($tekst);
     $out = strtr($out, [
         '{IMIE}' => $czysc($d['imie']),
+        '{GRUPA}' => $czysc($d['imie']),
         '{WOLACZ}' => $czysc($d['wolacz']),
         '{O1}' => $d['o1'] !== '' ? $czysc($d['o1']) : $dom['o1'],
         '{O2}' => $d['o2'] !== '' ? $czysc($d['o2']) : $dom['o2'],
@@ -49,7 +51,7 @@ function html_ilustracji(array $wpis, string $klucz): string
 
 function html_listu(array $wpis, array $d, string $klucz): string
 {
-    $L = tresc_listow();
+    $L = tresc_listow(!empty($d['grupowy']));
     $l = in_array($wpis['typ'], ['startowy', 'swieta-start'], true) ? $L[$wpis['typ']] : $L[$wpis['dzien']];
     $p = fn(string $s) => personalizuj($s, $d);
     $html = '<section class="kartka list" id="' . h($klucz) . '">';
@@ -98,7 +100,7 @@ function html_legitymacji(array $d, int $nr): string
         . '<h2 class="tytul-dodatku">Mapa warsztatu Mikołaja</h2>' . mapa_svg() . '</section>';
 }
 
-function html_certyfikatu(array $d): string
+function html_certyfikatu(array $d, string $gdzie = 'w domu'): string
 {
     $p = fn(string $s) => personalizuj($s, $d);
     return '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
@@ -106,7 +108,7 @@ function html_certyfikatu(array $d): string
         . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
         . '<div class="cert-tytul">CERTYFIKAT</div><div class="cert-pod">Lista Grzecznych Dzieci · Adwent ' . ROK . '</div>'
         . '<div class="cert-tekst">Niniejszym potwierdzam, że</div><div class="cert-imie">' . h($d['imie']) . '</div>'
-        . '<div class="cert-tekst">' . $p('przez cały grudzień {wykonywała|wykonywał} misje dobroci, {pomagała|pomagał} w domu i {była|był} dla innych {dobra|dobry}, i zostaje {wpisana|wpisany} na Listę Grzecznych Dzieci.') . '</div>'
+        . '<div class="cert-tekst">' . $p('przez cały grudzień {wykonywała|wykonywał} misje dobroci, {pomagała|pomagał} ' . $gdzie . ' i {była|był} dla innych {dobra|dobry}, i zostaje {wpisana|wpisany} na Listę Grzecznych Dzieci.') . '</div>'
         . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
         . '<div class="pieczec pieczec-logo"><img src="assets/img/logo-256.png" alt=""></div>'
         . '<div><span class="reka">Psotek</span><i></i>Świadek: elf Psotek</div></div></section>';
@@ -213,4 +215,19 @@ function mapa_svg(): string
             . '<text x="' . $x . '" y="' . ($y + 46) . '" text-anchor="middle" font-family="Caveat, cursive" font-size="26" font-weight="700" fill="#A8261D">' . h($n) . '</text>';
     }
     return $s . '<text x="600" y="420" text-anchor="end" font-family="Caveat, cursive" font-size="22" fill="#6B5A3A">rys. elf Psotek</text></svg>';
+}
+
+
+/** Dyplom dla całej grupy przedszkolnej. */
+function html_dyplomu_grupy(string $grupa, string $placowka): string
+{
+    return '<section class="kartka certyfikat"><div class="ramka"></div><div class="ramka2"></div>'
+        . '<img class="elf-cert" src="assets/img/av-psotek.png" alt="">'
+        . '<div class="nad">Warsztat Świętego Mikołaja · Laponia</div>'
+        . '<div class="cert-tytul">DYPLOM</div><div class="cert-pod">Najlepsza Grupa Pomocników Mikołaja · Adwent ' . ROK . '</div>'
+        . '<div class="cert-tekst">Niniejszym potwierdzam, że grupa</div><div class="cert-imie">' . h($grupa) . '</div>'
+        . '<div class="cert-tekst">' . ($placowka !== '' ? h($placowka) . '<br>' : '') . 'przez cały grudzień razem wykonywała misje dobroci, pomagała sobie nawzajem i zostaje wpisana do Wielkiej Księgi Mikołaja jako Najlepsza Grupa Pomocników.</div>'
+        . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
+        . '<div class="pieczec pieczec-logo"><img src="assets/img/logo-256.png" alt=""></div>'
+        . '<div><span class="reka">Psotek</span><i></i>Świadek: elf Psotek</div></div></section>';
 }

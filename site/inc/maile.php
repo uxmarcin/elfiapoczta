@@ -36,6 +36,18 @@ function mail_imiona(array $dzieci): string
     return implode(', ', $im) . ' i ' . $ost;
 }
 
+/** Adresaci zamówienia: imiona dzieci albo nazwy grup (placówki). */
+function mail_adresaci(array $z): string
+{
+    if (!empty($z['placowka']) && $z['wariant'] === 'grupa') {
+        return 'grupa ' . implode(', ', array_map(fn($g) => '„' . $g . '”', $z['grupy']));
+    }
+    if (count($z['dzieci']) > 6) {
+        return count($z['dzieci']) . ' dzieci' . (!empty($z['placowka_nazwa']) ? ' z placówki ' . $z['placowka_nazwa'] : '');
+    }
+    return mail_imiona($z['dzieci']);
+}
+
 /** Pasek jak na kopercie lotniczej. */
 function mail_pasek(): string
 {
@@ -165,7 +177,7 @@ function mail_tekst(string $html): string
 /** Mail po zakupie. Zwraca [temat, html]. */
 function mail_potwierdzenie(array $z, array $s): array
 {
-    $imiona = mail_imiona($z['dzieci']);
+    $imiona = mail_adresaci($z);
     $wiele = count($z['dzieci']) > 1;
     $plan = $z['plan'];
     $pierwszy = $plan[0] ?? null;
@@ -213,7 +225,7 @@ function mail_potwierdzenie(array $z, array $s): array
 /** Wieczorne przypomnienie o liście na jutro. Zwraca [temat, html]. */
 function mail_przypomnienie(array $z, int $jutro): array
 {
-    $imiona = mail_imiona($z['dzieci']);
+    $imiona = mail_adresaci($z);
     $plan = $z['plan'];
     $nr = 0;
     $wpis = null;
@@ -249,7 +261,7 @@ function mail_przypomnienie(array $z, int $jutro): array
 /** Powiadomienie dla właściciela sklepu. Zwraca [temat, html]. */
 function mail_wlasciciel(array $z, array $s): array
 {
-    $imiona = mail_imiona($z['dzieci']);
+    $imiona = mail_adresaci($z);
     $kwota = (int)($s['amount_total'] ?? 0);
     $wiersze = [['Pakiet', $z['pakiet_nazwa']], ['Dzieci', $imiona . ' (' . count($z['dzieci']) . ')'], ['E-mail', $z['email']], ['Listy', (string)count($z['plan'])]];
     $tresc = mail_ramka('Nowe zamówienie', $wiersze, ['Kwota', mail_zl($kwota)]) . mail_przycisk('Podgląd listów', link_listy($z['id']));

@@ -45,7 +45,20 @@ $dzis = dzien_grudnia(time());
 <?php if ($blad): ?>
   <main class="info nie-drukuj"><img class="elf-info" src="assets/img/av-psotek.png" alt="" width="160"><h1>Ups!</h1><p><?= h($blad) ?></p></main>
 <?php else:
-  $wiele = count($z['dzieci']) > 1;
+  // Jednostki: dziecko (rodzice, listy imienne) albo grupa (placówka, listy do grupy)
+  $grupowe = !empty($z['placowka']) && $z['wariant'] === 'grupa';
+  $jedn = [];
+  if ($grupowe) {
+      foreach ($z['grupy'] as $gi => $gn) {
+          $jedn[] = ['imie' => $gn, 'wolacz' => $gn, 'plec' => 'c', 'o1' => '', 'o2' => '', 'o3' => '', 'grupowy' => true,
+              'dzieci' => array_values(array_filter($z['dzieci'], fn($x) => $x['grupa'] === $gi))];
+      }
+  } else {
+      $jedn = $z['dzieci'];
+  }
+  $wiele = count($jedn) > 1;
+  $hurt = !empty($z['placowka']) && $z['wariant'] === 'imienne';
+  $gdzie = !empty($z['placowka']) ? 'w przedszkolu' : 'w domu';
   $jutro = $dzis + 1;
   $grupy = function (array $plan): array {
       $g = ['adwent' => [], 'swieta' => []];
@@ -60,45 +73,53 @@ $dzis = dzien_grudnia(time());
 ?>
   <main class="info nie-drukuj">
     <h1>Listy od Psotka są gotowe!</h1>
+    <?php if (!empty($z['placowka'])): ?><p class="uwaga"><?= $grupowe ? 'Każdego dnia przeczytajcie list na głos całej grupie i wykonajcie razem misję. Na koniec rozdajcie imienne certyfikaty i powieście dyplom grupy.' : 'Każde dziecko ma swoje listy. Przycisk „Ten dzień dla wszystkich” drukuje list na wybrany dzień dla całej grupy naraz.' ?></p><?php endif; ?>
     <p>Twoje zamówienie: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4, najlepiej w kolorze. Co wieczór o 18:00 przypomnimy Ci mailem, który list wydrukować na następny dzień.</p>
     <ol class="jak-drukowac">
       <li><b>Wybierz dzień</b> w pasku u góry.</li>
       <li><b>Kliknij „Drukuj ten list”</b> przy liście na jutro.</li>
-      <li><b>Połóż go wieczorem</b> na parapecie, zanim dziecko zaśnie.</li>
+      <li><?= !empty($z['placowka']) ? '<b>Rano przeczytajcie go</b> ' . ($grupowe ? 'całej grupie i zróbcie razem misję.' : 'dzieciom albo rozdajcie każdemu jego list.') : '<b>Połóż go wieczorem</b> na parapecie, zanim dziecko zaśnie.' ?></li>
     </ol>
   </main>
 
   <nav class="nawigacja nie-drukuj" id="nawigacja" aria-label="Spis listów">
     <?php if ($wiele): ?>
     <div class="nav-dzieci" role="tablist">
-      <?php foreach ($z['dzieci'] as $i => $d): ?><button type="button" role="tab" data-dziecko="<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><?= h($d['imie']) ?></button><?php endforeach; ?>
+      <?php foreach ($jedn as $i => $d): ?><button type="button" role="tab" data-dziecko="<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><?= h($d['imie']) ?></button><?php endforeach; ?>
     </div>
     <?php endif; ?>
-    <?php foreach ($z['dzieci'] as $i => $d): $g = $grupy($z['plan']); ?>
+    <?php foreach ($jedn as $i => $d): $g = $grupy($z['plan']); ?>
     <div class="nav-rzad" data-dla="<?= $i ?>"<?= $i > 0 ? ' hidden' : '' ?>>
       <?php if ($g['adwent']): ?><div class="nav-grupa"><span class="nav-etykieta">Listy adwentowe</span><?php foreach ($g['adwent'] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?><a href="#<?= h($k) ?>-bar" class="<?= $w['dzien'] === $jutro ? 'jutro' : ($w['dzien'] <= $dzis && $dzis > 0 ? 'minal' : '') ?>"><?= h($krotko((int)$w['dzien'])) ?><?= $w['dzien'] === $jutro ? ' · jutro' : '' ?></a><?php endforeach; ?></div><?php endif; ?>
       <?php if ($g['swieta']): ?><div class="nav-grupa swieta"><span class="nav-etykieta">Listy świąteczne</span><?php foreach ($g['swieta'] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?><a href="#<?= h($k) ?>-bar" class="<?= $w['dzien'] === $jutro ? 'jutro' : '' ?>"><?= h($krotko((int)$w['dzien'])) ?></a><?php endforeach; ?></div><?php endif; ?>
-      <div class="nav-grupa dodatki"><span class="nav-etykieta">Dodatki do druku</span><a href="#c<?= $i ?>-legitymacja-bar">Legitymacja</a><a href="#c<?= $i ?>-certyfikat-bar">Certyfikat</a><?php if ($z['magia']): ?><a href="#c<?= $i ?>-gra-bar" class="gra">Gra wigilijna</a><?php endif; ?></div>
+      <div class="nav-grupa dodatki"><span class="nav-etykieta">Dodatki do druku</span><a href="#c<?= $i ?>-legitymacja-bar"><?= $grupowe ? 'Dyplom grupy' : 'Legitymacja' ?></a><a href="#c<?= $i ?>-certyfikat-bar"><?= $grupowe ? 'Certyfikaty' : 'Certyfikat' ?></a><?php if ($z['magia']): ?><a href="#c<?= $i ?>-gra-bar" class="gra">Gra wigilijna</a><?php endif; ?></div>
     </div>
     <?php endforeach; ?>
   </nav>
 
-  <?php foreach ($z['dzieci'] as $i => $d): $g = $grupy($z['plan']); $razem = count($z['plan']); ?>
+  <?php foreach ($jedn as $i => $d): $g = $grupy($z['plan']); $razem = count($z['plan']); ?>
   <div class="dla-dziecka" data-dla="<?= $i ?>">
     <?php foreach (['adwent' => 'Listy adwentowe', 'swieta' => 'Listy świąteczne'] as $gk => $gt): if (!$g[$gk]) { continue; } ?>
       <h2 class="sekcja-naglowek nie-drukuj"><?= $gt ?><?= $wiele ? ' · ' . h($d['imie']) : '' ?><small><?= count($g[$gk]) ?> <?= count($g[$gk]) === 1 ? 'list' : (count($g[$gk]) < 5 ? 'listy' : 'listów') ?></small></h2>
       <?php foreach ($g[$gk] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
-        <div class="list-bar nie-drukuj<?= $w['dzien'] === $jutro ? ' jutro' : '' ?>" id="<?= h($k) ?>-bar"><span class="lb-data"><b><?= h(data_listu((int)$w['dzien'])) ?></b> · list <?= $n + 1 ?> z <?= $razem ?><?= $w['dzien'] === $jutro ? '<em>Na jutro rano</em>' : '' ?></span><span id="dzien-<?= (int)$w['dzien'] ?>"></span><button type="button" data-cel="<?= h($k) ?>">Drukuj ten list</button></div>
+        <div class="list-bar nie-drukuj<?= $w['dzien'] === $jutro ? ' jutro' : '' ?>" id="<?= h($k) ?>-bar"><span class="lb-data"><b><?= h(data_listu((int)$w['dzien'])) ?></b> · list <?= $n + 1 ?> z <?= $razem ?><?= $w['dzien'] === $jutro ? '<em>Na jutro rano</em>' : '' ?></span><span id="dzien-<?= (int)$w['dzien'] ?>"></span><?php if ($hurt && $wiele): ?><button type="button" class="wszyscy" data-dzien-wszyscy="<?= h($w['dzien'] . '-' . $w['typ']) ?>">Ten dzień dla wszystkich (<?= count($jedn) ?>)</button><?php endif; ?><button type="button" data-cel="<?= h($k) ?>">Drukuj ten list</button></div>
         <?= html_listu($w, $d, $k) ?>
         <?= html_ilustracji($w, $k) ?>
       <?php endforeach; ?>
     <?php endforeach; ?>
 
     <h2 class="sekcja-naglowek nie-drukuj">Dodatki do druku<?= $wiele ? ' · ' . h($d['imie']) : '' ?><small>w zestawie</small></h2>
+    <?php if ($grupowe): ?>
+    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-legitymacja-bar"><span class="lb-data"><b>Dyplom dla całej grupy</b> · do powieszenia w sali po ostatnim liście</span><button type="button" data-cel="c<?= $i ?>-legitymacja">Drukuj</button></div>
+    <?= $zId(html_dyplomu_grupy($d['imie'], (string)$z['placowka_nazwa']), 'c' . $i . '-legitymacja') ?>
+    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Imienne certyfikaty</b> · <?= count($d['dzieci']) ?: 'brak listy dzieci, wydrukuj dyplom grupy' ?><?= count($d['dzieci']) ? ' ' . (count($d['dzieci']) === 1 ? 'certyfikat' : 'certyfikatów') . ', po jednym dla każdego dziecka' : '' ?></span><?php if ($d['dzieci']): ?><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj wszystkie</button><?php endif; ?></div>
+    <?php if ($d['dzieci']): ?><div id="c<?= $i ?>-certyfikat" class="gra-paczka"><?php foreach ($d['dzieci'] as $dz): ?><?= html_certyfikatu($dz, $gdzie) ?><?php endforeach; ?></div><?php endif; ?>
+    <?php else: ?>
     <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-legitymacja-bar"><span class="lb-data"><b>Legitymacja Pomocnika Mikołaja</b> · do wycięcia, najlepiej razem z pierwszym listem</span><button type="button" data-cel="c<?= $i ?>-legitymacja">Drukuj</button></div>
     <?= $zId(html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000), 'c' . $i . '-legitymacja') ?>
     <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Certyfikat Grzecznego Dziecka</b> · na ostatni dzień listów</span><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj</button></div>
-    <?= $zId(html_certyfikatu($d), 'c' . $i . '-certyfikat') ?>
+    <?= $zId(html_certyfikatu($d, $gdzie), 'c' . $i . '-certyfikat') ?>
+    <?php endif; ?>
     <?php if ($z['magia']): ?>
     <div class="list-bar nie-drukuj dodatek gra" id="c<?= $i ?>-gra-bar"><span class="lb-data"><b>Gra wigilijna: Wigilijne śledztwo Psotka</b> · 6 stron, wydrukuj 23 grudnia</span><span id="gra-<?= (int)$i ?>"></span><button type="button" data-cel="c<?= $i ?>-gra">Drukuj grę</button></div>
     <div id="c<?= $i ?>-gra" class="gra-paczka"><?= html_gry($d) ?></div>
@@ -142,6 +163,17 @@ document.querySelectorAll('[data-dziecko]').forEach(function (b) {
   }, { rootMargin: '0px 0px -68% 0px' });
   bary.forEach(function (b) { io.observe(b); });
 })();
+document.querySelectorAll('[data-dzien-wszyscy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var kon = '-d' + b.getAttribute('data-dzien-wszyscy');
+    var wyb = [];
+    document.querySelectorAll('.kartka[id]').forEach(function (k) { if (k.id.slice(-kon.length) === kon || k.id.slice(-(kon.length + 4)) === kon + '-ilu') { k.classList.add('wybrany'); wyb.push(k); } });
+    document.querySelectorAll('.dla-dziecka').forEach(function (d) { d.classList.add('ma-wybrane'); });
+    document.body.classList.add('tryb-jeden');
+    window.print();
+    setTimeout(function () { document.body.classList.remove('tryb-jeden'); wyb.forEach(function (k) { k.classList.remove('wybrany'); }); }, 500);
+  });
+});
 document.querySelectorAll('[data-cel]').forEach(function (b) {
   b.addEventListener('click', function () {
     var cel = document.getElementById(b.getAttribute('data-cel'));

@@ -1,0 +1,38 @@
+.placowki{background:var(--papier,#FFFBF3)}
+.pl-gora{position:sticky;top:0;z-index:20;background:#2F5D3A;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pl-gora-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.pl-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:21px}
+.pl-logo img{width:44px;height:44px;border-radius:50%}
+.pl-menu{display:flex;gap:22px}.pl-menu a{color:#F3ECDF;text-decoration:none;font-weight:700}
+.pl-hero{background:linear-gradient(180deg,#F3E9D6,#FFFBF3);padding:56px 0 48px}
+.pl-hero-in{display:grid;grid-template-columns:1.3fr .8fr;gap:48px;align-items:center}
+.pl-hero h1{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-size:clamp(34px,4.4vw,56px);line-height:1.06;margin:14px 0 16px;color:var(--tusz,#3B2A1E)}
+.pl-hero h1 .czerwony{color:#A8261D}
+.badge-jasny{display:inline-block;border:1.5px solid #E2B04A;color:#8A6416;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.pl-hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pl-plusy{display:flex;gap:18px;flex-wrap:wrap;list-style:none;padding:0;margin:20px 0 0;color:#2F5D3A;font-weight:700;font-size:15px}
+.pl-plusy li::before{content:"✓ ";color:#2F5D3A}
+.pl-hero-obraz img{width:100%;height:auto;border-radius:18px;border:8px solid #fff;box-shadow:0 16px 40px rgba(59,42,30,.2);transform:rotate(2deg)}
+.pl-oferty{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.pl-oferta .cena small{display:block;font-size:14px;font-family:Nunito,Arial,sans-serif;font-weight:700;opacity:.85;margin-top:4px}
+.pl-probka .naglowek{margin-bottom:22px}
+.pl-list{max-width:720px;margin:0 auto}
+.pl-warianty{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pl-warianty label{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linia,#E6D3AE);border-radius:16px;padding:16px;background:#fff;cursor:pointer}
+.pl-warianty label:has(input:checked){border-color:#A8261D;background:#FFF8F4;box-shadow:0 0 0 4px rgba(168,38,29,.12)}
+.pl-warianty input{margin-top:4px;accent-color:#A8261D}
+.pl-warianty span{display:flex;flex-direction:column;gap:2px;font-size:14px;color:#6B5A3A}
+.pl-warianty b{font-size:16px;color:var(--tusz,#3B2A1E)}
+.pl-grupa{border:1.5px solid var(--linia,#E6D3AE);border-radius:18px;padding:16px;margin:14px 0;background:#fff;display:flex;flex-direction:column;gap:12px}
+.pl-grupa-gora{display:flex;justify-content:space-between;align-items:center}
+.pl-grupa-gora b{font-family:Fraunces,Georgia,serif;font-size:18px}
+.pl-grupa label small{font-weight:600;color:#8A7A58}
+.pl-imiona summary{cursor:pointer;font-weight:800;color:#2F5D3A}
+.pl-dwa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.pl-dwa textarea,.placowki .pole textarea{width:100%;box-sizing:border-box;border:1.5px solid #D9C49A;border-radius:12px;padding:10px 12px;font:16px/1.5 Nunito,Arial,sans-serif;resize:vertical;background:#fff}
+.placowki .pole input[type=text]{width:100%;box-sizing:border-box}
+.pl-pomoc{display:block;font-size:13px;color:#6B5A3A;margin-top:6px}
+.pl-licznik{margin:8px 0 0;font-weight:800;color:#2F5D3A}
+[data-pokaz][hidden]{display:none}
+@media (max-width:860px){.pl-hero-in,.pl-oferty,.pl-warianty,.pl-dwa{grid-template-columns:1fr}.pl-menu{display:none}.pl-hero-obraz{max-width:300px;margin:0 auto}}
+@media (max-width:520px){.pl-logo span{display:none}}

@@ -204,3 +204,5 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 @media (max-width:640px){.nav-grupa,.nav-grupa:first-child{flex:0 0 auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box}}
 @media print{body.tryb-jeden .dla-dziecka:not(:has(.wybrany)){display:none}}
 @media print{body.tryb-jeden .gra-paczka:not(.wybrany){display:none}}
+.list-bar button.wszyscy{background:#fff;border:1.5px solid #2F5D3A;color:#2F5D3A;margin-right:6px}
+@media print{body.tryb-jeden .gra-paczka.wybrany .kartka.certyfikat{display:flex}}

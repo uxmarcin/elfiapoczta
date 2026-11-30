@@ -254,12 +254,28 @@ function zamowienie(array $s): array
 
     $plan = plan_listow($liczba, $swieta, dzien_grudnia((int)($s['created'] ?? time())));
 
+    $placowka = ($m['typ'] ?? '') === 'placowka';
+    $wariant = (string)($m['wariant'] ?? '');
+    $grupy = [];
+    $nazwa = nazwa_zamowienia($liczba, $swieta, $magia);
+    if ($placowka) {
+        $dzieci = rozpakuj_dzieci($m);
+        $grupy = array_values(array_filter(array_map('trim', explode(';', (string)($m['grupy'] ?? ''))), 'strlen'));
+        $nazwa = $wariant === 'grupa'
+            ? 'Listy dla ' . (count($grupy) === 1 ? 'grupy „' . $grupy[0] . '”' : count($grupy) . ' grup') . ' (' . $liczba . ' ' . ($liczba === 1 ? 'list' : 'listów') . ')'
+            : 'Listy imienne dla ' . count($dzieci) . ' dzieci (' . $nazwa . ')';
+    }
+
     return [
+        'placowka' => $placowka,
+        'wariant' => $wariant,
+        'grupy' => $grupy,
+        'placowka_nazwa' => (string)($m['placowka'] ?? ''),
         'id' => $s['id'] ?? '',
         'liczba' => $liczba,
         'swieta' => $swieta,
         'magia' => $magia,
-        'pakiet_nazwa' => nazwa_zamowienia($liczba, $swieta, $magia),
+        'pakiet_nazwa' => $nazwa,
         'dzieci' => $dzieci,
         'plan' => $plan,
         'email' => $s['customer_details']['email'] ?? ($s['customer_email'] ?? ''),
@@ -347,4 +363,107 @@ function meta_zakup(array $s, array $z): void
     if ($kod >= 300) {
         error_log('[elfiapoczta] meta capi ' . $kod . ': ' . substr((string)$odp, 0, 300));
     }
+}
+
+/* ===================== Placówki (przedszkola, szkoły) ===================== */
+
+const PLAC_MIN_IMIENNE = 10;      // listy imienne hurtem: minimum dzieci
+const PLAC_MAX_DZIECI = 300;
+const PLAC_MAX_GRUP = 12;
+
+/** Pakiet dla grupy: listy do całej grupy + certyfikaty imienne. 24 listy = 129 zł. */
+function cena_grupy(int $n): int
+{
+    return $n <= 0 ? 0 : (int)(round((3900 + 375 * $n) / 100) * 100);
+}
+
+/** Kolejna grupa w tym samym zamówieniu: 25% taniej. */
+function cena_kolejnej_grupy(int $n): int
+{
+    return (int)(round(cena_grupy($n) * 0.75 / 100) * 100);
+}
+
+/** Listy imienne hurtem: cena za dziecko (24 listy = 29 zł zamiast 64,99 zł). */
+function cena_imienna_hurt(int $n): int
+{
+    return $n <= 0 ? 0 : max(500, (int)(round(cena_listow($n) * 0.45 / 100) * 100));
+}
+
+/**
+ * Wołacz imienia (heurystyka dla typowych imion dziecięcych).
+ * Zapis „Zosia/Zosiu” pozwala podać wołacz ręcznie.
+ */
+function wolacz_imienia(string $imie, string $plec): string
+{
+    $imie = trim($imie);
+    if (str_contains($imie, '/')) {
+        [, $w] = array_map('trim', explode('/', $imie, 2));
+        return $w !== '' ? $w : $imie;
+    }
+    $m = mb_strtolower($imie);
+    $konc = fn(string $k) => str_ends_with($m, $k);
+    $zamien = fn(int $ile, string $na) => mb_substr($imie, 0, mb_strlen($imie) - $ile) . $na;
+    if ($konc('a')) {
+        foreach (['sia', 'zia', 'cia', 'nia', 'dzia'] as $k) {
+            if ($konc($k)) { return $zamien(1, 'u'); }
+        }
+        if ($konc('ja')) { return $zamien(1, 'u'); }
+        if ($konc('la') && mb_strlen($m) <= 4) { return $zamien(1, 'u'); }
+        return $zamien(1, 'o');
+    }
+    if ($plec === 'c') { return $imie; }
+    $reguly = [
+        ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
+        ['sz', 'szu', 2], ['cz', 'czu', 2], ['rz', 'rzu', 2], ['ch', 'chu', 2], ['x', 'ksie', 1],
+        ['n', 'nie', 1], ['m', 'mie', 1], ['p', 'pie', 1], ['b', 'bie', 1], ['f', 'fie', 1], ['w', 'wie', 1],
+        ['r', 'rze', 1], ['s', 'sie', 1], ['z', 'zie', 1], ['d', 'dzie', 1], ['t', 'cie', 1],
+        ['l', 'lu', 1], ['k', 'ku', 1], ['g', 'gu', 1], ['j', 'ju', 1], ['c', 'cu', 1],
+    ];
+    foreach ($reguly as [$k, $na, $ile]) {
+        if ($konc($k)) { return $zamien($ile, $na); }
+    }
+    return $imie;
+}
+
+/** Lista imion z pola tekstowego: jedno imię w linii (albo po przecinku). */
+function imiona_z_tekstu(string $t, int $max = PLAC_MAX_DZIECI): array
+{
+    $out = [];
+    foreach (preg_split('/[\r\n,;]+/u', $t) as $x) {
+        $x = trim(preg_replace('/\s+/u', ' ', str_replace(['|', '{', '}', ':', '~'], '', $x)));
+        if ($x !== '' && mb_strlen($x) <= 40) { $out[] = $x; }
+        if (count($out) >= $max) { break; }
+    }
+    return $out;
+}
+
+/** Pakowanie dzieci do metadanych Stripe: wpisy „grupa~imię~wołacz~płeć” rozdzielone „|”, w kawałkach ≤ 490 znaków. */
+function pakuj_dzieci(array $wpisy): array
+{
+    $meta = [];
+    $kaw = '';
+    $nr = 1;
+    foreach ($wpisy as [$g, $imie, $wol, $plec]) {
+        $w = $g . '~' . $imie . '~' . ($wol === $imie ? '' : $wol) . '~' . $plec;
+        if ($kaw !== '' && strlen($kaw) + strlen($w) + 1 > 490) {
+            $meta['p' . $nr++] = $kaw;
+            $kaw = '';
+        }
+        $kaw .= ($kaw === '' ? '' : '|') . $w;
+    }
+    if ($kaw !== '') { $meta['p' . $nr] = $kaw; }
+    return $meta;
+}
+
+function rozpakuj_dzieci(array $m): array
+{
+    $out = [];
+    for ($i = 1; isset($m['p' . $i]); $i++) {
+        foreach (explode('|', (string)$m['p' . $i]) as $w) {
+            [$g, $imie, $wol, $plec] = array_pad(explode('~', $w), 4, '');
+            if ($imie === '') { continue; }
+            $out[] = ['grupa' => (int)$g, 'imie' => $imie, 'wolacz' => $wol !== '' ? $wol : $imie, 'plec' => $plec === 's' ? 's' : 'c', 'o1' => '', 'o2' => '', 'o3' => ''];
+        }
+    }
+    return $out;
 }
