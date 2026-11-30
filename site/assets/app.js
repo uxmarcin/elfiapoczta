@@ -160,7 +160,6 @@
     return poz.reduce(function (s, x) { return s + x; }, 0);
   }
 
-  var ruszone = false; // pasek na dole pokazuje „od 16,99 zł”, dopóki rodzic nie ruszy zamówienia
   function przelicz() {
     if (!suwak || !lista) { return; }
     var n = MAX > 0 ? parseInt(suwak.value, 10) : 0;
@@ -197,9 +196,8 @@
     if (dzieci > 1) { cz.push((dzieci - 1) + ' × rodzeństwo +' + zl(cr)); }
     document.getElementById('suma-opis').textContent = cz.join(' · ');
     var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');
-    if (!ruszone && MAX > 0) { if (ps) { ps.textContent = 'od ' + zl(cenaListow(1)); } if (po) { po.textContent = 'Listy od elfa z imieniem'; } }
-    else if (ps) { ps.textContent = zl(suma); }
-    if (po && (ruszone || MAX <= 0)) { po.textContent = (n > 0 ? n + ' ' + slowo(n) : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
+    if (ps) { ps.textContent = zl(suma); }
+    if (po) { po.textContent = (n > 0 ? n + ' ' + slowo(n) : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
     // „mniej niż 3 zł za poranek” tylko, gdy da się jeszcze kupić 16+ listów
     document.querySelectorAll('[data-3zl]').forEach(function (el) { if (MAX < 16) { el.textContent = el.getAttribute('data-3zl'); } });
     document.querySelectorAll('[data-bonus]').forEach(function (el) { el.hidden = !(DZIS <= 6); });
@@ -262,8 +260,6 @@
     if (wariant) { war.textContent = wariant; war.hidden = false; }
   })();
   if (suwak) {
-    var fz = document.getElementById('formularz');
-    if (fz) { ['input', 'change', 'click'].forEach(function (zd) { fz.addEventListener(zd, function () { if (!ruszone) { ruszone = true; przelicz(); } }, true); }); }
     suwak.addEventListener('input', przelicz);
     document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(1, +suwak.value - 1); przelicz(); });
     document.getElementById('wiecej').addEventListener('click', function () { suwak.value = Math.min(MAX, +suwak.value + 1); przelicz(); });
@@ -274,7 +270,6 @@
     b.addEventListener('click', function () {
       if (!suwak || MAX === 0) { return; }
       suwak.value = Math.min(MAX, parseInt(b.getAttribute('data-liczba'), 10));
-      ruszone = true;
       przelicz();
     });
   });

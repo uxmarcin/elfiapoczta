@@ -24,7 +24,7 @@ if (preg_match('/^cs_[A-Za-z0-9_]+$/', $id)) {
 <title>Dziękujemy! – Elfia Poczta</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;800&display=swap">
-<link rel="stylesheet" href="assets/zgoda.css?v=44">
+<link rel="stylesheet" href="assets/zgoda.css?v=46">
 <style>
 body{margin:0;min-height:100vh;background:#F3E9D6;color:#3B2A1E;font-family:Nunito,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
 main{max-width:560px;background:#FFFBF3;border:1px solid #E6D3AE;border-radius:24px;padding:36px 28px 32px;box-shadow:0 10px 0 #E6D3AE,0 20px 40px rgba(59,42,30,.08);position:relative;overflow:hidden}
@@ -54,7 +54,7 @@ p b{color:#3B2A1E}
     <p>Nie widzimy tego zamówienia. Jeśli zapłaciłeś, sprawdź skrzynkę mailową albo napisz do nas.</p>
   <?php endif; ?>
 </main>
-<script src="assets/zgoda.js?v=44"></script>
+<script src="assets/zgoda.js?v=46"></script>
 <?php if ($z && $z['oplacone']): ?>
 <script>
 window.elfTrack && window.elfTrack('Purchase', { value: <?= json_encode(round(((int)($sesja['amount_total'] ?? 0)) / 100, 2)) ?>, currency: 'PLN', content_name: <?= json_encode($z['pakiet_nazwa']) ?>, num_items: <?= count($z['dzieci']) ?> }, <?= json_encode($z['id']) ?>);
