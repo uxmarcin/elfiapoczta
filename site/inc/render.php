@@ -121,7 +121,7 @@ function html_gry(array $d): string
     $p = fn(string $s) => personalizuj($s, $d);
     $karty = [
         ['P', 'Tam, gdzie co wieczór kładziesz głowę i śnisz o saniach Mikołaja.', 'łóżko, pod poduszką', 'Zaśpiewajcie razem jedną zwrotkę ulubionej kolędy.'],
-        ['S', 'Stoją rzędem przy drzwiach i czekają na nogi. Lewy, prawy, lewy, prawy!', 'buty w przedpokoju', 'Każdy mówi jedną miłą rzecz osobie po swojej prawej stronie.'],
+        ['S', 'Stoją parami przy drzwiach i czekają, aż ktoś wsunie w nie stopy. Jeden jest lewy, drugi prawy!', 'buty w przedpokoju', 'Każdy mówi jedną miłą rzecz osobie po swojej prawej stronie.'],
         ['O', 'Tu myjesz ręce i zęby. Bąbelki mydła pachną jak zima.', 'łazienka, przy umywalce', 'Zróbcie najśmieszniejszą minę świata. Kto pierwszy się zaśmieje?'],
         ['T', 'Jest w nim zimno jak w Laponii, a w środku chłodzi się coś pysznego.', 'lodówka (na drzwiach albo obok)', 'Przytulcie się wszyscy naraz, jak pingwiny na mrozie.'],
         ['E', 'Przez nią patrzysz, czy pada śnieg i czy świeci już pierwsza gwiazdka.', 'okno', 'Wypatrzcie razem przez okno pierwszą gwiazdkę. Albo wymyślcie, gdzie się schowała.'],
