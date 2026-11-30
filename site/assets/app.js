@@ -457,7 +457,7 @@
       ['Kolędy przy kominku', 'Mikołaj gra na akordeonie, a Kometka buczy basem, trochę fałszuje, ale za to z serca.'],
       ['Pakowanie prezentów', 'Kilometry wstążki, a na półce „Polska” mignęło jedno znajome imię.'],
       ['Najkrótszy dzień', 'Nad Laponią tańczy zorza, a elfy zapalają w oknach wszystkie lampiony.'],
-      ['Ostatnie sprawdzanie', 'Mikołaj liczy gwiazdki w Wielkiej Księdze i uśmiecha się w brodę.'],
+      ['Ostatnie sprawdzanie', 'Mikołaj liczy gwiazdki w Wielkiej Księdze i uśmiecha się pod nosem.'],
       ['Wolne miejsce przy stole', 'Psotek pyta, czy u Was też zostawia się nakrycie dla niespodziewanego gościa.'],
       ['Pierwsza gwiazdka', 'Psotek żegna się czule i razem z Twoim dzieckiem wypatruje pierwszej gwiazdki.']
     ];
