@@ -769,7 +769,16 @@
     belka.setAttribute('aria-hidden', tak ? 'false' : 'true');
     belka.querySelectorAll('a').forEach(function (a) { a.tabIndex = tak ? 0 : -1; });
   };
-  var sprawdz = function () { pokaz(hero.getBoundingClientRect().bottom < 80); };
+  // Nagłówek tylko przy przewijaniu w górę (po minięciu hero); w dół chowa się, żeby nie zasłaniać treści
+  var ostatnieY = window.scrollY, widac = false;
+  var sprawdz = function () {
+    var y = window.scrollY, d = y - ostatnieY;
+    if (hero.getBoundingClientRect().bottom >= 80) { widac = false; }
+    else if (d < -6) { widac = true; }
+    else if (d > 6) { widac = false; }
+    if (Math.abs(d) > 6 || hero.getBoundingClientRect().bottom >= 80) { ostatnieY = y; }
+    pokaz(widac);
+  };
   window.addEventListener('scroll', sprawdz, { passive: true });
   sprawdz();
   // podświetlenie sekcji, w której jesteśmy

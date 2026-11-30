@@ -611,3 +611,9 @@ body.w-formularzu .pasek-mobile{display:none!important}
 .opcja.opcja-gra.w-cenie{opacity:1;cursor:default}
 .opcja.opcja-gra.w-cenie em{color:var(--ziel)}
 .gra-dopisek{display:inline}
+
+/* Przyklejona suma w formularzu: tylko kwota i przycisk, reszta pod formularzem */
+.formularz .podsumowanie.przyklejone{flex-wrap:nowrap;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));gap:14px}
+.formularz .podsumowanie.przyklejone #suma-opis,.formularz .podsumowanie.przyklejone .dopelnij,.formularz .podsumowanie.przyklejone .od-razu{display:none}
+.formularz .podsumowanie.przyklejone .suma b{font-size:26px}
+.formularz .podsumowanie.przyklejone .btn{min-height:46px}
