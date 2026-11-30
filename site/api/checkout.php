@@ -63,10 +63,19 @@ $params = [
     'tax_id_collection' => ['enabled' => 'true'],
     'customer_creation' => 'always',
     'metadata' => $meta,
+    'custom_text' => [
+        'submit' => ['message' => 'Listy otrzymasz od razu po płatności: na ekranie i mailem. Co wieczór o 18:00 przypomnimy Ci o liście na jutro.'],
+    ],
     'payment_intent_data' => ['metadata' => ['zamowienie' => nazwa_zamowienia($liczba, $swieta, $magia)]],
 ];
 $pozycja = function (string $nazwa, int $kwota, int $ilosc = 1, string $opis = ''): array {
     $pd = ['name' => $nazwa];
+    $baza = rtrim((string)cfg('site_url', 'https://elfiapoczta.pl'), '/') . '/assets/img/stripe/';
+    $obraz = 'listy.jpg';
+    if (stripos($nazwa, 'gra') === 0) { $obraz = 'gra.jpg'; }
+    elseif (stripos($nazwa, 'świąteczne') !== false || stripos($nazwa, 'Magiczne') !== false) { $obraz = 'swieta.jpg'; }
+    elseif (stripos($nazwa, 'rodzeństwa') !== false) { $obraz = 'rodzenstwo.jpg'; }
+    $pd['images'] = [$baza . $obraz];
     if ($opis !== '') {
         $pd['description'] = $opis;
     }
