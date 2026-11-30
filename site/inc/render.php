@@ -101,19 +101,19 @@ function html_certyfikatu(array $d): string
 function mapa_svg(): string
 {
     $miejsca = [
-        [110, 300, 'Hala Zabawek', '#B42318'],
+        [110, 300, 'Hala Zabawek', '#A8261D'],
         [300, 360, 'Fabryka Pierników', '#C2622D'],
         [470, 250, 'Stajnia Reniferów', '#2F7D4F'],
-        [300, 160, 'Dom Mikołaja', '#1F2A55'],
-        [520, 90, 'Wieża Listów', '#E9B949'],
+        [300, 160, 'Dom Mikołaja', '#A8261D'],
+        [520, 90, 'Wieża Listów', '#E2B04A'],
         [120, 110, 'Szkoła Latania', '#256B42'],
     ];
     $s = '<svg class="mapa" viewBox="0 0 640 440" role="img" aria-label="Mapa warsztatu Mikołaja">'
         . '<rect x="0" y="0" width="640" height="440" rx="18" fill="#FFF8E6" stroke="#C9B48A" stroke-width="2"/>'
-        . '<path d="M110 300 C180 380 240 380 300 360 S440 300 470 250 S360 170 300 160 S420 60 520 90 M300 160 C220 120 170 100 120 110" fill="none" stroke="#B42318" stroke-width="3" stroke-dasharray="8 8"/>';
+        . '<path d="M110 300 C180 380 240 380 300 360 S440 300 470 250 S360 170 300 160 S420 60 520 90 M300 160 C220 120 170 100 120 110" fill="none" stroke="#A8261D" stroke-width="3" stroke-dasharray="8 8"/>';
     foreach ($miejsca as [$x, $y, $n, $k]) {
         $s .= '<circle cx="' . $x . '" cy="' . $y . '" r="22" fill="' . $k . '"/><circle cx="' . $x . '" cy="' . $y . '" r="9" fill="#FFFDF7"/>'
-            . '<text x="' . $x . '" y="' . ($y + 46) . '" text-anchor="middle" font-family="Caveat, cursive" font-size="26" font-weight="700" fill="#1F2A55">' . h($n) . '</text>';
+            . '<text x="' . $x . '" y="' . ($y + 46) . '" text-anchor="middle" font-family="Caveat, cursive" font-size="26" font-weight="700" fill="#A8261D">' . h($n) . '</text>';
     }
     return $s . '<text x="600" y="420" text-anchor="end" font-family="Caveat, cursive" font-size="22" fill="#6B5A3A">rys. elf Psotek</text></svg>';
 }
