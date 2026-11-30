@@ -159,7 +159,7 @@
     if (false) { }
     else {
       if (swieta) { poz.push(bonus ? 0 : (n > 0 ? 1000 : 1500)); }
-      if (magia) { poz.push(n > 0 ? 499 : 999); }
+      if (magia) { poz.push(n > 0 && n >= MAX ? 0 : (n > 0 ? 499 : 999)); }
     }
     if (dzieci > 1) { poz.push(cenaRodzenstwa() * (dzieci - 1)); }
     return poz.reduce(function (s, x) { return s + x; }, 0);
@@ -180,11 +180,20 @@
       document.getElementById('wiecej').disabled = n >= MAX;
       suwak.style.setProperty('--wypelnienie', (MAX > 0 ? (n / MAX) * 100 : 100) + '%');
     }
+    // Cały Adwent: gra w cenie (zaznaczona i zablokowana); przy krótszej serii wraca wybór rodzica
+    var pelny = n > 0 && n >= MAX;
+    var gl = document.getElementById('opcja-magia-label');
+    if (opMagia) {
+      if (pelny) { if (!opMagia.disabled) { opMagia.dataset.wybor = opMagia.checked ? '1' : '0'; } opMagia.checked = true; opMagia.disabled = true; }
+      else if (opMagia.disabled) { opMagia.disabled = false; opMagia.checked = opMagia.dataset.wybor === '1'; }
+      if (gl) { gl.classList.toggle('w-cenie', pelny); }
+      var gd = document.getElementById('gra-dopisek'); if (gd) { gd.textContent = pelny ? 'W całym Adwencie gra jest w cenie.' : 'Drukujesz razem z listami.'; }
+    }
     var swieta = opSwieta && opSwieta.checked;
     var magia = opMagia && opMagia.checked && DZIS <= 24;
     var bonus = n > 0 && DZIS <= 6 && n >= MAX;
     document.getElementById('cena-swieta').textContent = bonus ? 'GRATIS do 6 grudnia' : (n > 0 ? '+10 zł' + (DZIS <= 6 ? ' (gratis przy całym Adwencie)' : '') : '15 zł');
-    var cm = document.getElementById('cena-magia'); if (cm) { cm.textContent = n > 0 ? '+4,99 zł' : '9,99 zł'; }
+    var cm = document.getElementById('cena-magia'); if (cm) { cm.textContent = pelny ? 'GRATIS' : (n > 0 ? '+4,99 zł' : '9,99 zł'); }
     var pl = document.getElementById('opcja-pakiet-label');
     if (pl) { pl.hidden = true; }
     if (opPakiet) { opPakiet.checked = swieta && magia; }
@@ -198,7 +207,7 @@
     if (false) { }
     else {
       if (swieta) { cz.push('święta ' + (bonus ? 'gratis' : (n > 0 ? '+10 zł' : '15 zł'))); }
-      if (magia) { cz.push('gra ' + (n > 0 ? '+4,99 zł' : '9,99 zł')); }
+      if (magia) { cz.push('gra ' + (pelny ? 'gratis' : (n > 0 ? '+4,99 zł' : '9,99 zł'))); }
     }
     if (dzieci > 1) { cz.push((dzieci - 1) + ' × rodzeństwo +' + zl(cr)); }
     document.getElementById('suma-opis').textContent = cz.join(' · ');
@@ -209,10 +218,10 @@
     // Podpowiedź pod sumą: ile kosztuje cały Adwent zamiast krótszej serii
     var dop = document.getElementById('dopelnij');
     if (dop) {
-      var roznica = cenaListow(MAX) - cenaListow(n);
-      dop.hidden = !(n > 0 && n < MAX && roznica > 0);
+      var roznica = wycena(MAX, swieta, true, dzieci) - suma; // cały Adwent z grą w cenie vs obecny koszyk
+      dop.hidden = !(n > 0 && n < MAX);
       if (!dop.hidden) {
-        dop.innerHTML = 'Psst… cały Adwent to tylko <b>+' + zl(roznica) + '</b>: ' + (MAX - n) + ' ' + (MAX - n === 1 ? 'poranek' : ((MAX - n) % 10 >= 2 && (MAX - n) % 10 <= 4 && ((MAX - n) % 100 < 12 || (MAX - n) % 100 > 14) ? 'poranki' : 'poranków')) + ' więcej' + (DZIS <= 6 ? ' i listy świąteczne gratis' : '') + '. <button type="button" id="na-adwent">Zamień na cały Adwent</button>';
+        dop.innerHTML = (roznica > 0 ? 'Psst… cały Adwent to tylko <b>+' + zl(roznica) + '</b>: ' : 'Psst… cały Adwent wyjdzie Cię <b>taniej' + (roznica < 0 ? ' o ' + zl(-roznica) : '') + '</b>: ') + (MAX - n) + ' ' + (MAX - n === 1 ? 'poranek' : ((MAX - n) % 10 >= 2 && (MAX - n) % 10 <= 4 && ((MAX - n) % 100 < 12 || (MAX - n) % 100 > 14) ? 'poranki' : 'poranków')) + ' więcej, gra „Wigilijny detektyw” gratis' + (DZIS <= 6 ? ' i listy świąteczne gratis' : '') + '. <button type="button" id="na-adwent">Zamień na cały Adwent</button>';
       }
     }
     // „mniej niż 3 zł za poranek” tylko, gdy da się jeszcze kupić 16+ listów

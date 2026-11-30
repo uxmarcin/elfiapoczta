@@ -20,6 +20,9 @@ $maks = max_od($od);
 $liczba = max($maks > 0 ? 1 : 0, min((int)($_POST['liczba'] ?? 0), $maks));
 $swieta = !empty($_POST['swieta']) && swieta_dostepne($dzis);
 $magia = !empty($_POST['magia']) && $dzis <= 24;
+if ($liczba > 0 && $liczba >= $maks && $dzis <= 24) {
+    $magia = true; // cały Adwent: gra wigilijna w cenie
+}
 if ($dzis > 36) {
     wroc_z_bledem('Psotek odpoczywa już po świętach. Zapraszamy w listopadzie!');
 }

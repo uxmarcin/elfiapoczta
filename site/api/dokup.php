@@ -30,7 +30,7 @@ if (!$k) {
 }
 
 // Dane dzieci przepisujemy z pierwszego zamówienia; nowe listy zaczynają się dzień po ostatnim.
-$meta = ['liczba' => (string)$k['liczba'], 'od' => (string)$k['od'], 'swieta' => '0', 'magia' => '0', 'zgoda_tresc_cyfrowa' => 'tak', 'kont' => substr($id, 0, 200)];
+$meta = ['liczba' => (string)$k['liczba'], 'od' => (string)$k['od'], 'swieta' => '0', 'magia' => ($z['magia'] ? '0' : '1'), 'zgoda_tresc_cyfrowa' => 'tak', 'kont' => substr($id, 0, 200)];
 foreach ($z['meta'] as $klucz => $w) {
     if (preg_match('/^c\d+_(imie|wolacz|plec|o1|o2|o3)$/', (string)$klucz)) {
         $meta[$klucz] = (string)$w;

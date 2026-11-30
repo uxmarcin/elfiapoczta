@@ -56,7 +56,8 @@ function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis, 
             $poz[] = ['Listy świąteczne od Psotka (25 i 26 grudnia, Sylwester, Trzech Króli)' . ($bonus ? ' – gratis do 6 grudnia' : ''), $bonus ? 0 : ($liczba > 0 ? CENA_SWIETA_DODATEK : CENA_SWIETA_OSOBNO), 1];
         }
         if ($magia) {
-            $poz[] = ['Gra wigilijna: Wigilijne śledztwo Psotka (do druku)', $liczba > 0 ? CENA_MAGIA : CENA_MAGIA_OSOBNO, 1];
+            $pelny = $liczba > 0 && $od !== null && $liczba >= max_od($od); // cały Adwent: gra w cenie
+            $poz[] = ['Gra wigilijna: Wigilijne śledztwo Psotka (do druku)' . ($pelny ? ' – w cenie całego Adwentu' : ''), $pelny ? 0 : ($liczba > 0 ? CENA_MAGIA : CENA_MAGIA_OSOBNO), 1];
         }
     }
     if ($dzieci > 1) {
