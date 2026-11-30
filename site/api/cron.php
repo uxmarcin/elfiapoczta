@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../inc/core.php';
+require_once __DIR__ . '/../inc/maile.php';
 
 $klucz = (string)cfg('cron_key', '');
 if ($klucz === '' || !hash_equals($klucz, (string)($_GET['key'] ?? ''))) {
@@ -39,10 +40,8 @@ do {
         if (!$jest) {
             continue;
         }
-        $imiona = implode(' i ', array_column($z['dzieci'], 'imie'));
-        $tresc = '<p>Psotek przygotował już list na jutro (' . data_listu($jutro) . ') dla: <strong>' . h($imiona) . '</strong>.</p>'
-            . '<p>Wydrukuj go wieczorem i połóż w widocznym miejscu, zanim dziecko się obudzi.</p>';
-        if (wyslij_mail($z['email'], 'Psotek: list na ' . data_listu($jutro) . ' ✉️', szablon_maila('List na jutro czeka', $tresc, 'Otwórz list na jutro', link_listy($z['id'], $jutro)))) {
+        [$temat, $html] = mail_przypomnienie($z, $jutro);
+        if (wyslij_mail($z['email'], $temat, $html)) {
             $wyslane++;
         }
     }

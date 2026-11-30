@@ -275,6 +275,7 @@ function wyslij_mail(string $do, string $temat, string $html): bool
     }
     $od = (string)cfg('mail_from', 'Elfia Poczta <psotek@elfiapoczta.pl>');
     $resend = cfg('resend_key');
+    $odpowiedz = (string)cfg('reply_to', 'kontakt@elfiapoczta.pl');
     if ($resend) {
         $ch = curl_init('https://api.resend.com/emails');
         curl_setopt_array($ch, [
@@ -282,14 +283,15 @@ function wyslij_mail(string $do, string $temat, string $html): bool
             CURLOPT_POST => true,
             CURLOPT_TIMEOUT => 20,
             CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $resend, 'Content-Type: application/json'],
-            CURLOPT_POSTFIELDS => json_encode(['from' => $od, 'to' => [$do], 'subject' => $temat, 'html' => $html]),
+            CURLOPT_POSTFIELDS => json_encode(array_filter(['from' => $od, 'to' => [$do], 'subject' => $temat, 'html' => $html,
+                'text' => function_exists('mail_tekst') ? mail_tekst($html) : null, 'reply_to' => $odpowiedz ?: null])),
         ]);
         curl_exec($ch);
         $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
         return $code < 300;
     }
-    $naglowki = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $od . "\r\n";
+    $naglowki = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $od . "\r\n" . ($odpowiedz ? "Reply-To: " . $odpowiedz . "\r\n" : "");
     return mail($do, '=?UTF-8?B?' . base64_encode($temat) . '?=', $html, $naglowki);
 }
 

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../inc/core.php';
+require_once __DIR__ . '/../inc/maile.php';
 
 $body = file_get_contents('php://input') ?: '';
 $sig = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
@@ -37,19 +38,13 @@ $wyslij = ($type === 'checkout.session.completed' && ($s['payment_status'] ?? ''
 
 if ($wyslij) {
     $z = zamowienie($s);
-    $imiona = implode(', ', array_column($z['dzieci'], 'imie'));
-    $tresc = '<p>Dziękujemy! Psotek już siedzi przy biurku i pisze do: <strong>' . h($imiona) . '</strong>.</p>'
-        . '<p>Pod przyciskiem znajdziesz wszystkie listy do wydrukowania, legitymację Pomocnika Mikołaja, mapę warsztatu i certyfikat. '
-        . 'Co wieczór o 18:00 przypomnimy Ci o liście na następny dzień.</p>';
-    if ($z['magia']) {
-        $tresc .= '<p>Na końcu znajdziesz też grę wigilijną „Wigilijne śledztwo Psotka”. Wydrukuj ją dzień przed Wigilią.</p>';
-    }
-    wyslij_mail($z['email'], 'Listy od Psotka są gotowe! ✉️', szablon_maila('Listy od Psotka są gotowe', $tresc, 'Otwórz listy do druku', link_listy($z['id'])));
+    [$temat, $html] = mail_potwierdzenie($z, $s);
+    wyslij_mail($z['email'], $temat, $html);
 
     $wlasciciel = (string)cfg('owner_email', '');
     if ($wlasciciel !== '') {
-        $info = '<p>Pakiet: ' . h($z['pakiet_nazwa']) . '<br>Dzieci: ' . h($imiona) . '<br>E-mail: ' . h($z['email']) . '</p>';
-        wyslij_mail($wlasciciel, 'Nowe zamówienie: ' . $z['pakiet_nazwa'] . ' (' . $imiona . ')', szablon_maila('Nowe zamówienie', $info, 'Podgląd listów', link_listy($z['id'])));
+        [$temat, $html] = mail_wlasciciel($z, $s);
+        wyslij_mail($wlasciciel, $temat, $html);
     }
 }
 
