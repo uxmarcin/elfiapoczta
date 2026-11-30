@@ -1,0 +1,18 @@
+/* Telefon: poprawki po testach użyteczności (1.12.2026) */
+@media (max-width:720px){
+  /* Pierwszy ekran: przycisk widoczny bez przewijania także w przeglądarce Facebooka */
+  .hero .nav{padding-top:12px;padding-bottom:4px}
+  .hero-tekst{gap:12px;padding-top:4px}
+  .hero-tekst>.lead{order:5}
+  .hero-cena{margin:6px 0 2px}
+  /* Cena: bez kropki na początku drugiej linii */
+  .hero-cena strong{flex-basis:100%;text-align:center}
+  .hero-cena strong+span::before{content:none}
+  /* Pola „z czego dumne”: tekst się nie ucina */
+  .pole .zdanie textarea{min-height:calc(2.8em + 14px);field-sizing:content}
+  /* Wygodne do kliknięcia palcem */
+  .inna-liczba{min-height:44px;padding:10px 4px;margin-bottom:4px}
+  #na-adwent{min-height:44px;padding:10px 6px;border:0;background:none;color:var(--czerwien);font:800 15px/1.3 Nunito,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .faq summary{min-height:44px;align-items:center;padding:6px 0}
+}
+@media (max-width:380px){.hero .badge{letter-spacing:.5px}}
