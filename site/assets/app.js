@@ -237,8 +237,11 @@
     document.getElementById('suma-opis').textContent = cz.join(' · ');
     var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');
     if (ps) { ps.textContent = zl(suma); }
-    if (po) { po.textContent = !ruszone && n > 0 ? 'Pierwszy list ' + (OD === DZIS ? 'dziś' : 'jutro') + ' rano · ' + n + ' ' + slowo(n)
-      : (n > 0 ? n + ' ' + slowo(n) : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
+    if (po) {
+      var ile = n > 0 ? '<b class="pasek-ile">' + n + ' ' + slowo(n) + '</b>' : '';
+      po.innerHTML = !ruszone && n > 0 ? 'Pierwszy list ' + (OD === DZIS ? 'dziś' : 'jutro') + ' rano · ' + ile
+        : (n > 0 ? ile : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : '');
+    }
     // Kafle pakietów w formularzu: zaznaczony ten, który odpowiada liczbie listów; inna liczba = rozwinięty suwak
     var kafle = document.querySelectorAll('[data-wybierz]'), trafiony = false;
     kafle.forEach(function (kf) {
