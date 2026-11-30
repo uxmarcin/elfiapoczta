@@ -492,3 +492,4 @@ html{scroll-padding-top:80px}
   .hero .badge{font-size:11px;padding:6px 12px}
 }
 @media (max-width:900px){.hero-film{width:165px;margin:-305px auto 18px}}
+.pakiet.polecany .cena small{color:#FFE7A8}
