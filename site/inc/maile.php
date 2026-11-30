@@ -95,7 +95,7 @@ function mail_szkielet(string $preheader, string $tytul, string $tresc, ?string 
         : '';
     $sygn = $podpis
         ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px"><tr>'
-            . '<td style="font-family:Georgia,serif;font-size:16px;font-style:italic;color:' . MAIL_TUSZ2 . ';padding-bottom:4px">Ściskam mocno,</td></tr>'
+            . '<td style="font-family:Georgia,serif;font-size:16px;font-style:italic;color:' . MAIL_TUSZ2 . ';padding-bottom:4px">Ściskam mocno,<br><b style="font-style:italic;color:#2F5D3A;font-size:19px">Twój Psotek</b></td></tr>'
             . '<tr><td><img src="' . h(mail_url('assets/img/psotek-podpis.png')) . '" width="96" alt="Psotek" style="display:block;width:96px;height:auto;border:0"></td></tr></table>'
         : '';
 
