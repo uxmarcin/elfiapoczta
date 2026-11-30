@@ -96,7 +96,7 @@ function html_legitymacji(array $d, int $nr): string
         . '<div class="zp-rzad"><div class="zp-opis"><b>1. Legitymacja</b>Wytnij cały pasek, zegnij na pół po linii środkowej i sklej. Mieści się w kieszeni jak prawdziwa karta.</div>'
         . '<div class="zp-ciecie zp-legit"><span class="nozyczki">✂</span>'
         . '<div class="lk lk-przod"><div class="l2-tlo"></div><div class="lk-gora"><img src="assets/img/logo-256.png" alt=""><b>Warsztat Świętego Mikołaja</b><div class="l2-chip"></div></div>'
-        . '<div class="lk-srodek"><div class="lk-foto"><span>zdjęcie<br>albo<br>autoportret</span></div><div class="lk-dane"><span>Legitymacja Pomocnika</span><b class="reka">' . $imie . '</b><i>Pomocnik Pierwszej Gwiazdki</i></div></div>'
+        . '<div class="lk-srodek"><div class="lk-foto"><span>zdjęcie<br>albo<br>autoportret</span></div><div class="lk-dane"><span>Legitymacja Pomocnika</span><b class="reka">' . $imie . '</b><i>' . personalizuj('{Pomocniczka|Pomocnik} Pierwszej Gwiazdki', $d) . '</i></div></div>'
         . '<div class="lk-dol"><span>Nr ' . $numer . '</span><div class="l2-holo">★</div></div></div>'
         . '<div class="lk-zgiecie"><span>zegnij tutaj</span></div>'
         . '<div class="lk lk-tyl"><div class="lk-tyl-tytul">Przywileje Pomocnika</div><ol><li>Wstęp do warsztatu Mikołaja</li><li>Pierwszy kawałek piernika</li><li>Głaskanie reniferów bez kolejki</li></ol>'

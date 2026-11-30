@@ -49,12 +49,14 @@ if ($wariant === 'grupa') {
     $nazwy = (array)($_POST['grupa'] ?? []);
     foreach (array_slice($nazwy, 0, PLAC_MAX_GRUP) as $gi => $n) {
         $n = $czysc($n, 30);
+        $cudz = '/^[\s"\'„”“«»]+|[\s"\'„”“«»]+$/u';
+        $n = preg_replace($cudz, '', preg_replace('/^grupa\s+/iu', '', preg_replace($cudz, '', $n)));   // „grupa Biedronki” → Biedronki
         if ($n === '') { continue; }
         $g = count($grupy);
         $grupy[] = $n;
         foreach (['c', 's'] as $pl) {
             foreach (imiona_z_tekstu((string)($_POST['dzieci'][$gi][$pl] ?? ''), 60) as $imie) {
-                $wpisy[] = [$g, $imie, $imie, $pl];
+                $wpisy[] = [$g, trim(explode('/', $imie)[0]), wolacz_imienia($imie, $pl), $pl];
             }
         }
     }

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/inc/core.php';
+require_once __DIR__ . '/inc/maile.php';
 
 $id = (string)($_GET['id'] ?? '');
 $z = null;
@@ -41,7 +42,7 @@ p b{color:#3B2A1E}
   <img src="assets/img/psotek-podpis.png" alt="Elf Psotek" width="180">
   <?php if ($z && $z['oplacone']): ?>
     <h1>Dziękujemy!</h1>
-    <p>Psotek już siedzi przy biurku. Listy są gotowe do druku.<br><?= count($z['dzieci']) > 1 ? 'Adresaci' : 'Adresat' ?>: <b><?= h(implode(', ', array_column($z['dzieci'], 'imie'))) ?></b></p>
+    <p>Psotek już siedzi przy biurku. Listy są gotowe do druku.<br><?= mail_wielu($z) ? 'Adresaci' : 'Adresat' ?>: <b><?= h(mail_adresaci($z)) ?></b></p>
     <a class="btn" href="<?= h(link_listy($z['id'])) ?>">Otwórz listy do druku</a>
     <p class="mini">Link do listów wysłaliśmy też na <b><?= h($z['email']) ?></b>. Jeśli maila nie ma za kilka minut, zajrzyj do folderu Spam lub Oferty. Co wieczór o 18:00 przypomnimy Ci o liście na jutro.</p>
     <p class="reka">Wesołych Świąt!</p>

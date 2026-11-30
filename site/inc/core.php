@@ -398,24 +398,34 @@ function cena_imienna_hurt(int $n): int
  */
 function wolacz_imienia(string $imie, string $plec): string
 {
-    $imie = trim($imie);
+    $imie = trim(preg_replace('/\s+/u', ' ', $imie));
     if (str_contains($imie, '/')) {
-        [, $w] = array_map('trim', explode('/', $imie, 2));
-        return $w !== '' ? $w : $imie;
+        [$a, $w] = array_map('trim', explode('/', $imie, 2));
+        return $w !== '' ? $w : wolacz_imienia($a, $plec);
     }
+    if ($imie === '') { return ''; }
+    // Kilka słów (np. „Zosia Kowalska”): odmieniamy tylko pierwsze, reszta bez zmian.
+    if (str_contains($imie, ' ')) {
+        [$a, $reszta] = explode(' ', $imie, 2);
+        return wolacz_imienia($a, $plec) . ' ' . $reszta;
+    }
+    $imie = mb_strtoupper(mb_substr($imie, 0, 1)) . mb_strtolower(mb_substr($imie, 1));
     $m = mb_strtolower($imie);
     $konc = fn(string $k) => str_ends_with($m, $k);
     $zamien = fn(int $ile, string $na) => mb_substr($imie, 0, mb_strlen($imie) - $ile) . $na;
     if ($konc('a')) {
+        if (in_array($m, ['antonia', 'melania', 'stefania', 'leonia', 'apolonia', 'ksenia', 'eugenia', 'wirginia'], true)) { return $zamien(1, 'o'); }
         foreach (['sia', 'zia', 'cia', 'nia', 'dzia'] as $k) {
             if ($konc($k)) { return $zamien(1, 'u'); }
         }
-        if ($konc('ja')) { return $zamien(1, 'u'); }
+        if (preg_match('/[aeiouyąęó]ja$/u', $m)) { return $zamien(1, 'u'); } // Maja, Kaja, Zoja (dopuszczalne też -jo)
+        if ($konc('ja')) { return $zamien(1, 'o'); }                       // Alicja, Patrycja, Anastazja
         if ($konc('la') && mb_strlen($m) <= 4) { return $zamien(1, 'u'); }
         return $zamien(1, 'o');
     }
     if ($plec === 'c') { return $imie; }
     $reguly = [
+        ['io', 'iu', 2], ['ko', 'ku', 2], ['siek', 'śku', 4], ['ziek', 'źku', 4], ['niek', 'ńku', 4], ['niec', 'ńcze', 4],
         ['ander', 'andrze', 5], ['cper', 'cprze', 4], ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['st', 'ście', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
         ['sz', 'szu', 2], ['cz', 'czu', 2], ['rz', 'rzu', 2], ['ch', 'chu', 2], ['x', 'ksie', 1],
         ['n', 'nie', 1], ['m', 'mie', 1], ['p', 'pie', 1], ['b', 'bie', 1], ['f', 'fie', 1], ['w', 'wie', 1],

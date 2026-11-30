@@ -42,8 +42,14 @@ for ($i = 1; $i <= MAX_DZIECI; $i++) {
         continue;
     }
     $dzieci++;
+    $wolacz = $czysc($_POST["c{$i}_wolacz"] ?? '', 30);
+    if (str_contains($imie, '/')) {          // zapis „Zosia/Zosiu”: imię przed ukośnikiem, wołacz po nim
+        [$imie, $poUkosniku] = array_map('trim', explode('/', $imie, 2));
+        $wolacz = $wolacz !== '' ? $wolacz : $poUkosniku;
+        if ($imie === '') { $imie = $poUkosniku; }
+    }
     $meta["c{$dzieci}_imie"] = $imie;
-    $meta["c{$dzieci}_wolacz"] = $czysc($_POST["c{$i}_wolacz"] ?? '', 30) ?: $imie;
+    $meta["c{$dzieci}_wolacz"] = $wolacz ?: $imie;
     $meta["c{$dzieci}_plec"] = (($_POST["c{$i}_plec"] ?? 'c') === 's') ? 's' : 'c';
     foreach (['o1', 'o2', 'o3'] as $o) {
         $meta["c{$dzieci}_{$o}"] = $czysc($_POST["c{$i}_{$o}"] ?? '', 140);

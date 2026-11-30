@@ -40,12 +40,22 @@ function mail_imiona(array $dzieci): string
 function mail_adresaci(array $z): string
 {
     if (!empty($z['placowka']) && $z['wariant'] === 'grupa') {
-        return 'grupa ' . implode(', ', array_map(fn($g) => '„' . $g . '”', $z['grupy']));
+        $g = array_map(fn($g) => '„' . $g . '”', $z['grupy']);
+        if (count($g) === 1) { return 'grupa ' . $g[0]; }
+        $ost = array_pop($g);
+        return 'grupy ' . implode(', ', $g) . ' i ' . $ost;
     }
     if (count($z['dzieci']) > 6) {
         return count($z['dzieci']) . ' dzieci' . (!empty($z['placowka_nazwa']) ? ' z placówki ' . $z['placowka_nazwa'] : '');
     }
     return mail_imiona($z['dzieci']);
+}
+
+/** Czy adresatów jest więcej niż jeden (dzieci albo grupy). */
+function mail_wielu(array $z): bool
+{
+    if (!empty($z['placowka']) && $z['wariant'] === 'grupa') { return count($z['grupy']) > 1; }
+    return count($z['dzieci']) > 1;
 }
 
 /** Pasek jak na kopercie lotniczej. */
@@ -178,7 +188,7 @@ function mail_tekst(string $html): string
 function mail_potwierdzenie(array $z, array $s): array
 {
     $imiona = mail_adresaci($z);
-    $wiele = count($z['dzieci']) > 1;
+    $wiele = mail_wielu($z);
     $plan = $z['plan'];
     $pierwszy = $plan[0] ?? null;
     $ostatni = $plan ? $plan[count($plan) - 1] : null;
@@ -195,7 +205,7 @@ function mail_potwierdzenie(array $z, array $s): array
     $tresc .= mail_p('Zachowaj tę wiadomość. Link działa przez cały Adwent i święta.', 'text-align:center;font-size:13px;color:' . MAIL_TUSZ2);
 
     $wiersze = [['Zamówienie', strtoupper(substr((string)$z['id'], -8))], ['Pakiet', $z['pakiet_nazwa']]];
-    $wiersze[] = [$wiele ? 'Dla dzieci' : 'Dla', $imiona];
+    $wiersze[] = [$wiele ? 'Adresaci' : 'Adresat', $imiona];
     if ($pierwszy && $ostatni && count(array_filter($plan, fn($w) => $w['dzien'] !== null)) > 0) {
         $wiersze[] = ['Listy', count($plan) . ' (' . data_listu($pierwszy['dzien']) . ' – ' . data_listu($ostatni['dzien']) . ')'];
     }
@@ -239,7 +249,7 @@ function mail_przypomnienie(array $z, int $jutro): array
     $ostatni = $nr === count($plan);
     $data = data_listu($jutro);
 
-    $tresc = mail_p('Psotek przygotował już list na jutro, <b>' . h($data) . '</b>. ' . (count($z['dzieci']) > 1 ? 'Adresaci' : 'Adresat') . ': <b>' . h($imiona) . '</b>.');
+    $tresc = mail_p('Psotek przygotował już list na jutro, <b>' . h($data) . '</b>. ' . (mail_wielu($z) ? 'Adresaci' : 'Adresat') . ': <b>' . h($imiona) . '</b>.');
     $tresc .= mail_p('To list <b>' . $nr . ' z ' . count($plan) . '</b>. Wydrukuj go wieczorem i połóż w widocznym miejscu, zanim dziecko się obudzi.');
     if ($jutro === 24) {
         $tresc .= mail_p('Jutro Wigilia! Psotek pisze wyjątkowy list. ' . ($z['magia'] ? 'Pamiętaj też o grze wigilijnej: karty z zagadkami najlepiej schować dziś wieczorem.' : ''));
@@ -253,7 +263,7 @@ function mail_przypomnienie(array $z, int $jutro): array
     $tresc .= mail_przycisk('Otwórz list na jutro', link_listy($z['id'], $jutro));
     $tresc .= mail_p('Wskazówka: obok listu możesz położyć ilustrację na osobnej kartce. Dzieci uwielbiają ją kolorować i wieszać nad łóżkiem.', 'font-size:14px;color:' . MAIL_TUSZ2 . ';text-align:center');
 
-    $temat = $imiona . ': jutro rano czeka list od Psotka ✉️';
+    $temat = $imiona . ': jutro rano ' . (mail_wielu($z) ? 'czekają listy' : 'czeka list') . ' od Psotka ✉️';
     $html = mail_szkielet('List nr ' . $nr . ' na ' . $data . ' czeka na wydruk.', 'List na jutro czeka', $tresc, mail_obrazek_dnia($wpis));
     return [$temat, $html];
 }

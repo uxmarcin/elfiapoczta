@@ -100,7 +100,7 @@ return [
     ],
     9 => [
         'tytul' => 'Wieża Listów',
-        'powitanie' => 'Cześć, {IMIE}! Piszę z Wieży Listów!',
+        'powitanie' => 'Cześć, {WOLACZ}! Piszę z Wieży Listów!',
         'akapity' => [
             'Wiesz, jak pachnie list od pingwina? Rybą! Sprawdziłem osobiście, bo cały dzień pomagałem w Wieży Listów. Listy przychodzą tu w workach z całego świata: z Japonii, z Brazylii, a nawet z Antarktydy.',
             'Moim zadaniem było sortowanie. Listy z rysunkami na jedną kupkę, listy z naklejkami na drugą, a listy nadgryzione przez reniferkę Kometkę na trzecią. Trzecia kupka była największa.',
@@ -271,7 +271,7 @@ return [
             'Kiedy doszedł do strony z imieniem {IMIE}, założył drugie okulary. Przeczytał wszystko od początku, dorysował jeszcze jedną złotą gwiazdkę i… więcej nie mogę powiedzieć. Ale uśmiechał się tak szeroko, że aż mu się broda podniosła. A ja trzymałem Księgę i jej nie upuściłem!',
             'Teraz w warsztacie trwają ostatnie porządki. Elfy pucują sanie, a ja wymiatam kokardki zza pieca.',
         ],
-        'misja' => 'zostań dziś strażnikiem Wielkiej Księgi. Narysuj złotą albo żółtą gwiazdkę dla kogoś z domu i powiedz tej osobie, za co ją dostaje.',
+        'misja' => 'zostań dziś {strażniczką|strażnikiem} Wielkiej Księgi. Narysuj złotą albo żółtą gwiazdkę dla kogoś z domu i powiedz tej osobie, za co ją dostaje.',
         'podpis' => 'Psotek, podtrzymywacz Księgi',
         'ps' => 'Jutro pakujemy sanie. Kometka już ćwiczy minę „ja nic nie zjadłam”.',
     ],
@@ -327,7 +327,7 @@ return [
     ],
     31 => [
         'tytul' => 'Sylwester w Laponii',
-        'powitanie' => 'Hej, {IMIE}! Ostatni dzień roku!',
+        'powitanie' => 'Hej, {WOLACZ}! Ostatni dzień roku!',
         'akapity' => [
             'U nas w Laponii elfy wieszają dziś na choince karteczki z życzeniami, a o północy niebo robi się kolorowe od zorzy.',
             'Reniferka Kometka trochę boi się huku fajerwerków. Dlatego razem z kotem Mruczkiem siedzimy przy niej w stajni i opowiadamy jej bajki. Najbardziej lubi tę o reniferze, który zjadł cały kalendarz i nie wiedział, który jest dzień. Jeśli Ty też nie lubisz huku, zrób jak Kometka: zatkaj uszy i przytul się do kogoś bliskiego.',
@@ -351,7 +351,7 @@ return [
     ],
     'swieta-start' => [
         'tytul' => 'Psotek po wielkiej nocy',
-        'powitanie' => 'Hej, {IMIE}! Tu Psotek, elf Świętego Mikołaja!',
+        'powitanie' => 'Hej, {WOLACZ}! Tu Psotek, elf Świętego Mikołaja!',
         'akapity' => [
             'Jestem najmłodszym elfem w warsztacie. Mam rude włosy, piegi i czapkę, która ciągle zjeżdża mi na oczy. W Wigilię pierwszy raz leciałem saniami i trzymałem mapę. Bardzo się bałem, że pomylę drogę i wylądujemy na Hawajach. Ale trafiliśmy wszędzie, gdzie trzeba. Do Ciebie też!',
             'W stajni czekała na nas reniferka Kometka. Na powitanie zjadła pół mojej mapy. Kometka uwielbia papier, więc jeśli ten list ma nadgryziony róg, to już wiesz dlaczego.',
@@ -363,7 +363,7 @@ return [
     ],
     'startowy' => [
         'tytul' => 'Zabłądziłem w Rovaniemi',
-        'powitanie' => 'Hej, {IMIE}! Wreszcie Cię znalazłem!',
+        'powitanie' => 'Hej, {WOLACZ}! Wreszcie Cię znalazłem!',
         'akapity' => [
             'Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Miałem pisać do Ciebie już od pierwszego grudnia, ale… zabłądziłem na lotnisku w Rovaniemi.',
             'Najpierw wsiadłem nie do tego samolotu i poleciałem do kraju, gdzie rosną palmy. Potem pomyliłem autobusy. A na koniec złapałem renifera, który poleciał w drugą stronę, bo czapka zjechała mu na oczy. Mnie też to się ciągle zdarza.',

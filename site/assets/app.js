@@ -31,7 +31,7 @@
     var p = plecK(k), im = imieK(k);
     k.querySelectorAll('[data-lc]').forEach(function (el) { el.textContent = el.getAttribute(p === 'c' ? 'data-lc' : 'data-ls'); });
     k.querySelectorAll('[data-ph-c]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + p); });
-    var w = k.querySelector('[data-name="wolacz"]').value.trim() || (p === 'c' ? 'Zosiu' : 'Kubo');
+    var w = k.querySelector('[data-name="wolacz"]').value.trim() || (im ? wolaczImienia(im, p) : (p === 'c' ? 'Zosiu' : 'Kubo'));
     k.querySelector('[data-witaj]').textContent = 'Tak zacznie się każdy list: „' + (p === 'c' ? 'Kochana ' : 'Kochany ') + w + '!”';
     k.querySelector('[data-duma-tytul]').textContent = 'Z czego ' + (p === 'c' ? 'jest dumna ' : 'jest dumny ') + (im || (p === 'c' ? 'Twoja córka' : 'Twój syn')) + '?';
   }
@@ -289,19 +289,25 @@
   // Wołacz imienia: ta sama heurystyka co wolacz_imienia() w inc/core.php – zmieniaj obie razem.
   // Prawdziwy wołacz (Zosiu, Kubo, Antku) przechodzi bez zmian, mianownik (Kaja, Kuba, Jan) zostaje odmieniony.
   function wolaczImienia(imie, plec) {
-    imie = (imie || '').trim();
-    if (imie.indexOf('/') >= 0) { var w = imie.split('/').slice(1).join('/').trim(); return w || imie; }
+    imie = (imie || '').replace(/\s+/g, ' ').trim();
+    if (imie.indexOf('/') >= 0) { var cz = imie.split('/'), w = cz.slice(1).join('/').trim(); return w || wolaczImienia(cz[0], plec); }
+    if (!imie) { return ''; }
+    if (imie.indexOf(' ') >= 0) { var sp = imie.indexOf(' '); return wolaczImienia(imie.slice(0, sp), plec) + imie.slice(sp); }
+    var zn = Array.from(imie); imie = zn[0].toUpperCase() + zn.slice(1).join('').toLowerCase();
     var m = imie.toLowerCase();
     var konc = function (k) { return m.slice(-k.length) === k; };
-    var zamien = function (ile, na) { return Array.from(imie).slice(0, Array.from(imie).length - ile).join('') + na; };
+    var zamien = function (ile, na) { var a = Array.from(imie); return a.slice(0, a.length - ile).join('') + na; };
     if (konc('a')) {
+      if (['antonia', 'melania', 'stefania', 'leonia', 'apolonia', 'ksenia', 'eugenia', 'wirginia'].indexOf(m) >= 0) { return zamien(1, 'o'); }
       if (['sia', 'zia', 'cia', 'nia', 'dzia'].some(konc)) { return zamien(1, 'u'); }
-      if (konc('ja')) { return zamien(1, 'u'); }
+      if (/[aeiouyąęó]ja$/.test(m)) { return zamien(1, 'u'); }
+      if (konc('ja')) { return zamien(1, 'o'); }
       if (konc('la') && Array.from(m).length <= 4) { return zamien(1, 'u'); }
       return zamien(1, 'o');
     }
     if (plec === 'c') { return imie; }
-    var reguly = [['ander', 'andrze', 5], ['cper', 'cprze', 4], ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['st', 'ście', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
+    var reguly = [['io', 'iu', 2], ['ko', 'ku', 2], ['siek', 'śku', 4], ['ziek', 'źku', 4], ['niek', 'ńku', 4], ['niec', 'ńcze', 4],
+      ['ander', 'andrze', 5], ['cper', 'cprze', 4], ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['st', 'ście', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
       ['sz', 'szu', 2], ['cz', 'czu', 2], ['rz', 'rzu', 2], ['ch', 'chu', 2], ['x', 'ksie', 1],
       ['n', 'nie', 1], ['m', 'mie', 1], ['p', 'pie', 1], ['b', 'bie', 1], ['f', 'fie', 1], ['w', 'wie', 1],
       ['r', 'rze', 1], ['s', 'sie', 1], ['z', 'zie', 1], ['d', 'dzie', 1], ['t', 'cie', 1],
@@ -327,15 +333,20 @@
     });
   }
   // Formularz: pole „Jak się zwracasz” podpowiada wołacz z imienia, dopóki rodzic go sam nie zmieni
-  if (lista) {
-    var podpowiedzWolacz = function (k) {
-      var im = k.querySelector('[data-name="imie"]'), w = k.querySelector('[data-name="wolacz"]');
-      if (!im || !w || (w.value !== '' && w.dataset.auto !== '1')) { return; }
-      var p = k.querySelector('[data-name="plec"]:checked');
-      w.value = im.value.trim() ? wolaczImienia(im.value, p ? p.value : 'c') : '';
+  function podpowiedzWolacz(k) {
+    if (!k) { return; }
+    var im = k.querySelector('[data-name="imie"]'), w = k.querySelector('[data-name="wolacz"]');
+    if (im && w && (w.value === '' || w.dataset.auto === '1')) {
+      w.value = im.value.trim() ? wolaczImienia(im.value, plecK(k)) : '';
       w.dataset.auto = '1';
-    };
-    lista.addEventListener('input', function (e) { if (e.target.matches('[data-name="imie"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); } });
+    }
+    odswiezKarte(k);
+  }
+  if (lista) {
+    lista.addEventListener('input', function (e) {
+      if (e.target.matches('[data-name="imie"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); }
+      if (e.target.matches('[data-name="wolacz"]')) { e.target.dataset.auto = '0'; }
+    });
     lista.addEventListener('change', function (e) { if (e.target.matches('[data-name="plec"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); } });
   }
   // Zwinięty list w podglądzie (telefon)
@@ -344,17 +355,6 @@
     if (!btn || !l) { return; }
     l.classList.add('zwiniety');
     btn.addEventListener('click', function () { l.classList.remove('zwiniety'); btn.hidden = true; l.focus && l.setAttribute('tabindex','-1'); });
-  })();
-  // Imię z podglądu przechodzi do formularza (pole „Jak wołasz…” pierwszego dziecka)
-  (function () {
-    var pi = document.getElementById('podglad-imie');
-    if (!pi || !lista) { return; }
-    pi.addEventListener('input', function () {
-      var k = lista.querySelector('.dziecko'); if (!k) { return; }
-      var w = k.querySelector('[data-name="wolacz"]');
-      if (w && (w.value === '' || w.dataset.auto === '1')) { w.value = pi.value.trim() ? wolaczImienia(pi.value, plecPodgladu()) : ''; w.dataset.auto = '1'; }
-    });
-    lista.addEventListener('input', function (e) { if (e.target.matches('[data-name="wolacz"]')) { e.target.dataset.auto = '0'; } }, true);
   })();
   document.querySelectorAll('[data-plec]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -365,7 +365,7 @@
       var k = pierwszeDziecko();
       if (k) {
         var r = k.querySelector('[data-name="plec"][value="' + plec + '"]');
-        if (r) { r.checked = true; ustawPodpowiedzi(k); }
+        if (r) { r.checked = true; podpowiedzWolacz(k); }
       }
     });
   });

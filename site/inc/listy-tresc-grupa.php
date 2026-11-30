@@ -6,7 +6,7 @@
 return [
     1 => [
         'tytul' => 'Psotek się przedstawia',
-        'powitanie' => 'Kochane {GRUPA}!',
+        'powitanie' => 'Kochane Dzieci z grupy {GRUPA}!',
         'akapity' => [
             'Nazywam się Psotek i jestem najmłodszym elfem w warsztacie Świętego Mikołaja. Mam rude włosy, piegi na nosie i czapkę, która ciągle zjeżdża mi na oczy. Dlatego czasem witam się z drzwiami. Głową. Bum!',
             'Dziś rano Mikołaj zawołał mnie i powiedział: „Psotku, masz ważne zadanie. Do samej Wigilii będziesz pisać listy do pewnej grupy przedszkolaków, która bardzo czeka na święta”. Do Was! Tak się ucieszyłem, że zrobiłem fikołka i wpadłem do kosza z szyszkami.',
@@ -206,7 +206,7 @@ return [
         'akapity' => [
             'Ubieraliśmy choinkę w warsztacie. Jest tak wysoka, że gwiazdę na czubek zakładała reniferka Kometka. W locie! Za pierwszym razem założyła ją sobie na rogi.',
             'Każdy powiesił ozdobę zrobioną własnymi rękami. Elfka Bombka powiesiła różową bombkę (a jakże). Kot Mruczek strącał łapą każdą bombkę, której dosięgnął, więc na dole wiszą teraz same szyszki. Moja ozdoba to papierowy elf. Jest trochę krzywy, ale mój.',
-            'Lubię ozdoby robione samemu. Patrzysz na nie i od razu pamiętasz, kto je zrobił. Mój elf wisi tuż obok gwiazdy. No dobrze, tuż obok podłogi. Ale wisi!',
+            'Lubię ozdoby robione samemu. Patrzycie na nie i od razu pamiętacie, kto je zrobił. Mój elf wisi tuż obok gwiazdy. No dobrze, tuż obok podłogi. Ale wisi!',
         ],
         'misja' => 'zróbcie razem długi łańcuch z pasków kolorowego papieru. Niech każdy dołoży kilka swoich ogniwek. Powieście łańcuch na choince w sali albo w oknie. Ciekawe, czy będzie dłuższy niż cała sala!',
         'podpis' => 'Psotek, autor krzywego elfa',
@@ -214,7 +214,7 @@ return [
     ],
     18 => [
         'tytul' => 'Trema',
-        'powitanie' => 'Kochane {GRUPA}! Muszę Wam się do czegoś przyznać.',
+        'powitanie' => 'Kochane Dzieci z grupy {GRUPA}! Muszę Wam się do czegoś przyznać.',
         'akapity' => [
             'Mikołaj wybrał mnie, żebym w Wigilię trzymał w saniach mapę trasy. To ogromny zaszczyt! Ale mam tremę. Kolana trzęsą mi się jak galaretka. A co, jeśli zamiast do Was polecimy na Hawaje?',
             'Poszedłem z tym do pani Mikołajowej. Powiedziała, że każdy czasem się boi. Nawet Mikołaj przed swoim pierwszym lotem schował się w szafie. Na pięć minut. A potem wyszedł i poleciał.',
@@ -286,7 +286,7 @@ return [
     ],
     24 => [
         'tytul' => 'Pierwsza gwiazdka',
-        'powitanie' => 'Kochane {GRUPA}!',
+        'powitanie' => 'Kochane Dzieci z grupy {GRUPA}!',
         'akapity' => [
             'Kiedy będziecie czytać ten list, do Wigilii zostanie już tylko chwilka. W wigilijny wieczór wsiadam z Mikołajem do sań i biorę mapę. Kolana już mi się nie trzęsą. No, tylko troszkę.',
             'Mikołaj otworzył Wielką Księgę na stronie Waszej grupy i złotym atramentem obwiódł wszystko, czego się o Was dowiedzieliśmy: że sobie pomagacie, że dzielicie się zabawkami i że śpiewacie tak głośno, że słychać Was w Laponii. Potem pozwolił mi dorysować gwiazdkę. Wyszła krzywa, ale świeci najmocniej na całej stronie.',
