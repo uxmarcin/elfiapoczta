@@ -37,6 +37,7 @@ $dzis = dzien_grudnia(time());
 <div class="pasek nie-drukuj">
   <a href="./" class="logo"><img src="assets/img/logo-256.png" alt="">Elfia Poczta</a>
   <?php if ($z && !$blad): ?>
+  <label class="ilu-przelacznik"><input type="checkbox" id="z-ilustracjami" checked> Drukuj z ilustracjami</label>
   <button type="button" onclick="window.print()">Drukuj wszystko</button>
   <?php endif; ?>
 </div>
@@ -61,6 +62,7 @@ $dzis = dzien_grudnia(time());
     <?php foreach ($z['plan'] as $n => $w): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
       <div class="drukuj-jeden nie-drukuj" id="dzien-<?= (int)$w['dzien'] ?>"><button type="button" data-cel="<?= h($k) ?>">Drukuj tylko ten list</button></div>
       <?= html_listu($w, $d, $k) ?>
+      <?= html_ilustracji($w, $k) ?>
       <?php if ($n === 0): ?><?= html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000) ?><?php endif; ?>
     <?php endforeach; ?>
     <?= html_certyfikatu($d) ?>
@@ -68,13 +70,21 @@ $dzis = dzien_grudnia(time());
 <?php endif; ?>
 
 <script>
+(function () {
+  var cb = document.getElementById('z-ilustracjami');
+  if (!cb) { return; }
+  try { cb.checked = localStorage.getItem('elfia-ilu') !== '0'; } catch (e) {}
+  var ustaw = function () { document.body.classList.toggle('bez-ilustracji', !cb.checked); try { localStorage.setItem('elfia-ilu', cb.checked ? '1' : '0'); } catch (e) {} };
+  cb.addEventListener('change', ustaw); ustaw();
+})();
 document.querySelectorAll('[data-cel]').forEach(function (b) {
   b.addEventListener('click', function () {
     var cel = document.getElementById(b.getAttribute('data-cel'));
     document.body.classList.add('tryb-jeden');
-    cel.classList.add('wybrany');
+    var ilu = document.getElementById(b.getAttribute('data-cel') + '-ilu');
+    cel.classList.add('wybrany'); if (ilu) { ilu.classList.add('wybrany'); }
     window.print();
-    setTimeout(function () { document.body.classList.remove('tryb-jeden'); cel.classList.remove('wybrany'); }, 500);
+    setTimeout(function () { document.body.classList.remove('tryb-jeden'); cel.classList.remove('wybrany'); if (ilu) { ilu.classList.remove('wybrany'); } }, 500);
   });
 });
 </script>

@@ -33,6 +33,20 @@ function personalizuj(string $tekst, array $d): string
     return nl2br($out, false);
 }
 
+/** Strona A4 z akwarelową ilustracją sceny z listu. */
+function html_ilustracji(array $wpis, string $klucz): string
+{
+    $nazwa = in_array($wpis['typ'], ['startowy', 'swieta-start'], true) ? $wpis['typ'] : (string)(int)$wpis['dzien'];
+    $plik = 'assets/img/ilu-' . $nazwa . '.jpg';
+    if (!is_file(__DIR__ . '/../' . $plik)) {
+        return '';
+    }
+    return '<section class="kartka ilustracja" id="' . h($klucz) . '-ilu">'
+        . '<img src="' . h($plik) . '" alt="Ilustracja do listu od Psotka" loading="lazy">'
+        . '<div class="ilu-podpis">Elfia Poczta · ' . h(data_listu((int)$wpis['dzien'])) . '</div>'
+        . '</section>';
+}
+
 function html_listu(array $wpis, array $d, string $klucz): string
 {
     $L = tresc_listow();

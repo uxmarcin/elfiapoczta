@@ -108,3 +108,14 @@ body{margin:0;background:#EDE6D8;font-family:Inter,system-ui,sans-serif;color:#3
 @media print{.kartka{padding:15mm 17mm 13mm}}
 .pismo{font-size:22.5px;line-height:1.32}
 .pismo .powitanie{font-size:32px;margin-bottom:6px}
+/* strona z ilustracją */
+.kartka.ilustracja{padding:0;justify-content:center;align-items:center;background:#FFFDF7}
+.kartka.ilustracja img{width:100%;height:100%;object-fit:cover;display:block}
+.ilu-podpis{position:absolute;left:0;right:0;bottom:7mm;text-align:center;font-family:Caveat,cursive;font-size:20px;color:#5A4E36;text-shadow:0 0 6px #FFFDF7,0 0 2px #FFFDF7}
+.ilu-przelacznik{display:inline-flex;gap:8px;align-items:center;font-weight:600;margin-right:14px;font-size:15px;cursor:pointer}
+.ilu-przelacznik input{width:18px;height:18px;accent-color:#A8261D}
+@media print{
+  .kartka.ilustracja img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.bez-ilustracji .kartka.ilustracja{display:none!important}
+}
+@media screen and (max-width:760px){.kartka.ilustracja{aspect-ratio:210/297}}
