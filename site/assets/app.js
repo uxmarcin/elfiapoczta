@@ -202,6 +202,14 @@
     document.querySelectorAll('[data-3zl]').forEach(function (el) { if (MAX < 16) { el.textContent = el.getAttribute('data-3zl'); } });
     document.querySelectorAll('[data-bonus]').forEach(function (el) { el.hidden = !(DZIS <= 6); });
   }
+  // Suma przyklejona do dołu: wypełnij szczelinę pod nią (pływający pasek Safari na iPhonie)
+  (function () {
+    var k = document.querySelector('.podsumowanie-koniec'), p = document.querySelector('.formularz .podsumowanie');
+    if (!k || !p || !('IntersectionObserver' in window)) { return; }
+    new IntersectionObserver(function (w) {
+      p.classList.toggle('przyklejone', !w[0].isIntersecting && w[0].boundingClientRect.top > 0);
+    }).observe(k);
+  })();
   // Pasek na dole ekranu znika, gdy widać formularz (tam jest własna, przyklejona suma)
   (function () {
     var f = document.getElementById('formularz');

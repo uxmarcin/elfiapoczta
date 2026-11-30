@@ -531,3 +531,9 @@ html{scroll-padding-top:80px}
 body.w-formularzu .pasek-mobile{display:none!important}
 @media (max-width:720px){.formularz .podsumowanie{margin:0 -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));gap:10px}.formularz .podsumowanie .btn{min-height:48px;font-size:16px;padding:0 18px}.formularz .suma-gora b{font-size:24px}}
 @media (max-width:720px){.formularz .podsumowanie{flex-wrap:nowrap;align-items:center}.formularz .suma{min-width:0;flex:1}.formularz #suma-opis{font-size:12px}.formularz .podsumowanie .btn{flex:none}}
+.podsumowanie-koniec{height:1px;margin-top:-28px}
+.formularz .podsumowanie.przyklejone::after,.pasek-mobile::after{content:"";position:absolute;left:0;right:0;top:100%;height:240px;background:inherit;pointer-events:none}
+.formularz .podsumowanie.przyklejone::after{background:#FFFBF3}
+.pasek-mobile::after{background:#fff}
+.formularz .suma-gora b{white-space:nowrap}
+@media (max-width:720px){.formularz .suma-gora{white-space:nowrap}.formularz .suma-gora b{font-size:22px}.formularz .podsumowanie .btn{padding:0 16px;font-size:15px}}
