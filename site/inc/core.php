@@ -331,7 +331,7 @@ function szablon_maila(string $tytul, string $tresc, string $przycisk, string $u
  */
 function meta_zakup(array $s, array $z): void
 {
-    $piksel = (string)cfg('meta_pixel_id', '');
+    $piksel = (string)cfg('meta_pixel_id', '') ?: '1725629728904587';
     $token = (string)cfg('meta_capi_token', '');
     $m = $s['metadata'] ?? [];
     if ($piksel === '' || $token === '' || !isset($m['meta'])) {
