@@ -23,8 +23,8 @@
   var szablon = document.getElementById('szablon-dziecka');
   var dodaj = document.getElementById('dodaj');
   var podpowiedzi = {
-    c: ['byłaś bardzo dzielna u dentysty', 'pomagasz młodszemu bratu', 'nauczyłaś się jeździć na rowerze'],
-    s: ['byłeś bardzo dzielny u dentysty', 'pomagasz młodszej siostrze', 'nauczyłeś się jeździć na rowerze']
+    c: ['nauczyłaś się jeździć na rowerze', 'pomagasz młodszemu bratu', 'byłaś bardzo dzielna u dentysty'],
+    s: ['nauczyłeś się jeździć na rowerze', 'pomagasz młodszej siostrze', 'byłeś bardzo dzielny u dentysty']
   };
 
   function przenumeruj() {
@@ -128,7 +128,7 @@
     document.getElementById('suma-opis').textContent = cz.length ? ' · ' + cz.join(', ') : '';
     var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');
     if (ps) { ps.textContent = zl(suma); }
-    if (po) { po.textContent = cz.length ? cz.join(' + ') : 'Twoje zamówienie'; }
+    if (po) { po.textContent = (n > 0 ? n + ' ' + slowo(n) : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie')) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
   }
 
   if (suwak) {
@@ -148,6 +148,28 @@
       suwak = null;
     }
   }
+  (function () {
+    var dzis = document.getElementById('ups-dzis'), war = document.getElementById('ups-wariant'), btn = document.getElementById('ups-btn');
+    if (!dzis) { return; }
+    var MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+    var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Warsaw' }));
+    var data = d.getDate() + ' ' + MIES[d.getMonth()];
+    var tekst = '', wariant = '';
+    if (DZIS === 0) {
+      tekst = 'Dziś jest ' + data + '. Zdążysz na cały Adwent: Psotek napisze 24 listy, pierwszy 1 grudnia, ostatni w Wigilię.';
+    } else if (DZIS <= 24) {
+      tekst = 'Dziś jest ' + data + '. Psotek zdąży napisać jeszcze ' + MAX + ' ' + slowo(MAX) + ', ostatni w Wigilię.';
+      if (DZIS <= 17) { wariant = 'Do Wigilii zostało jeszcze sporo poranków. Psotek zdąży się przedstawić, narozrabiać w warsztacie i wysłać certyfikat na Wigilię.'; }
+      else if (DZIS <= 23) { wariant = 'Kilka listów, a na koniec certyfikat z Listy Grzecznych Dzieci. Psotek wpada w ostatniej chwili, z czapką na oczach i śniegiem w butach.'; }
+      else { wariant = 'Jeszcze zdążysz. Jeden list, kilka minut przy drukarce i parapet, zanim dzieci zaczną wypatrywać pierwszej gwiazdki.'; btn.textContent = 'Zamawiam list na Wigilię'; }
+    } else if (DZIS <= 36) {
+      tekst = 'Dziś jest ' + data + '. Psotek pisze dalej, aż do Trzech Króli.';
+      wariant = 'Po Wigilii listy świąteczne kupisz osobno za 15 zł, do 5 stycznia. Psotek odezwie się jeszcze w Sylwestra i na Trzech Króli.';
+      btn.textContent = 'Zamawiam listy świąteczne';
+    }
+    if (tekst) { dzis.textContent = tekst; dzis.hidden = false; }
+    if (wariant) { war.textContent = wariant; war.hidden = false; }
+  })();
   if (suwak) {
     suwak.addEventListener('input', przelicz);
     document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(1, +suwak.value - 1); przelicz(); });
@@ -268,7 +290,7 @@
     var dni = [
       ['Dzień dobry, tu Psotek', 'Najmłodszy elf poprawia czapkę, przedstawia się i obiecuje pisać codziennie aż do Wigilii.'],
       ['Wycieczka po warsztacie', 'Hala Zabawek, Fabryka Pierników i Wieża Listów. A Psotek śpi w szufladzie z kokardkami.'],
-      ['Kometka ma katar', 'Reniferka kicha tak głośno, że z półek spadają bombki. Trzeba się kimś zaopiekować.'],
+      ['Kometka ma katar', 'Reniferka kicha tak głośno, że z półek spadają bombki. Ktoś musi się nią zaopiekować.'],
       ['Fabryka Pierników', 'Psotek miał tylko układać pierniki na blasze. Zjadł siedem. Może osiem.'],
       ['Buty na błysk', 'Jutro Mikołajki, więc buty przy drzwiach mają lśnić jak sopelki.'],
       ['Mikołajki', 'Mikołaj wraca nad ranem, a Psotek zostaje sam z Bombką i jednym bardzo złym guzikiem.'],
@@ -278,13 +300,13 @@
       ['Elfi szyfr', 'Tajna wiadomość z samych liczb. Odczyta ją tylko prawdziwy Pomocnik Mikołaja.'],
       ['Wielka Księga', 'Przy imieniu Twojego dziecka błyszczy nowa złota gwiazdka.'],
       ['Zawody bałwanów', 'Bombka maluje bałwana na różowo, a Kometka zjada wszystkie marchewki.'],
-      ['Dzwoneczek zaginął', 'Ze sań zniknął Złoty Dzwoneczek, a bez niego nie wzniosą się nawet na centymetr.'],
+      ['Dzwoneczek zaginął', 'Ze sań zniknął Złoty Dzwoneczek, a bez niego sanie nie wzniosą się nawet na centymetr.'],
       ['Lista podejrzanych', 'Kometka, Bombka, a może kot Mruczek? Psotek notuje i prosi o pomoc w śledztwie.'],
       ['Zagadka dla detektywa', 'Na miejscu zdarzenia leży karteczka z wierszykiem. Trzeba ją rozgryźć.'],
       ['Znalazł się', 'Dzwoneczek spał w kłębku włóczki Mruczka, a Mruczek udaje, że pierwsze słyszy.'],
-      ['Choinka w warsztacie', 'Każdy elf wiesza ozdobę zrobioną własnymi rękami. Psotka jest trochę krzywa.'],
+      ['Choinka w warsztacie', 'Każdy elf wiesza ozdobę zrobioną własnymi rękami. Ta od Psotka jest trochę krzywa.'],
       ['Trema Psotka', 'Psotek będzie trzymał mapę w saniach i trzęsą mu się kolana.'],
-      ['Kolędy przy kominku', 'Mikołaj gra na akordeonie, a Kometka buczy basem, trochę fałszuje, za to z serca.'],
+      ['Kolędy przy kominku', 'Mikołaj gra na akordeonie, a Kometka buczy basem, trochę fałszuje, ale za to z serca.'],
       ['Pakowanie prezentów', 'Kilometry wstążki, a na półce „Polska” mignęło jedno znajome imię.'],
       ['Najkrótszy dzień', 'Nad Laponią tańczy zorza, a elfy zapalają w oknach wszystkie lampiony.'],
       ['Ostatnie sprawdzanie', 'Mikołaj liczy gwiazdki w Wielkiej Księdze i uśmiecha się w brodę.'],

@@ -412,3 +412,24 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 html{scroll-padding-top:80px}
 .belka .btn-maly{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 3px 0 #B8862E}@media (max-width:900px){.belka .btn-maly{min-height:38px;padding:0 14px;font-size:14px}}
 .pasek-mobile #pasek-opis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+
+/* ===== nowe copy: drobne elementy ===== */
+.btn-ghost-jasny{border:2px solid rgba(255,255,255,.7);color:#fff;background:rgba(14,32,70,.25);backdrop-filter:blur(4px)}
+.btn-ghost-jasny:hover{background:#fff;color:var(--tusz)}
+.hero .cta-row{flex-wrap:wrap}
+.hero .cta-row span{flex-basis:100%}
+.podglad-podp{display:block;margin-top:10px;color:rgba(255,255,255,.8);font-size:14px}
+.podglad-strzalka{display:none}
+@media (max-width:900px){.podglad-strzalka{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:#FFE7A8;font-weight:800;text-decoration:none;font-size:15px}.podglad-strzalka span{animation:skok 1.4s ease-in-out infinite}}
+@keyframes skok{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.pod-listem{margin:22px 0 14px;color:var(--tusz-2);font-size:16px;line-height:1.6;max-width:560px}
+.pod-listem-btn{align-self:flex-start}
+.cena small{display:block;font-family:Nunito,sans-serif;font-size:14px;font-weight:700;color:var(--ziel);margin-top:4px;letter-spacing:0}
+.ups .kicker{display:inline-block;margin-bottom:6px}
+.ups-dzis{font-weight:800;color:var(--ziel);font-size:18px;margin:8px 0 4px}
+.ups-wariant{color:var(--tusz-2);margin:0 0 18px}
+.ups .btn{margin-top:6px}
+.czat-podp{display:block;margin:-4px 0 4px;color:var(--tusz-2)}
+@media (max-width:900px){.tylko-duze{display:none}}
+.hero-tekst h1{font-size:clamp(38px,5.2vw,76px)}
+.hero-tekst .lead,.hero .cta-row span{text-shadow:0 2px 14px rgba(5,18,45,.85),0 1px 3px rgba(5,18,45,.9)}
