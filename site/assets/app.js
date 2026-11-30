@@ -213,6 +213,24 @@
       if (e.target.getAttribute('data-name') === 'wolacz') { recznie = true; }
     });
   }
+  // Zwinięty list w podglądzie (telefon)
+  (function () {
+    var btn = document.getElementById('list-rozwin'), l = document.querySelector('.hero-list .list');
+    if (!btn || !l) { return; }
+    l.classList.add('zwiniety');
+    btn.addEventListener('click', function () { l.classList.remove('zwiniety'); btn.hidden = true; });
+  })();
+  // Imię z podglądu przechodzi do formularza (pole „Jak wołasz…” pierwszego dziecka)
+  (function () {
+    var pi = document.getElementById('podglad-imie');
+    if (!pi || !lista) { return; }
+    pi.addEventListener('input', function () {
+      var k = lista.querySelector('.dziecko'); if (!k) { return; }
+      var w = k.querySelector('[data-name="wolacz"]');
+      if (w && (w.value === '' || w.dataset.auto === '1')) { w.value = pi.value.trim(); w.dataset.auto = '1'; }
+    });
+    lista.addEventListener('input', function (e) { if (e.target.matches('[data-name="wolacz"]')) { e.target.dataset.auto = '0'; } }, true);
+  })();
   document.querySelectorAll('[data-plec]').forEach(function (b) {
     b.addEventListener('click', function () {
       var plec = b.getAttribute('data-plec');
