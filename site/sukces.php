@@ -54,7 +54,7 @@ p b{color:#3B2A1E}
     <p>Nie widzimy tego zamówienia. Jeśli zapłaciłeś, sprawdź skrzynkę mailową albo napisz do nas.</p>
   <?php endif; ?>
 </main>
-<script src="assets/zgoda.js?v=38"></script>
+<script src="assets/zgoda.js?v=43"></script>
 <?php if ($z && $z['oplacone']): ?>
 <script>
 window.elfTrack && window.elfTrack('Purchase', { value: <?= json_encode(round(((int)($sesja['amount_total'] ?? 0)) / 100, 2)) ?>, currency: 'PLN', content_name: <?= json_encode($z['pakiet_nazwa']) ?>, num_items: <?= count($z['dzieci']) ?> }, <?= json_encode($z['id']) ?>);
