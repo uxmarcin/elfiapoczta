@@ -92,7 +92,7 @@ $dzis = dzien_grudnia(time());
     <div class="nav-rzad" data-dla="<?= $i ?>"<?= $i > 0 ? ' hidden' : '' ?>>
       <?php if ($g['adwent']): ?><div class="nav-grupa"><span class="nav-etykieta">Listy adwentowe</span><?php foreach ($g['adwent'] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?><a href="#<?= h($k) ?>-bar" class="<?= $w['dzien'] === $jutro ? 'jutro' : ($w['dzien'] <= $dzis && $dzis > 0 ? 'minal' : '') ?>"><?= h($krotko((int)$w['dzien'])) ?><?= $w['dzien'] === $jutro ? ' · jutro' : '' ?></a><?php endforeach; ?></div><?php endif; ?>
       <?php if ($g['swieta']): ?><div class="nav-grupa swieta"><span class="nav-etykieta">Listy świąteczne</span><?php foreach ($g['swieta'] as [$n, $w]): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?><a href="#<?= h($k) ?>-bar" class="<?= $w['dzien'] === $jutro ? 'jutro' : '' ?>"><?= h($krotko((int)$w['dzien'])) ?></a><?php endforeach; ?></div><?php endif; ?>
-      <div class="nav-grupa dodatki"><span class="nav-etykieta">Dodatki do druku</span><a href="#c<?= $i ?>-legitymacja-bar"><?= $grupowe ? 'Dyplom grupy' : 'Legitymacja' ?></a><a href="#c<?= $i ?>-certyfikat-bar"><?= $grupowe ? 'Certyfikaty' : 'Certyfikat' ?></a><?php if ($z['magia']): ?><a href="#c<?= $i ?>-gra-bar" class="gra">Gra wigilijna</a><?php endif; ?></div>
+      <div class="nav-grupa dodatki"><span class="nav-etykieta">Dodatki do druku</span><a href="#c<?= $i ?>-legitymacja-bar"><?= $grupowe ? 'Dyplom grupy' : 'Zestaw i mapa' ?></a><a href="#c<?= $i ?>-certyfikat-bar"><?= $grupowe ? 'Certyfikaty' : 'Certyfikat' ?></a><?php if ($z['magia']): ?><a href="#c<?= $i ?>-gra-bar" class="gra">Gra wigilijna</a><?php endif; ?></div>
     </div>
     <?php endforeach; ?>
   </nav>
@@ -115,8 +115,8 @@ $dzis = dzien_grudnia(time());
     <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Imienne certyfikaty</b> · <?= count($d['dzieci']) ?: 'brak listy dzieci, wydrukuj dyplom grupy' ?><?= count($d['dzieci']) ? ' ' . (count($d['dzieci']) === 1 ? 'certyfikat' : 'certyfikatów') . ', po jednym dla każdego dziecka' : '' ?></span><?php if ($d['dzieci']): ?><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj wszystkie</button><?php endif; ?></div>
     <?php if ($d['dzieci']): ?><div id="c<?= $i ?>-certyfikat" class="gra-paczka"><?php foreach ($d['dzieci'] as $dz): ?><?= html_certyfikatu($dz, $gdzie) ?><?php endforeach; ?></div><?php endif; ?>
     <?php else: ?>
-    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-legitymacja-bar"><span class="lb-data"><b>Legitymacja Pomocnika Mikołaja</b> · do wycięcia, najlepiej razem z pierwszym listem</span><button type="button" data-cel="c<?= $i ?>-legitymacja">Drukuj</button></div>
-    <?= $zId(html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000), 'c' . $i . '-legitymacja') ?>
+    <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-legitymacja-bar"><span class="lb-data"><b>Zestaw Pomocnika i mapa warsztatu</b> · legitymacja, order i gwiazda na choinkę do wycięcia (2 strony)</span><button type="button" data-cel="c<?= $i ?>-legitymacja">Drukuj</button></div>
+    <div id="c<?= $i ?>-legitymacja" class="gra-paczka"><?= html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000) ?></div>
     <div class="list-bar nie-drukuj dodatek" id="c<?= $i ?>-certyfikat-bar"><span class="lb-data"><b>Certyfikat Grzecznego Dziecka</b> · na ostatni dzień listów</span><button type="button" data-cel="c<?= $i ?>-certyfikat">Drukuj</button></div>
     <?= $zId(html_certyfikatu($d, $gdzie), 'c' . $i . '-certyfikat') ?>
     <?php endif; ?>

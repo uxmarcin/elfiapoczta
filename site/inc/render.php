@@ -90,23 +90,27 @@ function ucfirst_pl(string $s): string
 function html_legitymacji(array $d, int $nr): string
 {
     $numer = ROK . '-' . str_pad((string)$nr, 4, '0', STR_PAD_LEFT);
-    return '<section class="kartka dodatki">'
-        . '<h2 class="tytul-dodatku">Legitymacja Pomocnika Mikołaja <small>wytnij wzdłuż przerywanej linii, możesz zalaminować albo nakleić na tekturkę</small></h2>'
-        . '<div class="legit-ciecie"><span class="nozyczki">✂</span>'
-        . '<div class="legit2">'
-        . '<div class="l2-tlo"></div>'
-        . '<div class="l2-gora"><img src="assets/img/logo-256.png" alt=""><div><b>Warsztat Świętego Mikołaja</b><span>Laponia · Biegun Północny</span></div><div class="l2-chip"></div></div>'
-        . '<div class="l2-srodek">'
-        . '<div class="l2-foto"><div class="tasma"></div><span>Tu wklej swoje zdjęcie albo narysuj autoportret</span></div>'
-        . '<div class="l2-dane">'
-        . '<div class="l2-tytul">Legitymacja<br>Pomocnika Mikołaja</div>'
-        . '<div class="l2-pole"><span>Imię</span><b class="reka">' . h($d['imie']) . '</b></div>'
-        . '<div class="l2-rzad"><div class="l2-pole"><span>Stopień</span><b>Pomocnik Pierwszej Gwiazdki</b></div></div>'
-        . '<div class="l2-rzad"><div class="l2-pole"><span>Ważna do</span><b>24.12.' . ROK . '</b></div><div class="l2-pole"><span>Numer</span><b>' . $numer . '</b></div></div>'
+    $imie = h($d['imie']);
+    $zestaw = '<div class="zp-naglowek">' . wstega('Zestaw Pomocnika', 'maly') . '<p>Wytnij wzdłuż przerywanych linii. Najtrwalej będzie, gdy przed wycięciem nakleisz kartkę na tekturkę, np. z pudełka po płatkach.</p></div>'
+        // 1. Legitymacja składana (rozmiar karty płatniczej)
+        . '<div class="zp-rzad"><div class="zp-opis"><b>1. Legitymacja</b>Wytnij cały pasek, zegnij na pół po linii środkowej i sklej. Mieści się w kieszeni jak prawdziwa karta.</div>'
+        . '<div class="zp-ciecie zp-legit"><span class="nozyczki">✂</span>'
+        . '<div class="lk lk-przod"><div class="l2-tlo"></div><div class="lk-gora"><img src="assets/img/logo-256.png" alt=""><b>Warsztat Świętego Mikołaja</b><div class="l2-chip"></div></div>'
+        . '<div class="lk-srodek"><div class="lk-foto"><span>zdjęcie<br>albo<br>autoportret</span></div><div class="lk-dane"><span>Legitymacja Pomocnika</span><b class="reka">' . $imie . '</b><i>Pomocnik Pierwszej Gwiazdki</i></div></div>'
+        . '<div class="lk-dol"><span>Nr ' . $numer . '</span><div class="l2-holo">★</div></div></div>'
+        . '<div class="lk-zgiecie"><span>zegnij tutaj</span></div>'
+        . '<div class="lk lk-tyl"><div class="lk-tyl-tytul">Przywileje Pomocnika</div><ol><li>Wstęp do warsztatu Mikołaja</li><li>Pierwszy kawałek piernika</li><li>Głaskanie reniferów bez kolejki</li></ol>'
+        . '<div class="lk-tyl-dol"><span>Ważna do 24.12.' . ROK . '</span><span class="reka">Psotek</span></div></div>'
         . '</div></div>'
-        . '<div class="l2-dol"><span class="reka">Psotek</span><span class="l2-kod">' . str_repeat('❄ ', 7) . '</span><div class="l2-holo">★</div></div>'
-        . '</div></div>'
-        . '<h2 class="tytul-dodatku">Mapa warsztatu Mikołaja <small>tu dzieją się przygody z listów</small></h2>' . mapa_ilustrowana() . '</section>';
+        // 2. Order
+        . '<div class="zp-rzad dwa"><div class="zp-el"><div class="zp-opis"><b>2. Order Pomocnika</b>Przypnij do swetra taśmą albo agrafką.</div>'
+        . '<div class="zp-ciecie okragle"><span class="nozyczki">✂</span><div class="order"><div class="order-wst">' . $imie . '</div><img src="assets/img/av-psotek.png" alt=""><div class="order-napis">Order Pomocnika<br>Mikołaja ' . ROK . '</div></div></div></div>'
+        // 3. Zawieszka gwiazda
+        . '<div class="zp-el"><div class="zp-opis"><b>3. Gwiazda na choinkę</b>Zrób dziurkę w kółeczku i przewlecz wstążkę.</div>'
+        . '<div class="zp-gwiazda-wrap"><svg class="zp-gwiazda" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,6 126,72 196,74 140,118 160,190 100,148 40,190 60,118 4,74 74,72" fill="#F3D37A" stroke="#6B5A3A" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="100,26 120,80 176,82 132,116 148,172 100,140 52,172 68,116 24,82 80,80" fill="#E2B04A"/><circle cx="100" cy="40" r="6" fill="#fff" stroke="#6B5A3A" stroke-width="1.2"/></svg>'
+        . '<div class="zp-gwiazda-imie reka">' . $imie . '</div><div class="zp-gwiazda-rok">' . ROK . '</div></div></div></div>';
+    return strona_swiateczna('zestaw', $zestaw)
+        . strona_swiateczna('mapa-strona', '<div class="zp-naglowek">' . wstega('Mapa warsztatu', 'maly') . '<p>Tu dzieją się przygody z listów Psotka. Powieś mapę nad łóżkiem i zaznaczaj miejsca, o których już było w listach.</p></div>' . mapa_ilustrowana());
 }
 
 /** Ilustrowana mapa warsztatu: medaliony z ilustracjami połączone ścieżką. */
@@ -161,6 +165,25 @@ function svg_ostrokrzew(string $klasa): string
         . '<circle cx="51" cy="53" r="2.4" fill="#fff" opacity=".7"/><circle cx="65.5" cy="47.5" r="2" fill="#fff" opacity=".7"/></svg>';
 }
 
+/** Świąteczna strona A4: ramka, ostrokrzew w rogach, śnieżynki. */
+function strona_swiateczna(string $klasa, string $tresc): string
+{
+    return '<section class="kartka swiat ' . $klasa . '"><div class="cs-sniezynki" aria-hidden="true"></div><div class="cs-ramka"></div>'
+        . svg_ostrokrzew('lg') . svg_ostrokrzew('pg') . svg_ostrokrzew('ld') . svg_ostrokrzew('pd') . $tresc . '</section>';
+}
+
+/** Czerwona wstęga z tytułem. */
+function wstega(string $t, string $klasa = ''): string
+{
+    return '<div class="cs-wstega ' . $klasa . '"><span>' . h($t) . '</span></div>';
+}
+
+/** Lupa (SVG). */
+function svg_lupa(): string
+{
+    return '<svg class="lupa" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#FFF8E1" stroke="#B5842A" stroke-width="4"/><circle cx="16" cy="16" r="4" fill="#fff" opacity=".9"/><path d="M30 30 L43 43" stroke="#7A4E1C" stroke-width="7" stroke-linecap="round"/></svg>';
+}
+
 /** Świąteczny certyfikat / dyplom A4 z ilustracją, wstęgą i ostrokrzewem. */
 function html_cert_swiateczny(string $tytul, string $pod, string $wstep, string $imie, string $tekstHtml, string $obraz, string $rolaPsotka = 'Świadek: elf Psotek', string $pieczatka = 'Zatwierdzono'): string
 {
@@ -202,57 +225,63 @@ function html_gry(array $d): string
     $ilu = fn(string $plik) => is_file(__DIR__ . '/../assets/img/' . $plik) ? '<img class="gra-ilu" src="assets/img/' . $plik . '" alt="">' : '';
 
     // 1. List z zadaniem
-    $html = '<section class="kartka list gra-strona"><div class="ramka"></div><div class="ramka2"></div>'
-        . '<header><div class="marka-rzad"><img src="assets/img/logo-256.png" alt=""><div><div class="nad">Warsztat Świętego Mikołaja · Laponia</div><div class="marka">Wigilijne śledztwo</div><div class="data">24 grudnia</div></div></div></header><hr>'
-        . '<div class="pismo"><div class="powitanie">' . $p('{Droga Detektywko|Drogi Detektywie} {WOLACZ}!') . '</div>'
-        . '<p>' . $p('Mam pilną sprawę. W nocy reniferka Kometka machnęła ogonem i z sań wypadło sześć złotych karteczek. Na każdej jest jedna litera tajnego hasła. Bez tego hasła Mikołaj nie otworzy dziś wieczorem drzwi do worka z prezentami!') . '</p>'
-        . '<p>' . $p('Karteczki spadły prosto do Twojego domu. Każda ma zagadkę, która prowadzi do następnej. Zbierz wszystkie litery, wpisz je na Karcie Detektywa i odczytaj hasło. Możesz poprosić o pomoc całą rodzinę. Detektywi zawsze pracują w drużynie.') . '</p>'
-        . '<p>' . $p('Pierwsza zagadka jest tutaj, na dole. Powodzenia, {Pomocniczko|Pomocniku} Mikołaja!') . '</p></div>'
-        . '<div class="misja gra-start"><strong>Zagadka nr 1:</strong> ' . h($karty[0][1]) . '</div>'
-        . '<div class="podpis-rzad"><div class="podpis">Liczę na Ciebie,<br>Psotek</div><img class="podpis-elf" src="assets/img/psotek-podpis.png" alt=""></div>'
-        . '</section>';
+    $html = strona_swiateczna('gra-list',
+        '<div class="cs-obraz gra-obraz"><img src="assets/img/detektyw.jpg" alt=""></div>' . wstega('Wigilijne śledztwo')
+        . '<div class="gra-pismo"><div class="powitanie">' . $p('{Droga Detektywko|Drogi Detektywie} {WOLACZ}!') . '</div>'
+        . '<p>' . $p('Mam pilną sprawę. W nocy reniferka Kometka machnęła ogonem i z sań wypadło sześć złotych karteczek. Na każdej jest jedna litera tajnego hasła. Bez tego hasła Mikołaj nie otworzy dziś wieczorem worka z prezentami!') . '</p>'
+        . '<p>' . $p('Karteczki spadły prosto do Twojego domu. Każda ma zagadkę, która prowadzi do następnej. Zbierz wszystkie litery i wpisz je na Karcie Detektywa. Możesz poprosić o pomoc całą rodzinę.') . '</p></div>'
+        . '<div class="gra-zagadka1">' . svg_lupa() . '<div><b>Zagadka nr 1</b><span>' . h($karty[0][1]) . '</span></div></div>'
+        . '<div class="gra-podpis"><div class="reka">Liczę na Ciebie,<br>Psotek</div><img src="assets/img/av-psotek.png" alt=""></div>');
 
     // 2. Instrukcja dla dorosłego
-    $html .= '<section class="kartka gra-instrukcja"><div class="ramka"></div><div class="ramka2"></div>'
-        . '<h2 class="gra-h">Dla dorosłego: jak przygotować grę</h2>'
-        . '<p class="gra-lead">Zajmie Ci to 5 minut, a dzieciom da pół godziny wigilijnej zabawy, np. w oczekiwaniu na pierwszą gwiazdkę.</p>'
-        . '<ol class="gra-lista"><li>Wydrukuj wszystkie strony. Wytnij 6 kart z zagadkami (strony 3 i 4).</li>'
-        . '<li>Daj dziecku list od Psotka (strona 1). Zagadka nr 1 prowadzi do pierwszej kryjówki.</li>'
-        . '<li>Schowaj karty według tabeli poniżej. W każdej kryjówce leży karta z literą i zagadką do następnego miejsca.</li>'
-        . '<li>Dziecko wpisuje litery na Karcie Detektywa (strona 5). Hasło to <b>PSOTEK</b>.</li>'
-        . '<li>Na koniec wręcz Dyplom Detektywa (strona 6). Możesz położyć go na parapecie, tam gdzie listy.</li></ol>'
-        . '<table class="gra-tabela"><tr><th>Karta</th><th>Gdzie ją schować</th></tr>';
+    $trasa = '';
     foreach ($karty as $i => $k) {
-        $html .= '<tr><td>' . ($i + 1) . ' (litera ' . $k[0] . ')</td><td>' . h($k[2]) . '</td></tr>';
+        $trasa .= '<div class="gra-moneta-mala">' . $k[0] . '</div>' . ($i < 5 ? '<i></i>' : '');
     }
-    $html .= '</table><p class="gra-mini">Karta 1 trafia do kryjówki, do której prowadzi zagadka z listu. Każda kolejna karta leży tam, dokąd prowadzi zagadka z poprzedniej. Nie macie któregoś miejsca? Wybierzcie inne i podpowiedzcie dziecku. Każda karta ma też zadanie dla całej rodziny.</p>'
-        . '</section>';
+    $wiersze = '';
+    foreach ($karty as $i => $k) {
+        $wiersze .= '<tr><td><span class="gra-moneta-mala">' . $k[0] . '</span></td><td><b>Karteczka ' . ($i + 1) . '</b></td><td>' . h($k[2]) . '</td></tr>';
+    }
+    $html .= strona_swiateczna('gra-instr',
+        '<div class="gra-instr-gora">' . wstega('Dla dorosłego', 'maly') . '<p class="gra-lead">5 minut przygotowań, pół godziny wigilijnej zabawy, np. w oczekiwaniu na pierwszą gwiazdkę.</p></div>'
+        . '<div class="gra-trasa">' . $trasa . '</div><p class="gra-trasa-pod">Trasa śledztwa: z liter wychodzi hasło <b>PSOTEK</b></p>'
+        . '<ol class="gra-kroki"><li><b>Wydrukuj i wytnij</b> 6 złotych karteczek (strony 3 i 4).</li>'
+        . '<li><b>Schowaj karteczki</b> według tabeli, gdy dziecko nie patrzy.</li>'
+        . '<li><b>Daj dziecku list</b> od Psotka. Zagadka nr 1 prowadzi do pierwszej kryjówki.</li>'
+        . '<li><b>Każda karteczka</b> ma literę, zadanie dla rodziny i zagadkę do następnego miejsca.</li>'
+        . '<li><b>Na koniec</b> dziecko odczytuje hasło na Karcie Detektywa, a Ty wręczasz dyplom.</li></ol>'
+        . '<table class="gra-tabela2"><tr><th></th><th>Karteczka</th><th>Gdzie ją schować</th></tr>' . $wiersze . '</table>'
+        . '<p class="gra-mini">Nie macie któregoś miejsca? Wybierz inne i podpowiedz dziecku po swojemu. Psotek się nie obrazi.</p>');
 
-    // 3–4. Karty z zagadkami (po 3 na stronę)
+    // 3–4. Złote karteczki
     foreach (array_chunk($karty, 3, true) as $strona) {
-        $html .= '<section class="kartka gra-karty">';
+        $html .= '<section class="kartka gra-karty2">';
         foreach ($strona as $i => $k) {
             $nast = $karty[$i + 1][1] ?? null;
-            $html .= '<div class="gra-karta"><div class="gra-litera">' . $k[0] . '</div><div class="gra-tresc">'
-                . '<div class="gra-nr">Złota karteczka ' . ($i + 1) . ' z 6</div>'
-                . '<div class="gra-zad"><b>Zadanie dla rodziny:</b> ' . h($k[3]) . '</div>'
-                . ($nast ? '<div class="gra-zagadka"><b>Następna zagadka:</b> ' . h($nast) . '</div>' : '<div class="gra-zagadka"><b>To ostatnia karteczka!</b> Wpisz literę na Karcie Detektywa i odczytaj hasło.</div>')
-                . '</div></div>';
+            $html .= '<div class="zk-ciecie"><span class="nozyczki">✂</span><div class="zk">'
+                . '<div class="zk-moneta"><span>' . $k[0] . '</span></div>'
+                . '<div class="zk-tresc"><div class="zk-nr">★ Złota karteczka ' . ($i + 1) . ' z 6 ★</div>'
+                . '<div class="zk-zad"><b>Zadanie dla rodziny</b>' . h($k[3]) . '</div>'
+                . ($nast ? '<div class="zk-zag">' . svg_lupa() . '<div><b>Następna zagadka</b><span>' . h($nast) . '</span></div></div>'
+                         : '<div class="zk-zag ost">' . svg_lupa() . '<div><b>To ostatnia karteczka!</b><span>Wpisz literę na Karcie Detektywa i odczytaj hasło.</span></div></div>')
+                . '</div></div></div>';
         }
-        $html .= '<div class="gra-ciecie">✂ Wytnij karteczki wzdłuż przerywanych linii</div></section>';
+        $html .= '</section>';
     }
 
     // 5. Karta detektywa
-    $html .= '<section class="kartka gra-detektyw"><div class="ramka"></div><div class="ramka2"></div>'
-        . $ilu('detektyw.webp') . '<h2 class="gra-h">Karta Detektywa</h2>'
-        . '<p class="gra-lead">' . $p('{Detektywka|Detektyw}: **{IMIE}**. Wpisz literę z każdej złotej karteczki do okienka z jej numerem.') . '</p>'
-        . '<div class="gra-okienka">';
+    $okienka = '';
     for ($i = 1; $i <= 6; $i++) {
-        $html .= '<div><span></span><i>' . $i . '</i></div>';
+        $okienka .= '<div class="kd-ok"><span></span><i>' . $i . '</i></div>';
     }
-    $html .= '</div><p class="gra-lead">Hasło brzmi: ________________</p>'
+    $html .= strona_swiateczna('gra-karta-det',
+        '<div class="kd-gora"><img src="assets/img/mapa/latanie.jpg" alt="" class="kd-foto">' . wstega('Karta Detektywa', 'maly')
+        . '<p class="gra-lead">' . $p('{Detektywka|Detektyw}: **{IMIE}**') . '</p></div>'
+        . '<p class="kd-inst">Wpisz literę z każdej złotej karteczki do okienka z jej numerem.</p>'
+        . '<div class="kd-okienka">' . $okienka . '</div>'
+        . '<div class="kd-haslo"><span>Tajne hasło:</span><i></i></div>'
         . '<p class="gra-mini">Odczytaj je głośno. Jeśli wyszło imię pewnego elfa, sprawa jest rozwiązana!</p>'
-        . '<div class="gra-pole"><b>Narysuj, jak wyglądała Twoja najtrudniejsza kryjówka:</b></div></section>';
+        . '<div class="kd-rys"><b>Narysuj swoją najtrudniejszą kryjówkę</b></div>');
 
     // 6. Dyplom
     $html .= html_cert_swiateczny('Dyplom', $p('{Detektywka|Detektyw} Wigilijnego Śledztwa · ' . ROK), 'Niniejszym potwierdzam, że', $d['imie'],
