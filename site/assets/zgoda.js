@@ -93,7 +93,7 @@
     b.className = 'zgoda-baner';
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', 'Pliki cookie');
-    b.innerHTML = '<p><b>Ciasteczka, ale nie te z Fabryki Pierników.</b> Używamy plików cookie, żeby mierzyć ruch na stronie i skuteczność naszych reklam (piksel Meta, Google Analytics i Microsoft Clarity). Szczegóły w <a href="/polityka-prywatnosci.html">polityce prywatności</a>.</p>'
+    b.innerHTML = '<p><b>Ciasteczka, ale nie te z Fabryki Pierników.</b> Używamy plików cookie, żeby mierzyć ruch na stronie i skuteczność naszych reklam<span class="zgoda-kto"> (piksel Meta, Google Analytics i Microsoft Clarity)</span>. Szczegóły w <a href="/polityka-prywatnosci.html">polityce prywatności</a>.</p>'
       + '<div class="zgoda-przyciski"><button type="button" data-z="nie">Tylko niezbędne</button><button type="button" data-z="tak" class="tak">Akceptuję</button></div>';
     b.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-z');

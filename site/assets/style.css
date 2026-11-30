@@ -182,3 +182,12 @@ h1,h2,h3{margin:0}
   .pasek-mobile .btn{min-height:46px;font-size:16px;padding:0 22px}
   body{padding-bottom:76px}
 }
+
+/* Cena na pierwszym ekranie */
+.hero-cena{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0;font-size:16px;color:#C9D2EA}
+.hero-cena strong{background:#E9B949;color:#1D2433;font-weight:800;font-size:18px;padding:6px 14px;border-radius:999px}
+.hero-cena span{display:inline-flex;align-items:center;gap:6px}
+.hero-cena span::before{content:"";width:5px;height:5px;border-radius:50%;background:#E9B949}
+@media (max-width:720px){.hero-cena{justify-content:center;font-size:15px}.hero-cena strong{font-size:17px}}
+@media (max-width:720px){.hero-tekst{gap:16px}.hero .lead{font-size:17px}}
+@media (max-width:720px){.hero-cena::before{content:"";order:1;flex-basis:100%;height:0}.hero-cena span{order:2}.hero-cena{gap:6px 14px}}
