@@ -244,7 +244,7 @@ function zamowienie(array $s): array
         }
         $dzieci[] = [
             'imie' => $imie,
-            'wolacz' => trim((string)($m["c{$i}_wolacz"] ?? '')) ?: $imie,
+            'wolacz' => wolacz_imienia(trim((string)($m["c{$i}_wolacz"] ?? '')) ?: $imie, (($m["c{$i}_plec"] ?? 'c') === 's') ? 's' : 'c'),
             'plec' => (($m["c{$i}_plec"] ?? 'c') === 's') ? 's' : 'c',
             'o1' => trim((string)($m["c{$i}_o1"] ?? '')),
             'o2' => trim((string)($m["c{$i}_o2"] ?? '')),
@@ -392,6 +392,9 @@ function cena_imienna_hurt(int $n): int
 /**
  * Wołacz imienia (heurystyka dla typowych imion dziecięcych).
  * Zapis „Zosia/Zosiu” pozwala podać wołacz ręcznie.
+ * Działa też na formie, którą rodzic wpisał w pole „Jak się zwracasz”: prawdziwy wołacz
+ * (Zosiu, Kubo, Janie, Antku) przechodzi bez zmian, a mianownik (Kaja, Kuba, Jan) zostaje odmieniony.
+ * Ta sama heurystyka jest w assets/app.js (wolaczImienia) – zmieniaj obie razem.
  */
 function wolacz_imienia(string $imie, string $plec): string
 {
@@ -413,7 +416,7 @@ function wolacz_imienia(string $imie, string $plec): string
     }
     if ($plec === 'c') { return $imie; }
     $reguly = [
-        ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
+        ['ander', 'andrze', 5], ['cper', 'cprze', 4], ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['st', 'ście', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
         ['sz', 'szu', 2], ['cz', 'czu', 2], ['rz', 'rzu', 2], ['ch', 'chu', 2], ['x', 'ksie', 1],
         ['n', 'nie', 1], ['m', 'mie', 1], ['p', 'pie', 1], ['b', 'bie', 1], ['f', 'fie', 1], ['w', 'wie', 1],
         ['r', 'rze', 1], ['s', 'sie', 1], ['z', 'zie', 1], ['d', 'dzie', 1], ['t', 'cie', 1],
@@ -462,7 +465,7 @@ function rozpakuj_dzieci(array $m): array
         foreach (explode('|', (string)$m['p' . $i]) as $w) {
             [$g, $imie, $wol, $plec] = array_pad(explode('~', $w), 4, '');
             if ($imie === '') { continue; }
-            $out[] = ['grupa' => (int)$g, 'imie' => $imie, 'wolacz' => $wol !== '' ? $wol : $imie, 'plec' => $plec === 's' ? 's' : 'c', 'o1' => '', 'o2' => '', 'o3' => ''];
+            $out[] = ['grupa' => (int)$g, 'imie' => $imie, 'wolacz' => wolacz_imienia($wol !== '' ? $wol : $imie, $plec === 's' ? 's' : 'c'), 'plec' => $plec === 's' ? 's' : 'c', 'o1' => '', 'o2' => '', 'o3' => ''];
         }
     }
     return $out;

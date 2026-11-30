@@ -285,22 +285,58 @@
     });
   }
 
+
+  // Wołacz imienia: ta sama heurystyka co wolacz_imienia() w inc/core.php – zmieniaj obie razem.
+  // Prawdziwy wołacz (Zosiu, Kubo, Antku) przechodzi bez zmian, mianownik (Kaja, Kuba, Jan) zostaje odmieniony.
+  function wolaczImienia(imie, plec) {
+    imie = (imie || '').trim();
+    if (imie.indexOf('/') >= 0) { var w = imie.split('/').slice(1).join('/').trim(); return w || imie; }
+    var m = imie.toLowerCase();
+    var konc = function (k) { return m.slice(-k.length) === k; };
+    var zamien = function (ile, na) { return Array.from(imie).slice(0, Array.from(imie).length - ile).join('') + na; };
+    if (konc('a')) {
+      if (['sia', 'zia', 'cia', 'nia', 'dzia'].some(konc)) { return zamien(1, 'u'); }
+      if (konc('ja')) { return zamien(1, 'u'); }
+      if (konc('la') && Array.from(m).length <= 4) { return zamien(1, 'u'); }
+      return zamien(1, 'o');
+    }
+    if (plec === 'c') { return imie; }
+    var reguly = [['ander', 'andrze', 5], ['cper', 'cprze', 4], ['ciek', 'ćku', 4], ['ek', 'ku', 2], ['st', 'ście', 2], ['eł', 'le', 2], ['ł', 'le', 1], ['ś', 'siu', 1], ['ź', 'ziu', 1], ['ć', 'ciu', 1],
+      ['sz', 'szu', 2], ['cz', 'czu', 2], ['rz', 'rzu', 2], ['ch', 'chu', 2], ['x', 'ksie', 1],
+      ['n', 'nie', 1], ['m', 'mie', 1], ['p', 'pie', 1], ['b', 'bie', 1], ['f', 'fie', 1], ['w', 'wie', 1],
+      ['r', 'rze', 1], ['s', 'sie', 1], ['z', 'zie', 1], ['d', 'dzie', 1], ['t', 'cie', 1],
+      ['l', 'lu', 1], ['k', 'ku', 1], ['g', 'gu', 1], ['j', 'ju', 1], ['c', 'cu', 1]];
+    for (var i = 0; i < reguly.length; i++) { if (konc(reguly[i][0])) { return zamien(reguly[i][2], reguly[i][1]); } }
+    return imie;
+  }
+  window.wolaczImienia = wolaczImienia;
+  function plecPodgladu() { var b = document.querySelector('[data-plec][aria-pressed="true"]'); return b ? b.getAttribute('data-plec') : 'c'; }
   // Podgląd listu w hero
   var podgladImie = document.getElementById('podglad-imie');
   var recznie = false;
   function pierwszeDziecko() { return lista ? lista.querySelector('.dziecko') : null; }
   if (podgladImie) {
     podgladImie.addEventListener('input', function () {
-      var v = podgladImie.value.trim() || 'Zosiu';
+      var v = wolaczImienia(podgladImie.value, plecPodgladu()) || 'Zosiu';
       document.querySelectorAll('[data-imie]').forEach(function (el) { el.textContent = v; });
-      var k = pierwszeDziecko();
-      if (k && !recznie) { k.querySelector('[data-name="wolacz"]').value = podgladImie.value.trim(); }
     });
   }
   if (lista) {
     lista.addEventListener('input', function (e) {
       if (e.target.getAttribute('data-name') === 'wolacz') { recznie = true; }
     });
+  }
+  // Formularz: pole „Jak się zwracasz” podpowiada wołacz z imienia, dopóki rodzic go sam nie zmieni
+  if (lista) {
+    var podpowiedzWolacz = function (k) {
+      var im = k.querySelector('[data-name="imie"]'), w = k.querySelector('[data-name="wolacz"]');
+      if (!im || !w || (w.value !== '' && w.dataset.auto !== '1')) { return; }
+      var p = k.querySelector('[data-name="plec"]:checked');
+      w.value = im.value.trim() ? wolaczImienia(im.value, p ? p.value : 'c') : '';
+      w.dataset.auto = '1';
+    };
+    lista.addEventListener('input', function (e) { if (e.target.matches('[data-name="imie"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); } });
+    lista.addEventListener('change', function (e) { if (e.target.matches('[data-name="plec"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); } });
   }
   // Zwinięty list w podglądzie (telefon)
   (function () {
@@ -316,7 +352,7 @@
     pi.addEventListener('input', function () {
       var k = lista.querySelector('.dziecko'); if (!k) { return; }
       var w = k.querySelector('[data-name="wolacz"]');
-      if (w && (w.value === '' || w.dataset.auto === '1')) { w.value = pi.value.trim(); w.dataset.auto = '1'; }
+      if (w && (w.value === '' || w.dataset.auto === '1')) { w.value = pi.value.trim() ? wolaczImienia(pi.value, plecPodgladu()) : ''; w.dataset.auto = '1'; }
     });
     lista.addEventListener('input', function (e) { if (e.target.matches('[data-name="wolacz"]')) { e.target.dataset.auto = '0'; } }, true);
   })();
@@ -325,6 +361,7 @@
       var plec = b.getAttribute('data-plec');
       document.querySelectorAll('[data-plec]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       document.querySelectorAll('[data-c]').forEach(function (el) { el.textContent = el.getAttribute('data-' + plec); });
+      if (podgladImie && podgladImie.value.trim()) { podgladImie.dispatchEvent(new Event('input')); }
       var k = pierwszeDziecko();
       if (k) {
         var r = k.querySelector('[data-name="plec"][value="' + plec + '"]');
