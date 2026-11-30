@@ -60,6 +60,8 @@ $params = [
     'success_url' => $site . '/sukces.php?id={CHECKOUT_SESSION_ID}',
     'cancel_url' => $site . '/#zamow',
     'billing_address_collection' => 'auto',
+    'tax_id_collection' => ['enabled' => 'true'],
+    'customer_creation' => 'always',
     'metadata' => $meta,
     'payment_intent_data' => ['metadata' => ['zamowienie' => nazwa_zamowienia($liczba, $swieta, $magia)]],
 ];
