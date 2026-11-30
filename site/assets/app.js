@@ -270,6 +270,12 @@
       p.classList.toggle('przyklejone', !w[0].isIntersecting && w[0].boundingClientRect.top > 0);
     }).observe(k);
   })();
+  // Dolny pasek pojawia się dopiero po przewinięciu nagłówka (pierwszy ekran zostaje czysty)
+  (function () {
+    var h = document.querySelector('header.hero, header');
+    if (!h || !('IntersectionObserver' in window)) { return; }
+    new IntersectionObserver(function (w) { document.body.classList.toggle('nad-hero', w[0].isIntersecting); }, { rootMargin: '0px 0px -55% 0px' }).observe(h);
+  })();
   // Pasek na dole ekranu znika, gdy widać formularz (tam jest własna, przyklejona suma)
   (function () {
     var f = document.getElementById('formularz');
@@ -410,8 +416,9 @@
     if (!cta || !pole) { return; }
     cta.addEventListener('click', function (e) {
       e.preventDefault();
+      // fokus od razu w obsłudze kliknięcia: tylko wtedy iPhone (też w aplikacji Facebooka) otwiera klawiaturę
+      try { pole.focus({ preventScroll: true }); } catch (er) { pole.focus(); }
       document.getElementById('podglad').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function () { try { pole.focus({ preventScroll: true }); pole.select(); } catch (er) { pole.focus(); } }, 650);
     });
   })();
   // Podgląd listu w hero
@@ -422,6 +429,13 @@
     podgladImie.addEventListener('input', function () {
       var v = wolaczImienia(podgladImie.value, plecPodgladu()) || 'Zosiu';
       document.querySelectorAll('[data-imie]').forEach(function (el) { el.textContent = v; });
+      // imię z podglądu trafia do formularza (pierwsze dziecko), dopóki rodzic nie wpisze tam własnego
+      var k = pierwszeDziecko(), im = k && k.querySelector('[data-name="imie"]');
+      if (im && (im.value === '' || im.dataset.zPodgladu === '1')) {
+        im.value = podgladImie.value.trim().replace(/^./, function (c) { return c.toUpperCase(); });
+        im.dataset.zPodgladu = im.value ? '1' : '';
+        podpowiedzWolacz(k); rysujZakladki();
+      }
     });
   }
   if (lista) {
@@ -443,6 +457,7 @@
     lista.addEventListener('input', function (e) {
       if (e.target.matches('[data-name="imie"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); }
       if (e.target.matches('[data-name="wolacz"]')) { e.target.dataset.auto = '0'; }
+      if (e.target.matches('[data-name="imie"]')) { e.target.dataset.zPodgladu = ''; }
     });
     lista.addEventListener('change', function (e) { if (e.target.matches('[data-name="plec"]')) { podpowiedzWolacz(e.target.closest('.dziecko')); } });
   }

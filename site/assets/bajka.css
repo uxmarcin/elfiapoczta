@@ -695,3 +695,17 @@ details.duma[open]>summary{margin-bottom:10px}
 }
 @media (max-width:720px){.pasek-mobile .btn{white-space:nowrap;flex:none;padding:0 18px}.pasek-mobile div{min-width:0}.pasek-mobile #pasek-opis{max-width:none}}
 @media (max-width:370px){.pasek-mobile .btn{padding:0 14px;font-size:15px}}
+
+@media (max-width:720px){
+  .pasek-mobile{transition:transform .25s ease}
+  body.nad-hero .pasek-mobile{transform:translateY(110%)}
+  body.nad-hero .zgoda-baner{bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+/* Telefon: przyciski na całą szerokość kontenera (poza menu i dolnym paskiem) */
+@media (max-width:720px){
+  .cta-row{flex-direction:column;align-items:stretch}
+  .hero .cta-row > span{flex-basis:auto;text-align:center}
+  .cta-row .btn,.sekcja .btn,.pl-hero .btn,.formularz .podsumowanie .btn{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+  .formularz .podsumowanie .suma{flex-basis:100%}
+}
+.btn[hidden]{display:none!important}
