@@ -302,7 +302,7 @@
     document.querySelectorAll('[data-cena-max]').forEach(function (el) { el.textContent = zl(cenaListow(MAX)); });
     document.querySelectorAll('[data-roznica]').forEach(function (el) {
       var r = cenaListow(MAX) - cenaListow(Math.min(TYDZIEN, MAX));
-      if (r > 0) { el.textContent = 'Tylko +' + zl(r) + ' więcej niż tydzień: ' + (MAX - TYDZIEN) + ' poranków więcej'; } else { el.hidden = true; }
+      if (r > 0) { el.textContent = 'Tylko +' + zl(r) + ' więcej niż tydzień'; } else { el.hidden = true; }
     });
     if (MAX <= 10) { var kt = document.querySelector('[data-karta="tydzien"]'); if (kt) { kt.hidden = true; } }
   }
