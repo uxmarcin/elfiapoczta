@@ -50,6 +50,8 @@ function html_ilustracji(array $wpis, string $klucz): string
 }
 
 const PS_KONIEC = 'Mikołaj właśnie zawołał mnie do Szkoły Latania i do pakowania prezentów. Nie wiem, kiedy znów znajdę chwilę na pisanie. Ale jeśli któregoś ranka zobaczysz na parapecie list z nadgryzionym rogiem, to znak, że mi się udało. A w Wigilię, kiedy zobaczysz pierwszą gwiazdkę, pomachaj w stronę nieba. Mikołaj ma dla Ciebie coś specjalnego z Wielkiej Księgi.';
+const WSTEP_POWROT = 'Udało się! Mikołaj powiedział: „Psotku, pisz dalej, aż do samej Wigilii”. Tak się ucieszyłem, że reniferka Kometka ze szczęścia zjadła pół mojego kalendarza. Wracam więc do Ciebie i opowiadam, co dziś działo się w warsztacie.';
+const WSTEP_POWROT_GRUPA = 'Udało się! Mikołaj powiedział: „Psotku, pisz dalej, aż do samej Wigilii”. Tak się ucieszyłem, że reniferka Kometka ze szczęścia zjadła pół mojego kalendarza.';
 const PS_KONIEC_GRUPA = 'Mikołaj właśnie zawołał mnie do Szkoły Latania i do pakowania prezentów. Nie wiem, kiedy znów znajdę chwilę na pisanie. Ale jeśli któregoś ranka zobaczycie w sali list z nadgryzionym rogiem, to znak, że mi się udało. A w Wigilię, kiedy zobaczycie pierwszą gwiazdkę, pomachajcie w stronę nieba.';
 
 function html_listu(array $wpis, array $d, string $klucz): string
@@ -63,6 +65,9 @@ function html_listu(array $wpis, array $d, string $klucz): string
         . '<div class="data">' . h(data_listu((int)$wpis['dzien'])) . '</div></div></div>'
         . '<div class="znaczek-druk"><img src="assets/img/znaczek.png" alt=""><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="48" cy="55" r="40" fill="none" stroke="#2F5D3A" stroke-width="2.5" opacity=".75"/><circle cx="48" cy="55" r="32" fill="none" stroke="#2F5D3A" stroke-width="1.2" opacity=".75"/><text x="48" y="50" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#2F5D3A" opacity=".8">LAPONIA</text><text x="48" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="12" fill="#2F5D3A" opacity=".8">' . h(data_stempla((int)$wpis['dzien'])) . '</text><path d="M92 30q8-8 16 0t16 0 16 0 16 0M92 45q8-8 16 0t16 0 16 0 16 0M92 60q8-8 16 0t16 0 16 0 16 0M92 75q8-8 16 0t16 0 16 0 16 0" fill="none" stroke="#2F5D3A" stroke-width="2.2" opacity=".7"/></svg></div></header><hr>';
     $html .= '<div class="pismo"><div class="powitanie">' . $p($l['powitanie']) . '</div>';
+    if (!empty($wpis['powrot'])) {
+        $html .= '<p>' . $p(!empty($d['grupowy']) ? WSTEP_POWROT_GRUPA : WSTEP_POWROT) . '</p>';
+    }
     foreach ($l['akapity'] as $a) {
         $html .= '<p>' . $p($a) . '</p>';
     }

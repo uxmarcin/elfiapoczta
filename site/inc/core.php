@@ -156,6 +156,39 @@ function podpis(string $sessionId): string
     return substr(hash_hmac('sha256', $sessionId, (string)cfg('app_secret', 'zmien-mnie')), 0, 24);
 }
 
+/**
+ * Dalszy ciąg krótszej serii aż do Wigilii („Dokończ Adwent”): od dnia po ostatnim liście (nie wcześniej niż jutro).
+ * Dopłata = cena wszystkich listów (kupione + nowe) minus cena kupionych, więc tydzień + dopłata = cały Adwent.
+ * Zwraca ['od' => int, 'liczba' => int, 'kwota' => grosze] albo null, gdy nie ma czego przedłużać.
+ */
+function kontynuacja(array $z, ?int $ts = null): ?array
+{
+    if (!empty($z['placowka']) || $z['od'] === null || (int)$z['liczba'] <= 0) {
+        return null;
+    }
+    $ostatni = 0;
+    foreach ($z['plan'] as $w) {
+        if ($w['dzien'] !== null && $w['dzien'] <= 24) {
+            $ostatni = max($ostatni, (int)$w['dzien']);
+        }
+    }
+    if ($ostatni === 0 || $ostatni >= 24) {
+        return null;
+    }
+    $od = max($ostatni + 1, dzien_startu($ts ?? time()));
+    $k = max_od($od);
+    if ($k <= 0) {
+        return null;
+    }
+    $n = (int)$z['liczba'];
+    return ['od' => $od, 'liczba' => $k, 'kwota' => max(100, cena_listow($n + $k) - cena_listow($n))];
+}
+
+function link_dokup(string $sessionId): string
+{
+    return rtrim((string)cfg('site_url', ''), '/') . '/dokup.php?id=' . urlencode($sessionId) . '&t=' . podpis($sessionId);
+}
+
 function link_listy(string $sessionId, ?int $dzien = null): string
 {
     $url = rtrim((string)cfg('site_url', ''), '/') . '/listy.php?id=' . urlencode($sessionId) . '&t=' . podpis($sessionId);
@@ -190,7 +223,7 @@ function dzien_grudnia(int $ts): int
  * Bez $start (starsze zamówienia i placówki): ostatni list zawsze 24 grudnia.
  * Seria zaczynająca się po 1 grudnia otwiera się listem startowym.
  */
-function plan_listow(int $liczba, bool $swieta, int $dzisiaj, ?int $start = null): array
+function plan_listow(int $liczba, bool $swieta, int $dzisiaj, ?int $start = null, bool $dalszy = false): array
 {
     $od = max(1, $dzisiaj);
     $plan = [];
@@ -198,7 +231,10 @@ function plan_listow(int $liczba, bool $swieta, int $dzisiaj, ?int $start = null
         $liczba = max(0, min($liczba, max_od($start)));
         for ($i = 0; $i < $liczba; $i++) {
             $d = $start + $i;
-            $plan[] = ['dzien' => $d, 'typ' => ($i === 0 && $d > 1 && $liczba > 1) ? 'startowy' : 'list'];
+            $plan[] = ['dzien' => $d, 'typ' => (!$dalszy && $i === 0 && $d > 1 && $liczba > 1) ? 'startowy' : 'list'];
+        }
+        if ($dalszy && $plan) {
+            $plan[0]['powrot'] = true; // dalszy ciąg: Psotek wraca, zamiast przedstawiać się od nowa
         }
         if ($plan && $plan[count($plan) - 1]['dzien'] < 24) {
             $plan[count($plan) - 1]['koniec'] = true;
@@ -288,7 +324,8 @@ function zamowienie(array $s): array
     }
 
     $start = isset($m['od']) ? (int)$m['od'] : null;
-    $plan = plan_listow($liczba, $swieta, dzien_grudnia((int)($s['created'] ?? time())), $start);
+    $dalszy = (string)($m['kont'] ?? '') !== '';
+    $plan = plan_listow($liczba, $swieta, dzien_grudnia((int)($s['created'] ?? time())), $start, $dalszy);
 
     $placowka = ($m['typ'] ?? '') === 'placowka';
     $wariant = (string)($m['wariant'] ?? '');
@@ -310,6 +347,9 @@ function zamowienie(array $s): array
         'id' => $s['id'] ?? '',
         'liczba' => $liczba,
         'od' => $start,
+        'kont' => (string)($m['kont'] ?? ''),
+        'customer' => is_string($s['customer'] ?? null) ? $s['customer'] : '',
+        'meta' => $m,
         'swieta' => $swieta,
         'magia' => $magia,
         'pakiet_nazwa' => $nazwa,

@@ -22,7 +22,7 @@ function mail_url(string $sciezka): string
 
 function mail_zl(int $grosze): string
 {
-    return number_format($grosze / 100, 2, ',', ' ') . ' zł';
+    return ($grosze % 100 === 0 ? number_format($grosze / 100, 0, ',', ' ') : number_format($grosze / 100, 2, ',', ' ')) . ' zł';
 }
 
 /** Lista imion po polsku: „Zosia”, „Zosia i Kuba”, „Zosia, Kuba i Tosia”. */
@@ -259,6 +259,14 @@ function mail_przypomnienie(array $z, int $jutro): array
         $tresc .= ($wpis['dzien'] ?? 0) < 24
             ? mail_p('To ostatni list z Twojego pakietu. Psotek zamyka w nim historię i zostawia furtkę: jeśli zechcesz, może pisać dalej aż do Wigilii.')
             : mail_p('To już ostatni list od Psotka w tym roku. Dziękujemy, że byliście z nami!');
+    }
+    // „Dokończ Adwent”: w trzech ostatnich przypomnieniach krótszej serii
+    $kont = kontynuacja($z);
+    $dniAdwentu = count(array_filter($plan, fn($w) => $w['dzien'] !== null && $w['dzien'] <= 24));
+    if ($kont && $nr >= max(1, $dniAdwentu - 2) && $nr <= $dniAdwentu) {
+        $ile = $kont['liczba'] . ' ' . ($kont['liczba'] === 1 ? 'list' : (in_array($kont['liczba'] % 10, [2, 3, 4], true) && !in_array($kont['liczba'] % 100, [12, 13, 14], true) ? 'listy' : 'listów'));
+        $tresc .= mail_p('<b>Psotek może pisać dalej, aż do Wigilii.</b> ' . $ile . ' od ' . h(data_listu($kont['od'])) . ' za <b>' . mail_zl($kont['kwota']) . '</b>. Dopłacasz tylko różnicę do ceny całego Adwentu, bez wpisywania danych od nowa. Przed Wami jeszcze ' . ($kont['od'] <= 13 ? 'zaginiony Złoty Dzwoneczek i ' : '') . 'lot sań w Wigilię.', 'background:#EAF2E6;border-radius:12px;padding:14px 16px;font-size:15px')
+            . mail_przycisk('Dokończ Adwent: ' . mail_zl($kont['kwota']), link_dokup($z['id']));
     }
     if ($nr === 4 || $ostatni) {
         $tresc .= mail_p('<b>Jak Psotek się sprawuje?</b> Odpisz na tę wiadomość i napisz, jak dziecko reaguje na listy. Możesz dołączyć zdjęcie. Za zgodą pokażemy Twoją historię na stronie.', 'background:#FFF4DC;border-radius:12px;padding:14px 16px;font-size:15px');

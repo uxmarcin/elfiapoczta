@@ -75,6 +75,9 @@ $dzis = dzien_grudnia(time());
     <h1>Listy od Psotka są gotowe!</h1>
     <?php if (!empty($z['placowka'])): ?><p class="uwaga"><?= $grupowe ? 'Każdego dnia przeczytajcie list na głos całej grupie i wykonajcie razem misję. Na koniec rozdajcie imienne certyfikaty i powieście dyplom grupy.' : 'Każde dziecko ma swoje listy. Przycisk „Ten dzień dla wszystkich” drukuje list na wybrany dzień dla całej grupy naraz.' ?></p><?php endif; ?>
     <p>Twoje zamówienie: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4, najlepiej w kolorze. Co wieczór o 18:00 przypomnimy Ci mailem, który list wydrukować na następny dzień.</p>
+    <?php $kontynuacja = kontynuacja($z); if ($kontynuacja): ?>
+    <p class="dokoncz">Psotek może pisać dalej, aż do Wigilii: <b><?= (int)$kontynuacja['liczba'] ?> kolejnych poranków od <?= h(data_listu($kontynuacja['od'])) ?></b> za <?= h(number_format($kontynuacja['kwota'] / 100, $kontynuacja['kwota'] % 100 ? 2 : 0, ',', ' ')) ?> zł. Dopłacasz tylko różnicę do ceny całego Adwentu. <a href="<?= h(link_dokup($z['id'])) ?>">Dokończ Adwent</a></p>
+    <?php endif; ?>
     <ol class="jak-drukowac">
       <li><b>Wybierz dzień</b> w pasku u góry.</li>
       <li><b>Kliknij „Drukuj ten list”</b> przy liście na jutro.</li>

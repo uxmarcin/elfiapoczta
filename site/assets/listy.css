@@ -416,3 +416,6 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .cs-imie.cs-imie-puste{min-width:120mm;min-height:24mm;border-bottom:2px dotted #B0812A;justify-content:space-between}
 .cs-imie.cs-imie-puste::after{content:"imię i nazwisko";position:absolute;transform:translateY(17mm);left:0;right:0;text-align:center;font:600 10px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B0812A}
 .cs-imie.cs-imie-puste{position:relative}
+
+.dokoncz{background:#EAF2E6;border:1px solid #CFE0C8;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.5;color:#2B4A33;max-width:720px;margin:10px auto}
+.dokoncz a{display:inline-block;margin-left:6px;background:#2F5D3A;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none}
