@@ -5,7 +5,7 @@ require_once __DIR__ . '/../inc/core.php';
 require_once __DIR__ . '/../inc/maile.php';
 header('Content-Type: text/plain; charset=utf-8');
 $klucz = (string)cfg('cron_key', '');
-if ($klucz === '' || !hash_equals($klucz, (string)($_GET['key'] ?? ''))) {
+if ($klucz === '' || !hash_equals($klucz, (string)($_POST['key'] ?? ''))) {
     http_response_code(403);
     exit('brak dostępu');
 }
