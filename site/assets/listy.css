@@ -97,3 +97,14 @@ body{margin:0;background:#EDE6D8;font-family:Inter,system-ui,sans-serif;color:#3
 .legit-podpis img{width:16mm;height:16mm}
 .info img.elf-info{width:160px;border-radius:50%}
 @media print{.kartka,.list .znaczek-druk img,.podpis-elf{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* zmieszczenie dłuższych listów i nowa pieczęć certyfikatu */
+.pismo{font-size:23.5px;line-height:1.34}
+.pismo p{margin:0 0 10px}
+.misja{margin-top:5mm;padding:4mm 6mm}
+.podpis{margin-top:4mm}
+.ps{font-size:21px;line-height:1.3;margin-bottom:2mm}
+.pieczec.pieczec-logo{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:34mm;height:34mm}
+.pieczec.pieczec-logo img{width:100%;height:100%;display:block;filter:drop-shadow(0 2mm 3mm rgba(0,0,0,.2))}
+@media print{.kartka{padding:15mm 17mm 13mm}}
+.pismo{font-size:22.5px;line-height:1.32}
+.pismo .powitanie{font-size:32px;margin-bottom:6px}

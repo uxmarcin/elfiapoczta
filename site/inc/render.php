@@ -94,7 +94,7 @@ function html_certyfikatu(array $d): string
         . '<div class="cert-tekst">Niniejszym potwierdzam, że</div><div class="cert-imie">' . h($d['imie']) . '</div>'
         . '<div class="cert-tekst">' . $p('przez cały grudzień {wykonywała|wykonywał} misje dobroci, {pomagała|pomagał} w domu i {była|był} dla innych {dobra|dobry}, i zostaje {wpisana|wpisany} na Listę Grzecznych Dzieci.') . '</div>'
         . '<div class="cert-podpisy"><div><span class="reka">Mikołaj</span><i></i>Święty Mikołaj</div>'
-        . '<div class="pieczec">LAPONIA<b>P</b>24.12.' . ROK . '</div>'
+        . '<div class="pieczec pieczec-logo"><img src="assets/img/logo-256.png" alt=""></div>'
         . '<div><span class="reka">Psotek</span><i></i>Świadek: elf Psotek</div></div></section>';
 }
 
