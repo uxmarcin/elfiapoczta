@@ -434,3 +434,20 @@ html{scroll-padding-top:80px}
 .hero-tekst h1{font-size:clamp(38px,5.2vw,76px)}
 .hero-tekst .lead,.hero .cta-row span{text-shadow:0 2px 14px rgba(5,18,45,.85),0 1px 3px rgba(5,18,45,.9)}
 .hero-tekst h1{max-width:1120px;margin-left:auto;margin-right:auto}
+
+/* ===== podgląd listu: porządek układu ===== */
+.podglad-uklad{align-items:flex-start;gap:56px}
+.hero-list{flex-direction:column;align-items:center;gap:0}
+.hero-list .list{width:100%;max-width:560px}
+.pod-listem{max-width:560px;width:100%;text-align:center;margin:28px auto 14px}
+.pod-listem-btn{align-self:center}
+@media (min-width:901px){
+  .podglad-tekst{position:sticky;top:110px}
+  .podglad-elf{width:230px;margin-top:-6px}
+}
+@media (max-width:900px){
+  .podglad-elf{display:none}
+  .podglad-uklad{gap:28px}
+  .podglad-strzalka{display:none!important}
+  .hero-list .list{padding:26px 22px 22px}
+}
