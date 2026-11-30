@@ -75,16 +75,9 @@
   }
 
   // ===== Liczba listów, dodatki i suma =====
-  var PUNKTY = [[1, 1299], [7, 2499], [14, 3999], [24, 6499]];
-  function cenaListow(n) { // w groszach
-    if (n <= 0) { return 0; }
-    if (n <= PUNKTY[0][0]) { return PUNKTY[0][1]; }
-    for (var i = 1; i < PUNKTY.length; i++) {
-      var a = PUNKTY[i - 1], b = PUNKTY[i];
-      if (n <= b[0]) { var c = a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); return Math.round((c + 1) / 100) * 100 - 1; }
-    }
-    return PUNKTY[PUNKTY.length - 1][1];
-  }
+  // Ceny jak na serwerze (inc/core.php): 15 zł + 2,08 zł za list, zaokrąglone do x,99
+  function cenaListow(n) { return n <= 0 ? 0 : Math.round((1500 + 208 * n) / 100) * 100 - 1; }
+  function cenaRodzenstwa(n) { return n >= 8 ? 1500 : 900; }
   function zl(gr) { return (gr % 100 === 0 ? (gr / 100) : (gr / 100).toFixed(2).replace('.', ',')) + ' zł'; }
   function dzisAkcji() {
     var cz = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
@@ -101,34 +94,61 @@
   var opSwieta = document.getElementById('opcja-swieta');
   var opMagia = document.getElementById('opcja-magia');
 
+  var opPakiet = document.getElementById('opcja-pakiet');
+  function wycena(n, swieta, magia, dzieci) {
+    var bonus = swieta && n > 0 && DZIS <= 6;
+    var poz = [];
+    if (n > 0) { poz.push(cenaListow(n)); }
+    if (swieta && magia && n > 0 && !bonus) { poz.push(2200); }
+    else {
+      if (swieta) { poz.push(bonus ? 0 : (n > 0 ? 1000 : 1500)); }
+      if (magia) { poz.push(n > 0 ? 2000 : 2900); }
+    }
+    if (dzieci > 1) { poz.push((n > 0 ? cenaRodzenstwa(n) : 900) * (dzieci - 1)); }
+    return poz.reduce(function (s, x) { return s + x; }, 0);
+  }
+
   function przelicz() {
     if (!suwak || !lista) { return; }
     var n = MAX > 0 ? parseInt(suwak.value, 10) : 0;
     var start = 25 - n;
     if (MAX > 0) {
       document.getElementById('liczba-wartosc').textContent = n;
-      document.getElementById('liczba-slowo').textContent = slowo(n);
-      document.getElementById('liczba-opis').textContent = (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię') + ' · ' + zl(cenaListow(n));
-      document.getElementById('mniej').disabled = n <= 1;
+      document.getElementById('liczba-slowo').textContent = n === 0 ? 'listów' : slowo(n);
+      document.getElementById('liczba-opis').textContent = n === 0 ? 'Bez listów adwentowych, tylko dodatki poniżej'
+        : (n === 1 ? 'Jeden list na Wigilię, 24 grudnia' : 'Od ' + start + ' do 24 grudnia, ostatni list w Wigilię') + ' · ' + zl(cenaListow(n));
+      document.getElementById('mniej').disabled = n <= 0;
       document.getElementById('wiecej').disabled = n >= MAX;
-      suwak.style.setProperty('--wypelnienie', (MAX > 1 ? ((n - 1) / (MAX - 1)) * 100 : 100) + '%');
+      suwak.style.setProperty('--wypelnienie', (MAX > 0 ? (n / MAX) * 100 : 100) + '%');
     }
     var swieta = opSwieta && opSwieta.checked;
-    var magia = opMagia && opMagia.checked && n > 0;
-    var cenaSw = n > 0 ? 10 : 15;
-    document.getElementById('cena-swieta').textContent = (n > 0 ? '+' : '') + cenaSw + ' zł';
+    var magia = opMagia && opMagia.checked && DZIS <= 24;
+    var bonus = n > 0 && DZIS <= 6;
+    document.getElementById('cena-swieta').textContent = bonus ? 'GRATIS do 6 grudnia' : (n > 0 ? '+10 zł' : '15 zł');
+    var cm = document.getElementById('cena-magia'); if (cm) { cm.textContent = n > 0 ? '+20 zł' : '29 zł'; }
+    var pl = document.getElementById('opcja-pakiet-label');
+    if (pl) { pl.hidden = !(n > 0 && !bonus && DZIS <= 24); }
+    if (opPakiet) { opPakiet.checked = swieta && magia; }
     var dzieci = lista.querySelectorAll('.dziecko').length;
-    var suma = cenaListow(n) + (swieta ? cenaSw * 100 : 0) + (magia ? 2000 : 0) + 900 * (dzieci - 1);
+    var suma = wycena(n, swieta, magia, dzieci);
     document.getElementById('suma').textContent = zl(suma);
+    var dodaj = document.getElementById('dodaj');
+    if (dodaj) { dodaj.textContent = '+ Dodaj brata lub siostrę (+' + zl(n > 0 ? cenaRodzenstwa(n) : 900) + ')'; }
     var cz = [];
     if (n > 0) { cz.push(n + ' ' + slowo(n)); }
-    if (swieta) { cz.push('listy świąteczne'); }
-    if (magia) { cz.push('gra wigilijna'); }
+    if (swieta && magia && n > 0 && !bonus) { cz.push('pakiet Magiczne Święta'); }
+    else { if (swieta) { cz.push('listy świąteczne' + (bonus ? ' gratis' : '')); } if (magia) { cz.push('gra wigilijna'); } }
     if (dzieci > 1) { cz.push('rodzeństwo ×' + (dzieci - 1)); }
     document.getElementById('suma-opis').textContent = cz.length ? ' · ' + cz.join(', ') : '';
     var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');
     if (ps) { ps.textContent = zl(suma); }
-    if (po) { po.textContent = (n > 0 ? n + ' ' + slowo(n) : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie')) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
+    if (po) { po.textContent = (n > 0 ? n + ' ' + slowo(n) : (magia ? 'Gra wigilijna' : (swieta ? 'Listy świąteczne' : 'Twoje zamówienie'))) + (dzieci > 1 ? ' · ' + dzieci + ' dzieci' : ''); }
+    // „mniej niż 3 zł za poranek” tylko, gdy da się jeszcze kupić 16+ listów
+    document.querySelectorAll('[data-3zl]').forEach(function (el) { if (MAX < 16) { el.textContent = el.getAttribute('data-3zl'); } });
+    document.querySelectorAll('[data-bonus]').forEach(function (el) { el.hidden = !(DZIS <= 6); });
+  }
+  if (opPakiet) {
+    opPakiet.addEventListener('change', function () { opSwieta.checked = opPakiet.checked; opMagia.checked = opPakiet.checked; przelicz(); });
   }
 
   if (suwak) {
@@ -172,7 +192,7 @@
   })();
   if (suwak) {
     suwak.addEventListener('input', przelicz);
-    document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(1, +suwak.value - 1); przelicz(); });
+    document.getElementById('mniej').addEventListener('click', function () { suwak.value = Math.max(0, +suwak.value - 1); przelicz(); });
     document.getElementById('wiecej').addEventListener('click', function () { suwak.value = Math.min(MAX, +suwak.value + 1); przelicz(); });
     [opSwieta, opMagia].forEach(function (o) { if (o) { o.addEventListener('change', przelicz); } });
     przelicz();

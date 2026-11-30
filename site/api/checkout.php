@@ -17,12 +17,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $dzis = dzien_grudnia(time());
 $liczba = max(0, min((int)($_POST['liczba'] ?? 0), max_listow($dzis)));
 $swieta = !empty($_POST['swieta']) && swieta_dostepne($dzis);
-$magia = !empty($_POST['magia']) && $liczba > 0;
+$magia = !empty($_POST['magia']) && $dzis <= 24;
 if ($dzis > 36) {
     wroc_z_bledem('Psotek odpoczywa już po świętach. Zapraszamy w listopadzie!');
 }
-if ($liczba === 0 && !$swieta) {
-    wroc_z_bledem('Wybierz liczbę listów albo listy świąteczne.');
+if ($liczba === 0 && !$swieta && !$magia) {
+    wroc_z_bledem('Wybierz liczbę listów, listy świąteczne albo grę wigilijną.');
 }
 if (empty($_POST['zgoda'])) {
     wroc_z_bledem('Zaznacz zgodę na natychmiastowe dostarczenie listów.');
@@ -71,17 +71,10 @@ $pozycja = function (string $nazwa, int $kwota, int $ilosc = 1, string $opis = '
     return ['quantity' => $ilosc, 'price_data' => ['currency' => 'pln', 'unit_amount' => $kwota, 'product_data' => $pd]];
 };
 $pozycje = [];
-if ($liczba > 0) {
-    $pozycje[] = $pozycja('Listy od Psotka: ' . nazwa_zamowienia($liczba, false, false), cena_listow($liczba), 1, 'Spersonalizowane listy od elfa do druku dla: ' . $meta['c1_imie']);
-}
-if ($swieta) {
-    $pozycje[] = $pozycja('Listy świąteczne od Psotka (25 i 26 grudnia, Sylwester, Trzech Króli)', $liczba > 0 ? CENA_SWIETA_DODATEK : CENA_SWIETA_OSOBNO);
-}
-if ($magia) {
-    $pozycje[] = $pozycja('Gra wigilijna: Wigilijne śledztwo Psotka (do druku)', CENA_MAGIA);
-}
-if ($dzieci > 1) {
-    $pozycje[] = $pozycja('Listy dla rodzeństwa', CENA_RODZENSTWO, $dzieci - 1);
+foreach (wycena($liczba, $swieta, $magia, $dzieci, $dzis) as [$nazwa, $kwota, $ilosc]) {
+    if ($kwota > 0) { // pozycje gratis zapisujemy tylko w metadanych (swieta = 1)
+        $pozycje[] = $pozycja($nazwa, $kwota, $ilosc, $nazwa === 'Listy dla rodzeństwa' ? '' : 'Dla: ' . $meta['c1_imie']);
+    }
 }
 $params['line_items'] = $pozycje;
 

@@ -493,3 +493,7 @@ html{scroll-padding-top:80px}
 }
 @media (max-width:900px){.hero-film{width:165px;margin:-305px auto 18px}}
 .pakiet.polecany .cena small{color:#FFE7A8}
+.bonus-baner{margin:14px auto 0;max-width:640px;background:#FFF4D6;border:2px dashed var(--zloto);border-radius:18px;padding:12px 18px;font-size:16px;color:var(--tusz)}
+.bonus-baner b{color:var(--czerwien)}
+.opcja-pakiet{border-color:var(--zloto);background:#FFFBEF}
+.opcja-pakiet s{color:#9A8A6A;font-weight:600;margin-left:4px;font-size:14px}

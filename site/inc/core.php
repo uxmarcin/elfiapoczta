@@ -16,31 +16,52 @@ function cfg(string $key, $default = null)
     return (isset($c[$key]) && $c[$key] !== '') ? $c[$key] : $default;
 }
 
-// Ceny w groszach. Punkty cennika (liczba listów => cena); pomiędzy nimi cena rośnie równo i kończy się na ,99.
-const PUNKTY_CEN = [[1, 1299], [7, 2499], [14, 3999], [24, 6499]];
+// Ceny w groszach. Listy: 15 zł zestaw startowy + 2,08 zł za list, zaokrąglone do pełnych złotych minus 1 gr (x,99).
+const CENA_START = 1500;
+const CENA_ZA_LIST = 208;
 const CENA_SWIETA_DODATEK = 1000;   // listy świąteczne do zakupu z listami adwentowymi
 const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
-const CENA_MAGIA = 2000;            // gra wigilijna „Wigilijne śledztwo Psotka”
+const CENA_MAGIA = 2000;            // gra wigilijna „Wigilijne śledztwo Psotka” dokupiona do listów
+const CENA_MAGIA_OSOBNO = 2900;     // sama gra wigilijna
+const CENA_PAKIET_MAGICZNY = 2200;  // listy świąteczne + gra razem (zamiast 30 zł)
+const BONUS_SWIETA_DO = 6;          // do 6 grudnia listy świąteczne gratis przy zakupie listów
 const DNI_SWIETA = [25, 26, 31, 37]; // 37 = 6 stycznia (31 + 6)
 
 function cena_listow(int $n): int
 {
-    if ($n <= 0) {
-        return 0;
+    return $n <= 0 ? 0 : (int)(round((CENA_START + CENA_ZA_LIST * $n) / 100) * 100) - 1;
+}
+
+/** Dopłata za każde kolejne dziecko: 15 zł przy 8+ listach, 9 zł przy krótszych. */
+function cena_rodzenstwa(int $n): int
+{
+    return $n >= 8 ? 1500 : 900;
+}
+
+/**
+ * Pozycje zamówienia: [[nazwa, kwota_w_groszach, ilość], ...]. Kwota 0 = gratis.
+ */
+function wycena(int $liczba, bool $swieta, bool $magia, int $dzieci, int $dzis): array
+{
+    $poz = [];
+    if ($liczba > 0) {
+        $poz[] = ['Listy od Psotka: ' . nazwa_zamowienia($liczba, false, false), cena_listow($liczba), 1];
     }
-    $p = PUNKTY_CEN;
-    if ($n <= $p[0][0]) {
-        return $p[0][1];
-    }
-    for ($i = 1; $i < count($p); $i++) {
-        [$n0, $c0] = $p[$i - 1];
-        [$n1, $c1] = $p[$i];
-        if ($n <= $n1) {
-            $c = $c0 + ($c1 - $c0) * ($n - $n0) / ($n1 - $n0);
-            return (int)(round(($c + 1) / 100) * 100) - 1;
+    $bonus = $swieta && $liczba > 0 && $dzis <= BONUS_SWIETA_DO;
+    if ($swieta && $magia && $liczba > 0 && !$bonus) {
+        $poz[] = ['Pakiet Magiczne Święta: listy świąteczne + gra wigilijna', CENA_PAKIET_MAGICZNY, 1];
+    } else {
+        if ($swieta) {
+            $poz[] = ['Listy świąteczne od Psotka (25 i 26 grudnia, Sylwester, Trzech Króli)' . ($bonus ? ' – gratis do 6 grudnia' : ''), $bonus ? 0 : ($liczba > 0 ? CENA_SWIETA_DODATEK : CENA_SWIETA_OSOBNO), 1];
+        }
+        if ($magia) {
+            $poz[] = ['Gra wigilijna: Wigilijne śledztwo Psotka (do druku)', $liczba > 0 ? CENA_MAGIA : CENA_MAGIA_OSOBNO, 1];
         }
     }
-    return $p[count($p) - 1][1];
+    if ($dzieci > 1) {
+        $poz[] = ['Listy dla rodzeństwa', $liczba > 0 ? cena_rodzenstwa($liczba) : 900, $dzieci - 1];
+    }
+    return $poz;
 }
 
 /** Ile listów adwentowych da się jeszcze kupić danego dnia (ostatni zawsze 24 grudnia). */
