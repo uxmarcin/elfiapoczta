@@ -78,7 +78,7 @@ if ($swieta) {
     $pozycje[] = $pozycja('Listy świąteczne od Psotka (25 i 26 grudnia, Sylwester, Trzech Króli)', $liczba > 0 ? CENA_SWIETA_DODATEK : CENA_SWIETA_OSOBNO);
 }
 if ($magia) {
-    $pozycje[] = $pozycja('Piosenka od Mikołaja z imieniem dziecka i gra wigilijna', CENA_MAGIA);
+    $pozycje[] = $pozycja('Gra wigilijna: Wigilijne śledztwo Psotka (do druku)', CENA_MAGIA);
 }
 if ($dzieci > 1) {
     $pozycje[] = $pozycja('Listy dla rodzeństwa', CENA_RODZENSTWO, $dzieci - 1);

@@ -123,7 +123,7 @@
     var cz = [];
     if (n > 0) { cz.push(n + ' ' + slowo(n)); }
     if (swieta) { cz.push('listy świąteczne'); }
-    if (magia) { cz.push('piosenka i gra'); }
+    if (magia) { cz.push('gra wigilijna'); }
     if (dzieci > 1) { cz.push('rodzeństwo ×' + (dzieci - 1)); }
     document.getElementById('suma-opis').textContent = cz.length ? ' · ' + cz.join(', ') : '';
     var ps = document.getElementById('pasek-suma'), po = document.getElementById('pasek-opis');

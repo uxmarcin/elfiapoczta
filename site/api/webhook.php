@@ -42,16 +42,13 @@ if ($wyslij) {
         . '<p>Pod przyciskiem znajdziesz wszystkie listy do wydrukowania, legitymację Pomocnika Mikołaja, mapę warsztatu i certyfikat. '
         . 'Co wieczór o 18:00 przypomnimy Ci o liście na następny dzień.</p>';
     if ($z['magia']) {
-        $tresc .= '<p>Piosenkę od Mikołaja i wigilijną grę detektywistyczną wyślemy osobnym mailem w ciągu 24 godzin.</p>';
+        $tresc .= '<p>Na końcu znajdziesz też grę wigilijną „Wigilijne śledztwo Psotka”. Wydrukuj ją dzień przed Wigilią.</p>';
     }
     wyslij_mail($z['email'], 'Listy od Psotka są gotowe! ✉️', szablon_maila('Listy od Psotka są gotowe', $tresc, 'Otwórz listy do druku', link_listy($z['id'])));
 
     $wlasciciel = (string)cfg('owner_email', '');
     if ($wlasciciel !== '') {
         $info = '<p>Pakiet: ' . h($z['pakiet_nazwa']) . '<br>Dzieci: ' . h($imiona) . '<br>E-mail: ' . h($z['email']) . '</p>';
-        if ($z['magia']) {
-            $info .= '<p><strong>Do zrobienia ręcznie:</strong> piosenka z imieniem i gra wigilijna.</p>';
-        }
         wyslij_mail($wlasciciel, 'Nowe zamówienie: ' . $z['pakiet_nazwa'] . ' (' . $imiona . ')', szablon_maila('Nowe zamówienie', $info, 'Podgląd listów', link_listy($z['id'])));
     }
 }

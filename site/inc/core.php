@@ -20,7 +20,7 @@ function cfg(string $key, $default = null)
 const PUNKTY_CEN = [[1, 1299], [7, 2499], [14, 3999], [24, 6499]];
 const CENA_SWIETA_DODATEK = 1000;   // listy świąteczne do zakupu z listami adwentowymi
 const CENA_SWIETA_OSOBNO = 1500;    // same listy świąteczne (np. po Wigilii)
-const CENA_MAGIA = 2000;            // piosenka od Mikołaja + gra wigilijna
+const CENA_MAGIA = 2000;            // gra wigilijna „Wigilijne śledztwo Psotka”
 const DNI_SWIETA = [25, 26, 31, 37]; // 37 = 6 stycznia (31 + 6)
 
 function cena_listow(int $n): int
@@ -194,7 +194,7 @@ function nazwa_zamowienia(int $liczba, bool $swieta, bool $magia): string
         $cz[] = 'listy świąteczne';
     }
     if ($magia) {
-        $cz[] = 'piosenka i gra';
+        $cz[] = 'gra wigilijna';
     }
     return implode(' + ', $cz);
 }

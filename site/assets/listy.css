@@ -119,3 +119,32 @@ body{margin:0;background:#EDE6D8;font-family:Inter,system-ui,sans-serif;color:#3
   body.bez-ilustracji .kartka.ilustracja{display:none!important}
 }
 @media screen and (max-width:760px){.kartka.ilustracja{aspect-ratio:210/297}}
+
+/* ===== gra wigilijna ===== */
+.gra-naglowek{font-size:18px}
+.gra-start{font-size:17px}
+.gra-h{font-family:Fraunces,serif;font-size:30px;color:#A8261D;margin:0 0 4mm;text-align:center}
+.gra-lead{font-size:15px;line-height:1.6;text-align:center;color:#3A2A1E;margin:0 0 5mm}
+.gra-mini{font-size:12.5px;line-height:1.55;color:#5A4E36;text-align:center}
+.gra-instrukcja,.gra-detektyw{justify-content:flex-start}
+.gra-lista{font-size:14.5px;line-height:1.65;color:#3A2A1E;margin:0 0 6mm;padding-left:6mm}
+.gra-lista li{margin-bottom:2mm}
+.gra-tabela{width:100%;border-collapse:collapse;font-size:14px;margin:2mm 0 5mm}
+.gra-tabela th,.gra-tabela td{border:1.5px solid #E6D3AE;padding:3mm 4mm;text-align:left}
+.gra-tabela th{background:#FFF4D6;color:#A8261D}
+.kartka.gra-karty{padding:12mm 14mm;gap:6mm;justify-content:flex-start}
+.gra-karta{display:flex;gap:6mm;align-items:center;border:2.5px dashed #A8261D;border-radius:6mm;padding:6mm 7mm;background:linear-gradient(135deg,#FFF8E1,#FFFDF7 60%);min-height:78mm}
+.gra-litera{flex:none;width:34mm;height:34mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D27A,#C9922E);color:#fff;font-family:Fraunces,serif;font-weight:800;font-size:72px;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 rgba(0,0,0,.2);box-shadow:inset 0 0 0 2mm rgba(255,255,255,.35)}
+.gra-tresc{display:flex;flex-direction:column;gap:3mm}
+.gra-nr{font-family:Caveat,cursive;font-size:24px;color:#A8261D;font-weight:700}
+.gra-zad{font-size:14px;line-height:1.5;color:#3A2A1E}
+.gra-zagadka{font-family:Caveat,cursive;font-size:23px;line-height:1.25;color:#2F5D3A}
+.gra-zagadka b{font-family:Inter,sans-serif;font-size:13px;color:#2F5D3A;display:block;margin-bottom:1mm}
+.gra-ciecie{text-align:center;font-size:12px;color:#8A7A5A;margin-top:auto}
+.gra-ilu{width:46mm;margin:0 auto 3mm;display:block;border-radius:50%}
+.gra-okienka{display:flex;justify-content:center;gap:4mm;margin:4mm 0 8mm}
+.gra-okienka div{display:flex;flex-direction:column;align-items:center;gap:2mm}
+.gra-okienka span{width:22mm;height:26mm;border:2.5px solid #A8261D;border-radius:3mm;background:#fff}
+.gra-okienka i{font-style:normal;font-weight:700;color:#A8261D}
+.gra-pole{margin-top:8mm;border:2px dashed #C9B48A;border-radius:5mm;min-height:80mm;padding:5mm;font-size:14px;color:#5A4E36}
+@media print{.gra-litera,.gra-karta,.gra-tabela th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

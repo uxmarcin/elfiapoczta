@@ -48,9 +48,7 @@ $dzis = dzien_grudnia(time());
   <main class="info nie-drukuj">
     <h1>Listy od Psotka są gotowe!</h1>
     <p>Twoje zamówienie: <strong><?= h($z['pakiet_nazwa']) ?></strong>. Drukuj na zwykłym papierze A4. Kliknij „Drukuj wszystko” albo wydrukuj pojedynczy list przyciskiem przy nim. Co wieczór o 18:00 przypomnimy Ci mailem o liście na następny dzień.</p>
-    <?php if ($z['magia']): ?>
-    <p class="uwaga">Piosenkę od Mikołaja i wigilijną grę detektywistyczną wyślemy osobnym mailem w ciągu 24 godzin.</p>
-    <?php endif; ?>
+    <?php if ($z['magia']): ?><p class="uwaga">Na końcu znajdziesz też <a href="#gra-0">Wigilijne śledztwo Psotka</a>, czyli grę dla całej rodziny na 24 grudnia. Wydrukuj ją dzień wcześniej.</p><?php endif; ?>
     <nav class="spis">
       <?php foreach ($z['dzieci'] as $i => $d): foreach ($z['plan'] as $w): $k = 'c' . $i . '-d' . $w['dzien'] . '-' . $w['typ']; ?>
         <a href="#<?= h($k) ?>" class="<?= $w['dzien'] === $dzis + 1 ? 'jutro' : '' ?>"><?= count($z['dzieci']) > 1 ? h($d['imie']) . ' · ' : '' ?><?= h(data_listu((int)$w['dzien'])) ?></a>
@@ -66,6 +64,7 @@ $dzis = dzien_grudnia(time());
       <?php if ($n === 0): ?><?= html_legitymacji($d, crc32($z['id'] . $i) % 9000 + 1000) ?><?php endif; ?>
     <?php endforeach; ?>
     <?= html_certyfikatu($d) ?>
+    <?php if ($z['magia']): ?><div class="drukuj-jeden nie-drukuj gra-naglowek" id="gra-<?= (int)$i ?>"><b>Wigilijne śledztwo Psotka</b> · gra dla całej rodziny na 24 grudnia (6 stron)</div><?= html_gry($d) ?><?php endif; ?>
   <?php endforeach; ?>
 <?php endif; ?>
 
