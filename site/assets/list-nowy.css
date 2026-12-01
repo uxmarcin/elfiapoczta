@@ -1,0 +1,23 @@
+/* Podgląd listu na stronie: ten sam wygląd co wydrukowane listy (koperta lotnicza, czytelne pismo) */
+.list{background:#fff!important;border-radius:6px;transform:rotate(1deg)}
+.list::before{content:"";position:absolute;inset:8px;border:12px solid transparent;border-radius:4px;pointer-events:none;
+  border-image:repeating-linear-gradient(-45deg,#C8262A 0 14px,#fff 14px 28px,#2F5D3A 28px 42px,#fff 42px 56px) 42}
+.list{padding:48px 44px 46px!important}
+.list .list-naglowek{border-bottom:2px dashed #EBC9C3}
+.list .list-naglowek b{font-family:Nunito,system-ui,sans-serif!important;font-weight:900;font-variation-settings:normal;color:#C8262A}
+.list .list-naglowek span{color:#8A7B5C}
+.list .pismo{font-family:Nunito,system-ui,sans-serif!important;font-size:17px!important;line-height:1.6!important;font-weight:500;color:#2A2622!important}
+.list .pismo>div{margin:0 0 12px}
+.list .pismo .powitanie{font-family:Nunito,sans-serif;font-weight:900;font-size:36px!important;line-height:1.1;text-align:center;color:#C8262A!important;letter-spacing:-.4px;margin:4px 0 14px}
+.list .misja{border:2.5px dashed #2F5D3A!important;background:#F3F8F1!important;border-radius:14px;font-family:Nunito,sans-serif;font-weight:600;color:#1F3A26}
+.list .misja strong{color:#C8262A}
+.list .podpis{font-family:Nunito,sans-serif!important;font-weight:900;font-size:26px!important;line-height:1.15;color:#2F7D3A!important;letter-spacing:-.3px}
+.list .ps{font-family:Nunito,sans-serif!important;font-size:14.5px!important;line-height:1.5;font-weight:600;color:#5A4E40!important}
+.hero-list .list.zwiniety::after{background:linear-gradient(rgba(255,255,255,0),#fff 80%)!important}
+@media (max-width:720px){
+  .list{padding:38px 26px 34px!important;transform:none}
+  .list::before{inset:6px;border-width:9px}
+  .list .pismo{font-size:16px!important}
+  .list .pismo .powitanie{font-size:30px!important}
+  .list .podpis{font-size:23px!important}
+}
