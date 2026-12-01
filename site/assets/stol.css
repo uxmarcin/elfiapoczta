@@ -43,3 +43,6 @@
 @media (min-width:721px){
   .hero.hero-stol .hero-tekst{justify-content:center;padding-top:24px;padding-bottom:110px}
 }
+/* odstęp nagłówka kroku od kafelków pakietów (plakietki „Na start” wystają nad kafelki) */
+.formularz legend{margin-bottom:14px}
+.formularz legend+.kafle,.formularz legend+[role=radiogroup]{margin-top:30px}
