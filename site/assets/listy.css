@@ -419,3 +419,32 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 
 .dokoncz{background:#EAF2E6;border:1px solid #CFE0C8;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.5;color:#2B4A33;max-width:720px;margin:10px auto}
 .dokoncz a{display:inline-block;margin-left:6px;background:#2F5D3A;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none}
+
+/* ===== Nowy wygląd listu (2026-12): koperta lotnicza, czytelne pismo ===== */
+.kartka.list{background:#fff;padding:22mm 21mm 18mm;font-family:Nunito,system-ui,sans-serif}
+.kartka.list .ramka{inset:6mm;border:4.2mm solid transparent;border-radius:2mm;border-image:repeating-linear-gradient(-45deg,#C8262A 0 5mm,#fff 5mm 10mm,#2F5D3A 10mm 15mm,#fff 15mm 20mm) 42}
+.kartka.list .ramka2{inset:11.4mm;border:1px solid #F0D9D5;border-radius:1mm}
+.kartka.list .nad{font-family:Nunito,sans-serif;font-weight:800;font-size:10px;letter-spacing:2.2px;color:#8A7B5C}
+.kartka.list .marka{font-family:Nunito,sans-serif;font-weight:900;font-size:26px;color:#C8262A;letter-spacing:-.2px;margin-top:2px}
+.kartka.list .data{font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:#2F5D3A;margin-top:1px}
+.kartka.list hr{border:0;border-top:2px dashed #EBC9C3;margin:5mm 0 6mm}
+.kartka.list .pismo{font-family:Nunito,system-ui,sans-serif;font-size:15.5px;line-height:1.55;font-weight:500;color:#2A2622}
+.kartka.list .pismo .powitanie{font-family:Nunito,sans-serif;font-weight:900;font-size:34px;line-height:1.1;color:#C8262A;letter-spacing:-.4px;margin-bottom:12px}
+.kartka.list .pismo p{margin:0 0 10px}
+.kartka.list .misja{border:2.5px dashed #2F5D3A;background:#F3F8F1;border-radius:4mm;font-family:Nunito,sans-serif;font-size:14.5px;font-weight:600;line-height:1.5;color:#1F3A26}
+.kartka.list .misja .etykieta{font-family:Nunito,sans-serif;font-weight:900;font-size:13px;letter-spacing:1.8px;color:#C8262A}
+.kartka.list .check{font-family:Nunito,sans-serif;font-weight:700;color:#2F5D3A}
+.kartka.list .check span{border:2px solid #2F5D3A}
+.kartka.list .podpis{font-family:Nunito,sans-serif;font-weight:900;font-size:26px;line-height:1.15;color:#2F7D3A;letter-spacing:-.3px}
+.kartka.list .ps{font-family:Nunito,sans-serif;font-size:13.5px;line-height:1.5;font-weight:600;color:#5A4E40}
+.kartka.list .rodzic{font-family:Nunito,sans-serif}
+.kartka.list footer{font-family:Nunito,sans-serif;font-weight:700;color:#9A8B78}
+@media print{.kartka.list{padding:20mm 20mm 15mm}}
+@media screen and (max-width:820px){.kartka.list{padding:30px 24px}.kartka.list .ramka{inset:6px;border-width:10px}.kartka.list .ramka2{display:none}}
+.kartka.list .pismo{font-size:16.5px;line-height:1.45}
+.kartka.list .pismo .powitanie{font-size:38px;text-align:center;margin:1mm 0 5mm}
+.kartka.list .misja{font-size:15px}
+.kartka.list .misja .etykieta{font-size:13px}
+.kartka.list .podpis{font-size:28px}
+.kartka.list .ps{font-size:14px}
+.kartka.list .podpis-elf{width:26mm}
