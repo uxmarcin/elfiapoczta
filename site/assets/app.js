@@ -414,13 +414,16 @@
   function plecPodgladu() { var b = document.querySelector('[data-plec][aria-pressed="true"]'); return b ? b.getAttribute('data-plec') : 'c'; }
   // Złoty przycisk w nagłówku: przewiń do podglądu i od razu daj wpisać imię
   (function () {
-    var cta = document.getElementById('cta-imie'), pole = document.getElementById('podglad-imie');
-    if (!cta || !pole) { return; }
+    var cta = document.getElementById('cta-imie');
+    if (!cta) { return; }
     cta.addEventListener('click', function (e) {
+      var pole = document.getElementById('podglad-imie') || document.querySelector('#zamow [data-name="imie"]');
+      var cel = document.getElementById('podglad-imie') ? document.getElementById('podglad') : (pole && pole.closest('.dziecko')) || document.getElementById('zamow');
+      if (!pole || !cel) { return; }
       e.preventDefault();
       // fokus od razu w obsłudze kliknięcia: tylko wtedy iPhone (też w aplikacji Facebooka) otwiera klawiaturę
       try { pole.focus({ preventScroll: true }); } catch (er) { pole.focus(); }
-      document.getElementById('podglad').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      cel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   })();
   // Podgląd listu w hero

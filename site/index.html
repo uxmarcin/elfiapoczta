@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/telefon.css?v=1">
 <link rel="stylesheet" href="assets/stol.css?v=5">
 <link rel="stylesheet" href="assets/list-nowy.css?v=3">
+<link rel="stylesheet" href="assets/pokaz.css?v=1">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -54,8 +55,8 @@
     <h1>List od elfa<br>z <em>imieniem</em><br>Twojego dziecka</h1>
     <p class="lead">Codziennie nowa przygoda i mała misja od Psotka. Zamów dziś, a pierwszy list wydrukujesz jeszcze dziś wieczorem.</p>
     <div class="cta-row">
-      <a href="#podglad" class="btn btn-gold" id="cta-imie">Wpisz imię i zobacz list</a>
-      <a href="#zamow" class="btn btn-ghost-jasny">Zamawiam od&nbsp;<i data-cena-tydz>29,99 zł</i></a>
+      <a href="#zamow" class="btn btn-gold" id="cta-imie">Wpisz imię dziecka</a>
+      <a href="#podglad" class="btn btn-ghost-jasny">Zobacz przykładowe listy</a>
     </div>
   </div>
 </header>
@@ -82,46 +83,115 @@
   </div>
 </div>
 
-<section id="podglad" class="sekcja papier">
-  <div class="wrap podglad-uklad">
-    <div class="podglad-tekst">
-      <span class="kicker">Zajrzyj do koperty</span>
-      <h2 class="h2">Wpisz imię. Zobacz list.</h2>
-      <p class="lead">Tak wygląda pierwszy list od Psotka. Wpisz imię dziecka i wybierz córkę lub syna. List zmieni się na Twoich oczach.</p>
-      <div class="podglad-box">
-        <label for="podglad-imie">Imię dziecka</label>
-        <div class="row">
-          <input id="podglad-imie" class="input-dark" type="text" value="" placeholder="np. Zosia, Antek" maxlength="20" autocomplete="off" autocapitalize="words">
-          <div class="toggle" role="group" aria-label="Dla kogo są listy">
-            <button type="button" data-plec="c" aria-pressed="true">Dla córki</button>
-            <button type="button" data-plec="s" aria-pressed="false">Dla syna</button>
-          </div>
-        </div>
-        <small class="podglad-podp">List zmienia się od razu. Imię przeniesiemy do zamówienia.</small>
-        <a href="#podglad-list" class="podglad-strzalka">Zobacz list <span aria-hidden="true">↓</span></a>
-      </div>
-      <img class="spot unosi podglad-elf" src="assets/img/psotek.webp?v=63" alt="Elf Psotek z listem w dłoniach" width="1024" height="1024" loading="lazy">
-    </div>
 
-    <div class="hero-list" id="podglad-list">
-      <div class="list list2-www">
-        <div class="l2w-gora"><span>Elfia Poczta · 1 grudnia</span><img src="assets/img/av-psotek.png?v=63" alt="" width="160" height="160"></div>
-        <div class="l2w-naglowek"><div class="l2w-okrzyk">CZEŚĆ!</div><div class="l2w-wstega" aria-hidden="true"></div></div>
-        <div class="l2w-srodek">
-          <img class="l2w-ilu" src="assets/img/ilu-1.webp?v=63" alt="Psotek z Mikołajem przy biurku z listami" width="1024" height="1536" loading="lazy">
-          <div class="l2w-tekst">
-            <div class="powitanie"><span data-c="Kochana" data-s="Kochany">Kochana</span> <span data-imie>Zosiu</span>!</div>
-            <p>Psst! To ja zostawiłem ten list, kiedy <span data-c="spałaś" data-s="spałeś">spałaś</span>. Jestem Psotek, najmłodszy elf Świętego Mikołaja, ten z rudymi włosami.</p>
-            <p>Wczoraj Mikołaj pokazał mi Twoje imię w Wielkiej Księdze. Słyszałem, że <span class="zakresl"><span data-c="byłaś bardzo dzielna" data-s="byłeś bardzo dzielny">byłaś bardzo dzielna</span> u dentysty</span>! Od jutra co rano zostawię Ci list.</p>
+
+
+
+<section class="sekcja">
+  <div class="wrap rodzice">
+    <div class="rodzice-tekst">
+      <span class="kicker">Dla rodziców</span>
+      <h2 class="h2">Efekt WOW co rano. Przez cały Adwent.</h2>
+      <p class="lead">Jeden list dziennie i dziecko samo wyskakuje z łóżka. Bez budzenia, bez marudzenia. Biegnie prosto do okna, bo wie, że Psotek znowu coś zostawił.</p>
+      <figure class="film-karta"><video src="assets/video/scenka-4.mp4?v=2" poster="assets/video/scenka-4.jpg?v=2" muted loop playsinline preload="none" data-film-auto aria-label="Rodzeństwo śmieje się, każde z własnym listem od Psotka"></video><figcaption>Rodzeństwo? Psotek pisze do każdego</figcaption></figure>
+    </div>
+    <div class="siatka">
+      <div class="mini"><h3>Imię dziecka w każdym liście</h3><p>Psotek pisze do Twojego dziecka po imieniu i wie, z czego jest dumne. Ono naprawdę uwierzy, że elf je zna.</p></div>
+      <div class="mini"><h3>Mniej marudzenia, więcej pomagania</h3><p>W każdym liście mała misja: posprzątać klocki, zrobić laurkę dla babci. Kiedy prosi elf, wszystko idzie szybciej.</p></div>
+      <div class="mini"><h3>Gotowe w minutę</h3><p>Drukujesz wieczorem, kładziesz na parapecie i gotowe. Zero przygotowań. O tym, który list jest na jutro, przypomnimy Ci mailem.</p></div>
+      <div class="mini"><h3>Pamiątka na lata</h3><p>Listy, legitymacja Pomocnika Mikołaja i certyfikat z Listy Grzecznych Dzieci. Takie rzeczy chowa się do pudełka i wyjmuje po latach.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="zamow" class="sekcja">
+  <div class="wrap zamow">
+    <div class="naglowek naglowek-srodek" style="margin-bottom:32px">
+      <span class="kicker">Zamówienie</span>
+      <h2 class="h2">Opowiedz Psotkowi o swoim dziecku</h2>
+      <p class="lead">Kilka słów wystarczy. Im konkretniej, tym większe WOW rano.</p>
+    </div>
+    <form class="formularz" action="api/checkout.php" method="post" id="formularz" data-clarity-mask="true">
+      <div class="blad" id="blad" hidden></div>
+      <fieldset>
+        <legend>1. Wybierz pakiet</legend>
+        <div class="kafle-pakietow" role="radiogroup" aria-label="Pakiet listów">
+          <button type="button" class="kafel" data-wybierz="7" role="radio" aria-checked="true">
+            <span class="kafel-etykieta">Na start</span>
+            <b>Pierwszy tydzień</b>
+            <span class="kafel-daty" data-daty="7">7 listów od jutra</span>
+            <span class="kafel-cena">29,99 zł</span>
+            <span class="kafel-pod">ok. 4,28 zł za poranek</span>
+          </button>
+          <button type="button" class="kafel kafel-polecany" data-wybierz="max" role="radio" aria-checked="false">
+            <span class="kafel-etykieta">Psotek poleca</span>
+            <b>Cały Adwent</b>
+            <span class="kafel-daty" data-daty="24">24 listy od jutra do Wigilii</span>
+            <span class="kafel-cena" data-cena-max>64,99 zł</span>
+            <span class="kafel-pod">gra „Wigilijny detektyw” gratis<span data-bonus hidden> i listy świąteczne gratis</span></span>
+          </button>
+        </div>
+        <button type="button" class="inna-liczba" id="inna-liczba" aria-expanded="false" aria-controls="liczba-box">Inna liczba poranków</button>
+        <div class="liczba-box" id="liczba-box" hidden>
+          <div class="liczba-gora">
+            <button type="button" class="krok-btn" id="mniej" aria-label="Mniej listów">−</button>
+            <div class="liczba-wynik"><b id="liczba-wartosc">7</b><span id="liczba-slowo">listów</span></div>
+            <button type="button" class="krok-btn" id="wiecej" aria-label="Więcej listów">+</button>
+          </div>
+          <label for="liczba" class="sr-only">Liczba listów</label>
+          <input type="range" id="liczba" name="liczba" min="1" max="24" value="7">
+          <p class="liczba-opis" id="liczba-opis">Od jutra przez 7 poranków.</p>
+          <p class="liczba-cena" id="liczba-cena" aria-live="polite"></p>
+        </div>
+        <p class="po-wigilii" id="po-wigilii" hidden>Wigilia już za nami, ale Psotek wciąż pisze! Zamów listy świąteczne: przyjdą do 6 stycznia.</p>
+        <label class="opcja"><input type="checkbox" name="swieta" value="1" id="opcja-swieta"><span><b>Listy świąteczne <em id="cena-swieta">+4,99 zł</em></b>25 i 26 grudnia, Sylwester i Trzech Króli</span></label>
+        <label class="opcja opcja-gra" id="opcja-magia-label"><input type="checkbox" name="magia" value="1" id="opcja-magia"><img src="assets/img/detektyw.webp?v=63" alt="" width="1024" height="1024" loading="lazy"><span><b><span id="gra-tytul">Dodaj grę</span> „Wigilijny detektyw” <em id="cena-magia">+4,99 zł</em></b>Wigilijna tajemnica od Psotka, którą dziecko rozwiąże, zanim zabłyśnie pierwsza gwiazdka. <span class="gra-dopisek" id="gra-dopisek"></span></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>2. Kto dostanie listy?</legend>
+        <div class="ile-dzieci">
+          <span class="ile-dzieci-pyt" id="ile-dzieci-pyt">Ile dzieci dostanie listy?</span>
+          <div class="ile-stepper" role="group" aria-labelledby="ile-dzieci-pyt">
+            <button type="button" class="krok-btn" id="dzieci-mniej" aria-label="Mniej dzieci" disabled>−</button>
+            <output id="dzieci-ile" aria-live="polite">1</output>
+            <button type="button" class="krok-btn" id="dzieci-wiecej" aria-label="Więcej dzieci">+</button>
           </div>
         </div>
-        <div class="l2w-misja"><span class="l2w-kratka" aria-hidden="true"></span><div><b>Misja na dziś</b>Narysuj siebie i połóż rysunek na parapecie. W nocy zajrzę przez okno i zobaczę, do kogo piszę!</div></div>
-        <div class="l2w-dol"><div class="ps">P.S. Dołączam mapę warsztatu i Twoją legitymację Pomocnika. Schowaj je przed reniferką Kometką, bo zjada papier!</div><div class="podpis">Ściskam Cię mocno,<br>Twój Psotek</div></div>
+        <p class="ile-dzieci-info" id="dzieci-info">Każde dziecko dostaje własne listy, ze swoim imieniem. Rodzeństwo: <b data-doplata>+9,99 zł</b> za każde kolejne dziecko.</p>
+        <div class="zakladki" id="zakladki" role="tablist" hidden></div>
+        <div id="dzieci"></div>
+      </fieldset>
+      <label class="zgoda"><input type="checkbox" name="zgoda" value="1" required><span>Akceptuję <a href="regulamin.html" target="_blank">regulamin</a> i chcę dostać listy od razu po płatności. Przyjmuję do wiadomości, że przy treści cyfrowej dostarczonej od razu nie przysługuje prawo do odstąpienia od umowy.</span></label>
+      <div class="podsumowanie">
+        <div class="suma"><span class="suma-gora">Razem: <b id="suma">29,99 zł</b></span><span id="suma-opis"></span></div>
+        <p class="dopelnij" id="dopelnij" hidden></p>
+        <button type="submit" class="btn btn-red" id="zaplac">Zamawiam i płacę</button>
+        <p class="od-razu" id="od-razu"><b>Zamów dziś, a pierwszy list wydrukujesz jeszcze dziś wieczorem.</b> Jutro rano czeka na parapecie.</p>
       </div>
-      
-      <p class="pod-listem">To dopiero początek. Każdy kolejny list to nowa przygoda z warsztatu i nowa misja na dziś.</p>
-      <a href="#zamow" class="btn btn-red pod-listem-btn">Chcę takie listy</a>
+      <div class="podsumowanie-koniec" aria-hidden="true"></div>
+      <div class="platnosci">Płacisz BLIKiem, kartą, Apple Pay lub Google Pay przez Stripe. E-mail podasz na stronie płatności. Tam wyślemy link do listów i wieczorne przypomnienia.</div>
+    </form>
+  </div>
+</section>
+
+<section id="podglad" class="sekcja papier pokaz">
+  <div class="wrap">
+    <div class="naglowek naglowek-srodek">
+      <span class="kicker">Zajrzyj do koperty</span>
+      <h2 class="h2">Tak wyglądają listy od Psotka</h2>
+      <p class="lead">Każdy list ma imię Twojego dziecka, nową przygodę z warsztatu Mikołaja i małą misję na dziś. Krótki, kolorowy, gotowy do druku.</p>
     </div>
+    <div class="wachlarz" id="podglad-list">
+      <figure class="w-karta w-lewa"><img src="assets/img/przyklad-d3.webp?v=1" alt="List „Apsik!” z 3 grudnia: reniferka Kometka ma katar" width="900" height="1273" loading="lazy"><figcaption>3 grudnia · Kometka ma katar</figcaption></figure>
+      <figure class="w-karta w-srodek"><img src="assets/img/przyklad-d1.webp?v=1" alt="Pierwszy list „Cześć!” z 1 grudnia, z imieniem Zosia" width="900" height="1273" loading="lazy"><figcaption>1 grudnia · Psotek się przedstawia</figcaption></figure>
+      <figure class="w-karta w-prawa"><img src="assets/img/przyklad-d14.webp?v=1" alt="List „Akta sprawy” z 14 grudnia: śledztwo w sprawie Złotego Dzwoneczka" width="900" height="1273" loading="lazy"><figcaption>14 grudnia · Śledztwo trwa</figcaption></figure>
+    </div>
+    <ul class="pokaz-cechy">
+      <li><b>Imię dziecka</b>w powitaniu i w historii</li>
+      <li><b>Codziennie nowa przygoda</b>Kometka, Bombka, Złoty Dzwoneczek</li>
+      <li><b>Misja na dziś</b>do odhaczenia w kratce</li>
+    </ul>
+    <div class="pokaz-cta"><a href="#zamow" class="btn btn-red">Wpisz imię dziecka i zamów</a></div>
   </div>
 </section>
 
@@ -237,22 +307,7 @@
   </div>
 </section>
 
-<section class="sekcja">
-  <div class="wrap rodzice">
-    <div class="rodzice-tekst">
-      <span class="kicker">Dla rodziców</span>
-      <h2 class="h2">Efekt WOW co rano. Przez cały Adwent.</h2>
-      <p class="lead">Jeden list dziennie i dziecko samo wyskakuje z łóżka. Bez budzenia, bez marudzenia. Biegnie prosto do okna, bo wie, że Psotek znowu coś zostawił.</p>
-      <figure class="film-karta"><video src="assets/video/scenka-4.mp4?v=2" poster="assets/video/scenka-4.jpg?v=2" muted loop playsinline preload="none" data-film-auto aria-label="Rodzeństwo śmieje się, każde z własnym listem od Psotka"></video><figcaption>Rodzeństwo? Psotek pisze do każdego</figcaption></figure>
-    </div>
-    <div class="siatka">
-      <div class="mini"><h3>Imię dziecka w każdym liście</h3><p>Psotek pisze do Twojego dziecka po imieniu i wie, z czego jest dumne. Ono naprawdę uwierzy, że elf je zna.</p></div>
-      <div class="mini"><h3>Mniej marudzenia, więcej pomagania</h3><p>W każdym liście mała misja: posprzątać klocki, zrobić laurkę dla babci. Kiedy prosi elf, wszystko idzie szybciej.</p></div>
-      <div class="mini"><h3>Gotowe w minutę</h3><p>Drukujesz wieczorem, kładziesz na parapecie i gotowe. Zero przygotowań. O tym, który list jest na jutro, przypomnimy Ci mailem.</p></div>
-      <div class="mini"><h3>Pamiątka na lata</h3><p>Listy, legitymacja Pomocnika Mikołaja i certyfikat z Listy Grzecznych Dzieci. Takie rzeczy chowa się do pudełka i wyjmuje po latach.</p></div>
-    </div>
-  </div>
-</section>
+
 
 <section id="opinie" class="sekcja papier" hidden>
   <div class="wrap">
@@ -273,75 +328,7 @@
   </div>
 </section>
 
-<section id="zamow" class="sekcja">
-  <div class="wrap zamow">
-    <div class="naglowek naglowek-srodek" style="margin-bottom:32px">
-      <span class="kicker">Zamówienie</span>
-      <h2 class="h2">Opowiedz Psotkowi o swoim dziecku</h2>
-      <p class="lead">Kilka słów wystarczy. Im konkretniej, tym większe WOW rano.</p>
-    </div>
-    <form class="formularz" action="api/checkout.php" method="post" id="formularz" data-clarity-mask="true">
-      <div class="blad" id="blad" hidden></div>
-      <fieldset>
-        <legend>1. Wybierz pakiet</legend>
-        <div class="kafle-pakietow" role="radiogroup" aria-label="Pakiet listów">
-          <button type="button" class="kafel" data-wybierz="7" role="radio" aria-checked="true">
-            <span class="kafel-etykieta">Na start</span>
-            <b>Pierwszy tydzień</b>
-            <span class="kafel-daty" data-daty="7">7 listów od jutra</span>
-            <span class="kafel-cena">29,99 zł</span>
-            <span class="kafel-pod">ok. 4,28 zł za poranek</span>
-          </button>
-          <button type="button" class="kafel kafel-polecany" data-wybierz="max" role="radio" aria-checked="false">
-            <span class="kafel-etykieta">Psotek poleca</span>
-            <b>Cały Adwent</b>
-            <span class="kafel-daty" data-daty="24">24 listy od jutra do Wigilii</span>
-            <span class="kafel-cena" data-cena-max>64,99 zł</span>
-            <span class="kafel-pod">gra „Wigilijny detektyw” gratis<span data-bonus hidden> i listy świąteczne gratis</span></span>
-          </button>
-        </div>
-        <button type="button" class="inna-liczba" id="inna-liczba" aria-expanded="false" aria-controls="liczba-box">Inna liczba poranków</button>
-        <div class="liczba-box" id="liczba-box" hidden>
-          <div class="liczba-gora">
-            <button type="button" class="krok-btn" id="mniej" aria-label="Mniej listów">−</button>
-            <div class="liczba-wynik"><b id="liczba-wartosc">7</b><span id="liczba-slowo">listów</span></div>
-            <button type="button" class="krok-btn" id="wiecej" aria-label="Więcej listów">+</button>
-          </div>
-          <label for="liczba" class="sr-only">Liczba listów</label>
-          <input type="range" id="liczba" name="liczba" min="1" max="24" value="7">
-          <p class="liczba-opis" id="liczba-opis">Od jutra przez 7 poranków.</p>
-          <p class="liczba-cena" id="liczba-cena" aria-live="polite"></p>
-        </div>
-        <p class="po-wigilii" id="po-wigilii" hidden>Wigilia już za nami, ale Psotek wciąż pisze! Zamów listy świąteczne: przyjdą do 6 stycznia.</p>
-        <label class="opcja"><input type="checkbox" name="swieta" value="1" id="opcja-swieta"><span><b>Listy świąteczne <em id="cena-swieta">+4,99 zł</em></b>25 i 26 grudnia, Sylwester i Trzech Króli</span></label>
-        <label class="opcja opcja-gra" id="opcja-magia-label"><input type="checkbox" name="magia" value="1" id="opcja-magia"><img src="assets/img/detektyw.webp?v=63" alt="" width="1024" height="1024" loading="lazy"><span><b><span id="gra-tytul">Dodaj grę</span> „Wigilijny detektyw” <em id="cena-magia">+4,99 zł</em></b>Wigilijna tajemnica od Psotka, którą dziecko rozwiąże, zanim zabłyśnie pierwsza gwiazdka. <span class="gra-dopisek" id="gra-dopisek"></span></span></label>
-      </fieldset>
-      <fieldset>
-        <legend>2. Kto dostanie listy?</legend>
-        <div class="ile-dzieci">
-          <span class="ile-dzieci-pyt" id="ile-dzieci-pyt">Ile dzieci dostanie listy?</span>
-          <div class="ile-stepper" role="group" aria-labelledby="ile-dzieci-pyt">
-            <button type="button" class="krok-btn" id="dzieci-mniej" aria-label="Mniej dzieci" disabled>−</button>
-            <output id="dzieci-ile" aria-live="polite">1</output>
-            <button type="button" class="krok-btn" id="dzieci-wiecej" aria-label="Więcej dzieci">+</button>
-          </div>
-        </div>
-        <p class="ile-dzieci-info" id="dzieci-info">Każde dziecko dostaje własne listy, ze swoim imieniem. Rodzeństwo: <b data-doplata>+9,99 zł</b> za każde kolejne dziecko.</p>
-        <div class="zakladki" id="zakladki" role="tablist" hidden></div>
-        <div id="dzieci"></div>
-      </fieldset>
-      <label class="zgoda"><input type="checkbox" name="zgoda" value="1" required><span>Akceptuję <a href="regulamin.html" target="_blank">regulamin</a> i chcę dostać listy od razu po płatności. Przyjmuję do wiadomości, że przy treści cyfrowej dostarczonej od razu nie przysługuje prawo do odstąpienia od umowy.</span></label>
-      <div class="podsumowanie">
-        <div class="suma"><span class="suma-gora">Razem: <b id="suma">29,99 zł</b></span><span id="suma-opis"></span></div>
-        <p class="dopelnij" id="dopelnij" hidden></p>
-        <button type="submit" class="btn btn-red" id="zaplac">Zamawiam i płacę</button>
-        <p class="od-razu" id="od-razu"><b>Zamów dziś, a pierwszy list wydrukujesz jeszcze dziś wieczorem.</b> Jutro rano czeka na parapecie.</p>
-      </div>
-      <div class="podsumowanie-koniec" aria-hidden="true"></div>
-      <div class="platnosci">Płacisz BLIKiem, kartą, Apple Pay lub Google Pay przez Stripe. E-mail podasz na stronie płatności. Tam wyślemy link do listów i wieczorne przypomnienia.</div>
-    </form>
-  </div>
-</section>
+
 
 <template id="szablon-dziecka">
   <div class="dziecko" role="tabpanel">
@@ -421,7 +408,7 @@
 
 <script src="assets/licznik.js?v=71" defer></script>
 <script src="assets/zgoda.js?v=63"></script>
-<script src="assets/app.js?v=64"></script>
+<script src="assets/app.js?v=65"></script>
 <script src="assets/telefon.js?v=1" defer></script>
 <script src="assets/duma.js?v=2" defer></script>
 <script src="assets/filmy.js?v=64" defer></script>

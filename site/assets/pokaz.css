@@ -1,0 +1,29 @@
+/* Sekcja „Tak wyglądają listy od Psotka”: trzy listy rozłożone jak wachlarz */
+.pokaz .naglowek{max-width:720px;margin-left:auto;margin-right:auto}
+.wachlarz{position:relative;display:flex;justify-content:center;align-items:flex-start;margin:44px auto 0;max-width:1060px;min-height:520px}
+.w-karta{margin:0;width:min(34%,340px);flex:none;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.w-karta img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 24px 50px rgba(59,42,30,.25),0 4px 10px rgba(59,42,30,.12);background:#F6EEDF}
+.w-karta figcaption{text-align:center;font:800 13px/1.3 Nunito,sans-serif;letter-spacing:.4px;color:#7A6650;margin-top:16px}
+.w-lewa{transform:rotate(-6deg) translate(40px,34px);z-index:1}
+.w-srodek{z-index:3;width:min(38%,380px)}
+.w-prawa{transform:rotate(6deg) translate(-40px,34px);z-index:2}
+.w-karta:hover{z-index:4}
+.w-lewa:hover{transform:rotate(-3deg) translate(30px,10px) scale(1.03)}
+.w-prawa:hover{transform:rotate(3deg) translate(-30px,10px) scale(1.03)}
+.w-srodek:hover{transform:translateY(-8px) scale(1.02)}
+.pokaz-cechy{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin:48px auto 0;padding:0;max-width:900px}
+.pokaz-cechy li{background:#fff;border-radius:16px;padding:14px 20px;font:600 14.5px/1.35 Nunito,sans-serif;color:#6B5A44;box-shadow:0 6px 18px rgba(59,42,30,.08);text-align:left}
+.pokaz-cechy b{display:block;font:900 16px/1.2 Nunito,sans-serif;color:#C8262A;margin-bottom:2px}
+.pokaz-cta{text-align:center;margin-top:30px}
+@media (prefers-reduced-motion:reduce){.w-karta{transition:none}}
+@media (max-width:720px){
+  .wachlarz{margin-top:28px;min-height:0;overflow:hidden;padding:10px 0 30px}
+  .w-karta{width:46%}
+  .w-srodek{width:58%}
+  .w-lewa{transform:rotate(-7deg) translate(34%,26px);width:44%}
+  .w-prawa{transform:rotate(7deg) translate(-34%,26px);width:44%}
+  .w-lewa figcaption,.w-prawa figcaption{display:none}
+  .pokaz-cechy{margin-top:20px}
+  .pokaz-cechy li{width:100%;box-sizing:border-box}
+  .pokaz-cta .btn{width:100%}
+}
