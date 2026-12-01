@@ -73,7 +73,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 $klucz = (string)(cfg('panel_key', '') ?: cfg('cron_key', ''));
 if ($klucz === '' || !hash_equals($klucz, (string)($_GET['key'] ?? ''))) {
-    http_response_code(404);
+    // Bez klucza: prosty formularz zamiast pustej strony
+    http_response_code(isset($_GET['key']) ? 403 : 200);
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Robots-Tag: noindex');
+    $zly = isset($_GET['key']) ? '<p style="color:#A52A2A">Ten klucz nie pasuje. Sprawdź, czy to ten z sekretu PANEL_KEY (albo CRON_KEY) na GitHubie.</p>' : '';
+    echo '<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Panel</title><body style="font:16px system-ui;margin:24px"><h1>Panel Elfiej Poczty</h1>' . $zly . ($klucz === '' ? '<p>Panel nie ma jeszcze ustawionego klucza.</p>' : '') . '<form method="get"><input type="password" name="key" placeholder="Klucz panelu" autofocus style="font-size:18px;padding:10px;width:260px"> <button style="font-size:18px;padding:10px 16px">Wejdź</button></form>';
     exit;
 }
 header('Content-Type: text/html; charset=utf-8');
