@@ -26,6 +26,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     header('Cache-Control: no-store');
     $e = (string)($_POST['e'] ?? '');
     $z = (string)($_POST['z'] ?? '');
+    // „Kto jest teraz na stronie”: co 30 s strona wysyła sygnał z losowym numerem wczytania (trzymanym tylko w pamięci karty)
+    if ($e === 'ping' && $dir !== null) {
+        $id = preg_replace('/[^a-z0-9]/', '', (string)($_POST['i'] ?? ''));
+        $str = in_array($_POST['p'] ?? '', ['glowna', 'placowki', 'inne'], true) ? $_POST['p'] : 'inne';
+        if (strlen($id) >= 8 && strlen($id) <= 24) {
+            $f = @fopen($dir . '/teraz.json', 'c+');
+            if ($f && flock($f, LOCK_EX)) {
+                $t = time();
+                $dane = json_decode((string)stream_get_contents($f), true) ?: [];
+                $dane = array_filter($dane, fn($w) => is_array($w) && $t - (int)$w[0] < 120);
+                if (count($dane) < 5000) {
+                    $dane[$id] = [$t, $str, in_array($z, LICZNIK_ZRODLA, true) ? $z : 'inne'];
+                }
+                ftruncate($f, 0); rewind($f); fwrite($f, json_encode($dane)); fflush($f); flock($f, LOCK_UN);
+            }
+            if ($f) { fclose($f); }
+        }
+        http_response_code(204);
+        exit;
+    }
     if ($dir === null || !in_array($e, LICZNIK_ZDARZENIA, true)) {
         http_response_code(204);
         exit;
@@ -51,7 +71,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     exit;
 }
 
-$klucz = (string)cfg('cron_key', '');
+$klucz = (string)(cfg('panel_key', '') ?: cfg('cron_key', ''));
 if ($klucz === '' || !hash_equals($klucz, (string)($_GET['key'] ?? ''))) {
     http_response_code(404);
     exit;
@@ -66,6 +86,17 @@ $nazwy = [
     'zamowienie_start' => 'Przejście do płatności', 'placowki_wejscie' => 'Placówki: wejścia', 'placowki_zamowienie' => 'Placówki: do płatności',
 ];
 echo '<!doctype html><meta name="viewport" content="width=device-width"><title>Licznik</title><style>body{font:14px system-ui;margin:16px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px;text-align:right}th:first-child,td:first-child{text-align:left}</style>';
+$teraz = [];
+if ($dir && is_file("$dir/teraz.json")) {
+    $t = time();
+    foreach (json_decode((string)file_get_contents("$dir/teraz.json"), true) ?: [] as $w) {
+        if (is_array($w) && $t - (int)$w[0] <= 75) { $teraz[] = $w; }
+    }
+}
+$ileStr = static fn(string $s) => count(array_filter($teraz, fn($w) => $w[1] === $s));
+$ileZr = static fn(string $s) => count(array_filter($teraz, fn($w) => $w[2] === $s));
+echo '<meta http-equiv="refresh" content="20"><style>.teraz{display:inline-block;padding:16px 22px;border-radius:14px;background:#F4FAF2;border:2px solid #2F6B3F;margin:4px 0 18px}.teraz b{font-size:44px;color:#2F6B3F;display:block;line-height:1}.teraz small{color:#555}</style>';
+echo '<div class="teraz"><small>Teraz na stronie (ostatnia minuta)</small><b>' . count($teraz) . '</b><small>strona główna: ' . $ileStr('glowna') . ' · przedszkola: ' . $ileStr('placowki') . ' · z reklam Meta: ' . $ileZr('meta') . ' · z Google: ' . $ileZr('google') . '</small></div><p><small>Odświeża się samo co 20 sekund.</small></p>';
 echo '<h1>Licznik bez ciasteczek</h1><p>Liczby zdarzeń na dzień (w nawiasie: z reklam Meta). Bez danych osobowych.</p><table><tr><th>Zdarzenie</th>';
 $daty = [];
 for ($i = 0; $i < $dni; $i++) {

@@ -22,6 +22,7 @@ jobs:
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
           APP_SECRET: ${{ secrets.APP_SECRET }}
           CRON_KEY: ${{ secrets.CRON_KEY }}
+          PANEL_KEY: ${{ secrets.PANEL_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MAIL_FROM: ${{ vars.MAIL_FROM || 'Elfia Poczta <psotek@elfiapoczta.pl>' }}
           OWNER_EMAIL: ${{ vars.OWNER_EMAIL }}
@@ -36,6 +37,7 @@ jobs:
               "stripe_webhook_secret" => getenv("STRIPE_WEBHOOK_SECRET"),
               "app_secret" => getenv("APP_SECRET"),
               "cron_key" => getenv("CRON_KEY"),
+              "panel_key" => getenv("PANEL_KEY"),
               "resend_key" => getenv("RESEND_API_KEY"),
               "mail_from" => getenv("MAIL_FROM"),
               "owner_email" => getenv("OWNER_EMAIL"),
