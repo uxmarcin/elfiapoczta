@@ -120,6 +120,8 @@ function stripe(string $method, string $path, array $params = []): array
     }
     $url = 'https://api.stripe.com/v1/' . ltrim($path, '/');
     $ch = curl_init();
+    // Stripe przyjmuje wartości logiczne tylko jako tekst „true”/„false” (http_build_query zamienia true na „1”)
+    array_walk_recursive($params, function (&$v) { if (is_bool($v)) { $v = $v ? 'true' : 'false'; } });
     $body = http_build_query($params);
     if ($method === 'GET' && $body !== '') {
         $url .= (strpos($url, '?') === false ? '?' : '&') . $body;

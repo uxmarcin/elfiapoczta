@@ -80,7 +80,7 @@ $params = [
     'billing_address_collection' => 'auto',
     'tax_id_collection' => ['enabled' => 'true'],
     'customer_creation' => 'always',
-    'allow_promotion_codes' => true, // kody tworzone w Stripe (np. prezent 100% dla znajomych)
+    'allow_promotion_codes' => 'true', // kody tworzone w Stripe (np. prezent 100% dla znajomych)
     'metadata' => $meta,
     'custom_text' => [
         'submit' => ['message' => ($liczba > 0 ? 'Pierwszy list na ' . data_listu($od) . ' rano. ' : '') . 'Listy otrzymasz od razu po płatności: na ekranie i mailem. Co wieczór o 18:00 przypomnimy Ci o liście na jutro.'],
