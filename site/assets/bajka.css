@@ -354,7 +354,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 @keyframes polysk{to{background-position:-250% 0}}
 .hero-tekst>*{animation:wjazd .9s cubic-bezier(.2,.7,.2,1) both}
 .hero-tekst>:nth-child(1){animation-delay:.15s}.hero-tekst>:nth-child(2){animation-delay:.3s}.hero-tekst>:nth-child(3){animation-delay:.5s}.hero-tekst>:nth-child(4){animation-delay:.7s}
-@keyframes wjazd{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes wjazd{from{transform:translateY(14px)}to{transform:none}}
 @media (max-width:900px){.hero .hero-obraz{--ox:22%}.zorza{left:30%;width:70%}}
 @media (prefers-reduced-motion:reduce){.scena-kb,.zorza i,.okna i,.hero .zloty,.hero-tekst>*{animation:none}.koperty,.niebo{display:none}.scena-ruch{transition:none}}
 

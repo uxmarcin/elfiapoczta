@@ -9,5 +9,7 @@
     var v=e.target;
     if(e.isIntersecting){if(v.preload==='none')v.preload='auto';graj(v);}else v.pause();
   });},{threshold:.35});
-  filmy.forEach(function(v){io.observe(v);});
+  // dopiero po wczytaniu strony: film nie konkuruje z obrazkiem i tekstem pierwszego ekranu
+  function start(){setTimeout(function(){filmy.forEach(function(v){io.observe(v);});},800);}
+  if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
