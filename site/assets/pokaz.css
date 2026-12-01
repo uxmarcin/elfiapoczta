@@ -27,3 +27,6 @@
   .pokaz-cechy li{width:100%;box-sizing:border-box}
   .pokaz-cta .btn{width:100%}
 }
+/* Białe tło sekcji; kafelki cech dostają beż, żeby nie zlały się z tłem */
+.sekcja.pokaz{background:#fff !important;background-image:none !important}
+.pokaz-cechy li{background:#FBF6EE;box-shadow:none;border:1px solid #EFE4D2}
