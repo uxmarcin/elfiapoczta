@@ -12,8 +12,8 @@ const LICZNIK_ZRODLA = ['meta', 'google', 'fb', 'ig', 'inne', 'bezposrednio'];
 
 function licznik_katalog(): ?string
 {
-    foreach ([dirname(__DIR__, 2) . '/elfia-dane/licznik', __DIR__ . '/../inc/dane/licznik'] as $dir) {
-        if (is_dir($dir) || @mkdir($dir, 0700, true)) {
+    foreach ([dirname(__DIR__, 2) . '/elfia-dane/licznik', __DIR__ . '/../inc/dane/licznik', sys_get_temp_dir() . '/elfia-licznik'] as $dir) {
+        if ((is_dir($dir) || @mkdir($dir, 0700, true)) && is_writable($dir)) {
             return $dir;
         }
     }
@@ -102,6 +102,9 @@ $ileStr = static fn(string $s) => count(array_filter($teraz, fn($w) => $w[1] ===
 $ileZr = static fn(string $s) => count(array_filter($teraz, fn($w) => $w[2] === $s));
 echo '<meta http-equiv="refresh" content="20"><style>.teraz{display:inline-block;padding:16px 22px;border-radius:14px;background:#F4FAF2;border:2px solid #2F6B3F;margin:4px 0 18px}.teraz b{font-size:44px;color:#2F6B3F;display:block;line-height:1}.teraz small{color:#555}</style>';
 echo '<div class="teraz"><small>Teraz na stronie (ostatnia minuta)</small><b>' . count($teraz) . '</b><small>strona główna: ' . $ileStr('glowna') . ' · przedszkola: ' . $ileStr('placowki') . ' · z reklam Meta: ' . $ileZr('meta') . ' · z Google: ' . $ileZr('google') . '</small></div><p><small>Odświeża się samo co 20 sekund.</small></p>';
+$diag = $dir === null ? '<p style="color:#A52A2A"><b>Błąd zapisu:</b> serwer nie pozwala zapisać danych licznika w żadnym katalogu.</p>'
+    : '<p><small>Dane zapisują się w: ' . htmlspecialchars(basename(dirname($dir)) . '/' . basename($dir)) . ' · plików z dniami: ' . count(glob($dir . '/20*.json') ?: []) . '</small></p>';
+echo $diag;
 echo '<h1>Licznik bez ciasteczek</h1><p>Liczby zdarzeń na dzień (w nawiasie: z reklam Meta). Bez danych osobowych.</p><table><tr><th>Zdarzenie</th>';
 $daty = [];
 for ($i = 0; $i < $dni; $i++) {
