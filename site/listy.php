@@ -37,7 +37,7 @@ $dzis = dzien_grudnia(time());
 <div class="pasek nie-drukuj">
   <a href="./" class="logo"><img src="assets/img/logo-256.png" alt=""><span>Elfia Poczta</span></a>
   <?php if ($z && !$blad): ?>
-  <label class="ilu-przelacznik"><input type="checkbox" id="z-ilustracjami" checked> <span>Drukuj z ilustracjami</span></label>
+  <label class="ilu-przelacznik"><input type="checkbox" id="z-ilustracjami"> <span>Drukuj też duże ilustracje na osobnych kartkach</span></label>
   <button type="button" onclick="window.print()">Drukuj wszystko</button>
   <?php endif; ?>
 </div>
@@ -137,8 +137,8 @@ $dzis = dzien_grudnia(time());
 (function () {
   var cb = document.getElementById('z-ilustracjami');
   if (!cb) { return; }
-  try { cb.checked = localStorage.getItem('elfia-ilu') !== '0'; } catch (e) {}
-  var ustaw = function () { document.body.classList.toggle('bez-ilustracji', !cb.checked); try { localStorage.setItem('elfia-ilu', cb.checked ? '1' : '0'); } catch (e) {} };
+  try { cb.checked = localStorage.getItem('elfia-ilu2') === '1'; } catch (e) {}
+  var ustaw = function () { document.body.classList.toggle('bez-ilustracji', !cb.checked); try { localStorage.setItem('elfia-ilu2', cb.checked ? '1' : '0'); } catch (e) {} };
   cb.addEventListener('change', ustaw); ustaw();
 })();
 // Wysokość górnego paska, żeby nawigacja przyklejała się tuż pod nim

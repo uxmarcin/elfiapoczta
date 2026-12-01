@@ -486,3 +486,19 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 .kartka.list2 .l2-tekst p{font-size:18.5px;line-height:1.55}
 .kartka.list2 .powitanie{font-size:32px}
 .kartka.list2 .misja{font-size:17.5px}
+/* treść wyśrodkowana w pionie między nagłówkiem a dołem kartki, bez dziury pod misją */
+.kartka.list2 .l2-gora{margin-bottom:auto}
+.kartka.list2 .l2-dol{margin-top:7mm}
+.kartka.list2>:last-child{margin-bottom:auto}
+.kartka.list2 .l2-srodek{flex:none;padding:0;z-index:auto}
+.kartka.list2 .l2-dol{padding:0;z-index:auto}
+.kartka.list2 .l2-ilu{width:74mm;height:104mm}
+.kartka.list2 .l2-tekst p{font-size:20px;line-height:1.55}
+.kartka.list2 .powitanie{font-size:34px}
+.kartka.list2 .l2-okrzyk{font-size:92px}
+.kartka.list2 .misja{font-size:18.5px}
+.kartka.list2 .ps{font-size:15.5px}
+.kartka.list2 .podpis{font-size:38px}
+.kartka.list2 .l2-okrzyk{font-size:84px}
+.kartka.list2 .l2-tekst p{font-size:19.5px}
+.kartka.list2 .l2-ilu{width:70mm;height:98mm}

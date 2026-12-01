@@ -55,13 +55,16 @@ const WSTEP_POWROT_GRUPA = 'Udało się! Mikołaj powiedział: „Psotku, pisz d
 const PS_KONIEC_GRUPA = 'Mikołaj właśnie zawołał mnie do Szkoły Latania i do pakowania prezentów. Nie wiem, kiedy znów znajdę chwilę na pisanie. Ale jeśli któregoś ranka zobaczycie w sali list z nadgryzionym rogiem, to znak, że mi się udało. A w Wigilię, kiedy zobaczycie pierwszą gwiazdkę, pomachajcie w stronę nieba.';
 
 /** Krótkie wersje listów (nowy układ z okrzykiem i ilustracją); tylko listy imienne. */
-function krotkie_listy(): array
+function krotkie_listy(bool $grupa = false): array
 {
-    static $k = null;
-    return $k ??= (is_file(__DIR__ . '/listy-krotkie.php') ? require __DIR__ . '/listy-krotkie.php' : []);
+    static $k = [];
+    $plik = $grupa ? 'listy-krotkie-grupa.php' : 'listy-krotkie.php';
+    return $k[$plik] ??= (is_file(__DIR__ . '/' . $plik) ? require __DIR__ . '/' . $plik : []);
 }
 
 const PS_KONIEC_KROTKO = 'To na razie mój ostatni list, bo Mikołaj woła mnie do pakowania prezentów. W Wigilię pomachaj do pierwszej gwiazdki!';
+const PS_KONIEC_KROTKO_GRUPA = 'To na razie mój ostatni list, bo Mikołaj woła mnie do pakowania prezentów. W Wigilię pomachajcie do pierwszej gwiazdki!';
+const WSTEP_POWROT_KROTKO_GRUPA = 'Udało się! Mikołaj powiedział: „Psotku, pisz dalej, aż do Wigilii”. Więc wracam do Was!';
 const WSTEP_POWROT_KROTKO = 'Udało się! Mikołaj powiedział: „Psotku, pisz dalej, aż do Wigilii”. Więc wracam!';
 
 function html_listu(array $wpis, array $d, string $klucz): string
@@ -70,9 +73,9 @@ function html_listu(array $wpis, array $d, string $klucz): string
     $klucz_tresci = in_array($wpis['typ'], ['startowy', 'swieta-start'], true) ? $wpis['typ'] : $wpis['dzien'];
     $l = $L[$klucz_tresci];
     $p = fn(string $s) => personalizuj($s, $d);
-    $K = empty($d['grupowy']) ? (krotkie_listy()[$klucz_tresci] ?? null) : null;
+    $K = krotkie_listy(!empty($d['grupowy']))[$klucz_tresci] ?? null;
     if ($K) {
-        return html_listu_krotkiego(array_merge($l, $K), $wpis, $p, $klucz, (string)$klucz_tresci);
+        return html_listu_krotkiego(array_merge($l, $K), $wpis, $p, $klucz, (string)$klucz_tresci, !empty($d['grupowy']));
     }
     $html = '<section class="kartka list" id="' . h($klucz) . '">';
     $html .= '<div class="ramka"></div><div class="ramka2"></div>';
@@ -102,7 +105,7 @@ function html_listu(array $wpis, array $d, string $klucz): string
     return $html . '</section>';
 }
 
-function html_listu_krotkiego(array $l, array $wpis, callable $p, string $klucz, string $nazwa): string
+function html_listu_krotkiego(array $l, array $wpis, callable $p, string $klucz, string $nazwa, bool $grupa = false): string
 {
     $ilu = 'assets/img/ilu-' . $nazwa . '.jpg';
     $html = '<section class="kartka list list2" id="' . h($klucz) . '">';
@@ -114,7 +117,7 @@ function html_listu_krotkiego(array $l, array $wpis, callable $p, string $klucz,
     }
     $html .= '<div class="l2-tekst"><div class="powitanie">' . $p($l['powitanie']) . '</div>';
     if (!empty($wpis['powrot'])) {
-        $html .= '<p>' . $p(WSTEP_POWROT_KROTKO) . '</p>';
+        $html .= '<p>' . $p($grupa ? WSTEP_POWROT_KROTKO_GRUPA : WSTEP_POWROT_KROTKO) . '</p>';
     }
     foreach ($l['akapity'] as $a) {
         $html .= '<p>' . $p($a) . '</p>';
@@ -122,7 +125,7 @@ function html_listu_krotkiego(array $l, array $wpis, callable $p, string $klucz,
     $html .= '</div></div>';
     $html .= '<div class="misja"><div class="check-pole"></div><div><div class="etykieta">' . h($l['misja_etykieta'] ?? 'Misja na dziś') . '</div><div>'
         . $p(ucfirst_pl($l['misja'])) . '</div></div></div>';
-    $ps = !empty($wpis['koniec']) ? PS_KONIEC_KROTKO : ($l['ps'] ?? '');
+    $ps = !empty($wpis['koniec']) ? ($grupa ? PS_KONIEC_KROTKO_GRUPA : PS_KONIEC_KROTKO) : ($l['ps'] ?? '');
     $html .= '<div class="l2-dol"><div class="ps">' . ($ps !== '' ? 'P.S. ' . $p($ps) : '') . '</div><div class="podpis">' . $p($l['podpis']) . '</div></div>';
     if (!empty($l['dla_rodzica'])) {
         $html .= '<div class="rodzic">Dla rodzica: ' . h($l['dla_rodzica']) . '</div>';

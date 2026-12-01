@@ -251,7 +251,7 @@ return [
         'ps' => 'Mój ostatni list przyjdzie w dniu Trzech Króli.',
     ],
     37 => [
-        'okrzyk' => 'DO ZOBACZENIA!',
+        'okrzyk' => 'PA, PA!',
         'akapity' => [
             'Zdejmujemy lampki i zamiatamy brokat. Brokat jest wszędzie, nawet w uszach Kometki.',
             'To był mój najpiękniejszy grudzień. Dziękuję Ci za wszystkie rysunki i misje!',
