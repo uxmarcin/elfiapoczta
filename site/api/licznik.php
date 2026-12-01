@@ -8,7 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../inc/core.php';
 
 const LICZNIK_ZDARZENIA = ['wejscie', 'cta_imie', 'cta_zamow', 'podglad_imie', 'pakiet', 'formularz_imie', 'zamowienie_start', 'placowki_wejscie', 'placowki_zamowienie'];
-const LICZNIK_ZRODLA = ['meta', 'google', 'fb', 'ig', 'inne', 'bezposrednio'];
+const LICZNIK_ZRODLA = ['meta', 'google', 'wp', 'fb', 'ig', 'inne', 'bezposrednio'];
 
 function licznik_katalog(): ?string
 {
@@ -101,11 +101,11 @@ if ($dir && is_file("$dir/teraz.json")) {
 $ileStr = static fn(string $s) => count(array_filter($teraz, fn($w) => $w[1] === $s));
 $ileZr = static fn(string $s) => count(array_filter($teraz, fn($w) => $w[2] === $s));
 echo '<meta http-equiv="refresh" content="20"><style>.teraz{display:inline-block;padding:16px 22px;border-radius:14px;background:#F4FAF2;border:2px solid #2F6B3F;margin:4px 0 18px}.teraz b{font-size:44px;color:#2F6B3F;display:block;line-height:1}.teraz small{color:#555}</style>';
-echo '<div class="teraz"><small>Teraz na stronie (ostatnia minuta)</small><b>' . count($teraz) . '</b><small>strona główna: ' . $ileStr('glowna') . ' · przedszkola: ' . $ileStr('placowki') . ' · z reklam Meta: ' . $ileZr('meta') . ' · z Google: ' . $ileZr('google') . '</small></div><p><small>Odświeża się samo co 20 sekund.</small></p>';
+echo '<div class="teraz"><small>Teraz na stronie (ostatnia minuta)</small><b>' . count($teraz) . '</b><small>strona główna: ' . $ileStr('glowna') . ' · przedszkola: ' . $ileStr('placowki') . ' · z reklam Meta: ' . $ileZr('meta') . ' · z Google: ' . $ileZr('google') . ' · z WP: ' . $ileZr('wp') . '</small></div><p><small>Odświeża się samo co 20 sekund.</small></p>';
 $diag = $dir === null ? '<p style="color:#A52A2A"><b>Błąd zapisu:</b> serwer nie pozwala zapisać danych licznika w żadnym katalogu.</p>'
     : '<p><small>Dane zapisują się w: ' . htmlspecialchars(basename(dirname($dir)) . '/' . basename($dir)) . ' · plików z dniami: ' . count(glob($dir . '/20*.json') ?: []) . '</small></p>';
 echo $diag;
-echo '<h1>Licznik bez ciasteczek</h1><p>Liczby zdarzeń na dzień (w nawiasie: z reklam Meta). Bez danych osobowych.</p><table><tr><th>Zdarzenie</th>';
+echo '<h1>Licznik bez ciasteczek</h1><p>Liczby zdarzeń na dzień (w nawiasie: M = Meta, G = Google, WP = Wirtualna Polska). Bez danych osobowych.</p><table><tr><th>Zdarzenie</th>';
 $daty = [];
 for ($i = 0; $i < $dni; $i++) {
     $daty[] = date('Y-m-d', strtotime("-$i day"));
@@ -121,7 +121,7 @@ foreach ($nazwy as $k => $n) {
     foreach ($daty as $d) {
         $w = $tab[$d][$k] ?? [];
         $suma = array_sum($w);
-        echo '<td>' . ($suma ? $suma . ' <small>(' . (int)($w['meta'] ?? 0) . ')</small>' : '·') . '</td>';
+        echo '<td>' . ($suma ? $suma . ' <small>(M ' . (int)($w['meta'] ?? 0) . ' · G ' . (int)($w['google'] ?? 0) . ' · WP ' . (int)($w['wp'] ?? 0) . ')</small>' : '·') . '</td>';
     }
     echo '</tr>';
 }

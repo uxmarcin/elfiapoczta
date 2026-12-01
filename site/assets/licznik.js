@@ -5,6 +5,7 @@
   var u = (q.get('utm_source') || '').toLowerCase();
   var z = q.get('fbclid') || /^(fb|facebook|ig|instagram|meta)/.test(u) ? 'meta'
     : q.get('gclid') || /google/.test(u) ? 'google'
+    : /^(wp|wpads|wp_ads)/.test(u) || /(^|\.)(wp\.pl|o2\.pl)$/.test(r ? new URL(r).hostname : '') ? 'wp'
     : /facebook\.com/.test(r) ? 'fb' : /instagram\.com/.test(r) ? 'ig' : /google\./.test(r) ? 'google'
     : r && r.indexOf(location.host) < 0 ? 'inne' : 'bezposrednio';
   var byly = {};
