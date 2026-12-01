@@ -4,20 +4,20 @@
 .list2-www .l2w-gora{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#7A6650}
 .list2-www .l2w-gora img{width:44px;height:44px;border-radius:50%}
 .list2-www .l2w-naglowek{position:relative;padding-bottom:58px;margin-top:6px}
-.list2-www .l2w-okrzyk{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:72px;line-height:.95;color:#C8262A;letter-spacing:-1px;transform:rotate(-3deg);transform-origin:left center;position:relative;z-index:1}
+.list2-www .l2w-okrzyk{font-family:Nunito,sans-serif;font-weight:900;font-size:72px;line-height:.95;color:#C8262A;letter-spacing:-1px;transform:rotate(-3deg);transform-origin:left center;position:relative;z-index:1}
 .list2-www .l2w-wstega{position:absolute;left:-60px;right:-60px;bottom:10px;height:36px;transform:rotate(-4deg);background:repeating-linear-gradient(90deg,#C8262A 0 26px,#fff 26px 52px);box-shadow:0 4px 0 rgba(0,0,0,.06)}
 .list2-www .l2w-srodek{display:flex;gap:22px;align-items:flex-start;margin-top:8px}
 .list2-www .l2w-ilu{width:38%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:14px;border:7px solid #fff;box-shadow:0 10px 22px rgba(51,39,28,.2);transform:rotate(-3deg);flex:none}
 .list2-www .l2w-tekst{flex:1;min-width:0}
-.list2-www .powitanie{font-family:Fredoka,Nunito,sans-serif!important;font-weight:700;font-size:27px!important;line-height:1.1;color:#33271C!important;margin:0 0 10px;text-align:left}
+.list2-www .powitanie{font-family:Nunito,sans-serif!important;font-weight:900;font-size:27px!important;line-height:1.1;color:#33271C!important;margin:0 0 10px;text-align:left}
 .list2-www .l2w-tekst p{font-size:16.5px;line-height:1.55;font-weight:600;margin:0 0 10px}
 .list2-www .zakresl{background:linear-gradient(transparent 60%,#FFE08A 60%)}
 .list2-www .l2w-misja{margin-top:18px;background:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 16px rgba(51,39,28,.1);font-size:15.5px;font-weight:600;line-height:1.45}
-.list2-www .l2w-misja b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#2F7D3A;margin-bottom:2px}
+.list2-www .l2w-misja b{display:block;font-family:Nunito,sans-serif;font-weight:900;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#2F7D3A;margin-bottom:2px}
 .list2-www .l2w-kratka{width:28px;height:28px;border:2.5px solid #C8262A;border-radius:7px;flex:none}
 .list2-www .l2w-dol{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:18px}
 .list2-www .ps{font-family:Nunito,sans-serif!important;font-size:13.5px!important;line-height:1.45;font-weight:700;color:#7A6650!important;max-width:52%;margin:0}
-.list2-www .podpis{font-family:Fredoka,Nunito,sans-serif!important;font-weight:700;font-size:28px!important;line-height:1.05;color:#2F7D3A!important;text-align:right;margin:0}
+.list2-www .podpis{font-family:Nunito,sans-serif!important;font-weight:900;font-size:28px!important;line-height:1.05;color:#2F7D3A!important;text-align:right;margin:0}
 .hero-list .list.list2-www.zwiniety{max-height:none!important}
 @media (max-width:720px){
   .list.list2-www{padding:24px 20px 22px!important;transform:none}
