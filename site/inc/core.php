@@ -358,7 +358,7 @@ function zamowienie(array $s): array
         'dzieci' => $dzieci,
         'plan' => $plan,
         'email' => $s['customer_details']['email'] ?? ($s['customer_email'] ?? ''),
-        'oplacone' => ($s['payment_status'] ?? '') === 'paid',
+        'oplacone' => in_array($s['payment_status'] ?? '', ['paid', 'no_payment_required'], true), // kod 100% (prezent) = bez płatności
     ];
 }
 
@@ -413,7 +413,7 @@ function meta_zakup(array $s, array $z): void
     $piksel = (string)cfg('meta_pixel_id', '') ?: '1725629728904587';
     $token = (string)cfg('meta_capi_token', '');
     $m = $s['metadata'] ?? [];
-    if ($piksel === '' || $token === '' || !isset($m['meta'])) {
+    if ($piksel === '' || $token === '' || !isset($m['meta']) || (int)($s['amount_total'] ?? 0) <= 0) {
         return;
     }
     [$fbp, $fbc, $ip] = array_pad(explode('|', (string)$m['meta']), 3, '');

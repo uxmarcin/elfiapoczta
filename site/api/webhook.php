@@ -33,7 +33,7 @@ $event = json_decode($body, true) ?: [];
 $type = $event['type'] ?? '';
 $s = $event['data']['object'] ?? [];
 
-$wyslij = ($type === 'checkout.session.completed' && ($s['payment_status'] ?? '') === 'paid')
+$wyslij = ($type === 'checkout.session.completed' && in_array($s['payment_status'] ?? '', ['paid', 'no_payment_required'], true))
     || $type === 'checkout.session.async_payment_succeeded';
 
 /** Jedno zamówienie = jeden mail, nawet gdy Stripe wyśle powiadomienie kilka razy. */

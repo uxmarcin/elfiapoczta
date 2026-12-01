@@ -55,7 +55,7 @@ p b{color:#3B2A1E}
   <?php endif; ?>
 </main>
 <script src="assets/zgoda.js?v=46"></script>
-<?php if ($z && $z['oplacone']): ?>
+<?php if ($z && $z['oplacone'] && (int)($sesja['amount_total'] ?? 0) > 0): /* prezent z kodem 100% nie liczy się jako sprzedaż z reklam */ ?>
 <script>
 window.elfTrack && window.elfTrack('Purchase', { value: <?= json_encode(round(((int)($sesja['amount_total'] ?? 0)) / 100, 2)) ?>, currency: 'PLN', content_name: <?= json_encode($z['pakiet_nazwa']) ?>, num_items: <?= count($z['dzieci']) ?> }, <?= json_encode($z['id']) ?>);
 </script>
