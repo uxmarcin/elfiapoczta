@@ -437,6 +437,7 @@
         im.value = podgladImie.value.trim().replace(/^./, function (c) { return c.toUpperCase(); });
         im.dataset.zPodgladu = im.value ? '1' : '';
         podpowiedzWolacz(k); rysujZakladki();
+        k.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
   }
@@ -479,7 +480,7 @@
       var k = pierwszeDziecko();
       if (k) {
         var r = k.querySelector('[data-name="plec"][value="' + plec + '"]');
-        if (r) { r.checked = true; podpowiedzWolacz(k); }
+        if (r) { r.checked = true; podpowiedzWolacz(k); r.dispatchEvent(new Event('change', { bubbles: true })); }
       }
     });
   });
